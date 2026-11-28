@@ -649,6 +649,18 @@
   }
  },
  {
+  "key": "A clock stop is running. Press Clock restart when play restarts.",
+  "message": "A clock stop is running. Press Clock restart when play restarts.",
+  "apps": [
+   "log"
+  ],
+  "lines": {
+   "log": [
+    2081
+   ]
+  }
+ },
+ {
   "key": "A highlight video is already being made. Stop it first.",
   "message": "A highlight video is already being made. Stop it first.",
   "apps": [
@@ -669,18 +681,6 @@
   "lines": {
    "lab": [
     1853
-   ]
-  }
- },
- {
-  "key": "A time out is running. Press Time out end when play restarts.",
-  "message": "A time out is running. Press Time out end when play restarts.",
-  "apps": [
-   "log"
-  ],
-  "lines": {
-   "log": [
-    2081
    ]
   }
  },
@@ -2452,6 +2452,31 @@
   }
  },
  {
+  "key": "Clock restart",
+  "message": "Clock restart",
+  "apps": [
+   "log"
+  ],
+  "lines": {
+   "log": [
+    1567,
+    1810
+   ]
+  }
+ },
+ {
+  "key": "Clock restarted. The clock is running again.",
+  "message": "Clock restarted. The clock is running again.",
+  "apps": [
+   "log"
+  ],
+  "lines": {
+   "log": [
+    3557
+   ]
+  }
+ },
+ {
   "key": "Clock speed",
   "message": "Clock speed",
   "apps": [
@@ -2460,6 +2485,44 @@
   "lines": {
    "log": [
     615
+   ]
+  }
+ },
+ {
+  "key": "Clock stop",
+  "message": "Clock stop",
+  "apps": [
+   "log"
+  ],
+  "lines": {
+   "log": [
+    1567,
+    1567,
+    1810
+   ]
+  }
+ },
+ {
+  "key": "Clock stopped. The video keeps playing. Press Clock restart when play restarts.",
+  "message": "Clock stopped. The video keeps playing. Press Clock restart when play restarts.",
+  "apps": [
+   "log"
+  ],
+  "lines": {
+   "log": [
+    3562
+   ]
+  }
+ },
+ {
+  "key": "Clock stops",
+  "message": "Clock stops",
+  "apps": [
+   "log"
+  ],
+  "lines": {
+   "log": [
+    986
    ]
   }
  },
@@ -11124,8 +11187,8 @@
   }
  },
  {
-  "key": "There are no goals, time outs, penalties or shots in this half to find in the video.",
-  "message": "There are no goals, time outs, penalties or shots in this half to find in the video.",
+  "key": "There are no goals, clock stops, penalties or shots in this half to find in the video.",
+  "message": "There are no goals, clock stops, penalties or shots in this half to find in the video.",
   "apps": [
    "log"
   ],
@@ -11391,80 +11454,6 @@
   }
  },
  {
-  "key": "Time out",
-  "message": "Time out",
-  "apps": [
-   "log"
-  ],
-  "lines": {
-   "log": [
-    1567
-   ]
-  }
- },
- {
-  "key": "Time out end",
-  "message": "Time out end",
-  "apps": [
-   "log"
-  ],
-  "lines": {
-   "log": [
-    1567,
-    1810
-   ]
-  }
- },
- {
-  "key": "Time out ended. The clock is running again.",
-  "message": "Time out ended. The clock is running again.",
-  "apps": [
-   "log"
-  ],
-  "lines": {
-   "log": [
-    3557
-   ]
-  }
- },
- {
-  "key": "Time out start",
-  "message": "Time out start",
-  "apps": [
-   "log"
-  ],
-  "lines": {
-   "log": [
-    1567,
-    1810
-   ]
-  }
- },
- {
-  "key": "Time out. The clock is stopped and the video keeps playing. Press Time out end when play restarts.",
-  "message": "Time out. The clock is stopped and the video keeps playing. Press Time out end when play restarts.",
-  "apps": [
-   "log"
-  ],
-  "lines": {
-   "log": [
-    3562
-   ]
-  }
- },
- {
-  "key": "Time outs",
-  "message": "Time outs",
-  "apps": [
-   "log"
-  ],
-  "lines": {
-   "log": [
-    986
-   ]
-  }
- },
- {
   "key": "Times updated",
   "message": "Times updated",
   "apps": [
@@ -11477,8 +11466,8 @@
   }
  },
  {
-  "key": "To keep the whole log in step with the video, press the orange <b>Time out start</b> and <b>Time out end</b> buttons whenever the clock is stopped: the video keeps running, and Korf Log adds the time out to the video time.",
-  "message": "To keep the whole log in step with the video, press the orange <b>Time out start</b> and <b>Time out end</b> buttons whenever the clock is stopped: the video keeps running, and Korf Log adds the time out to the video time.",
+  "key": "To keep the whole log in step with the video, press the orange <b>Clock stop</b> and <b>Clock restart</b> buttons whenever the referee stops the clock (a time out, an injury, a discussion): the video keeps running, and Korf Log adds the stopped time to the video time.",
+  "message": "To keep the whole log in step with the video, press the orange <b>Clock stop</b> and <b>Clock restart</b> buttons whenever the referee stops the clock (a time out, an injury, a discussion): the video keeps running, and Korf Log adds the stopped time to the video time.",
   "apps": [
    "log"
   ],
