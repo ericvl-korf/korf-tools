@@ -1931,6 +1931,18 @@
   }
  },
  {
+  "key": "Brighter yellow means more passes. The blue areas are the 2.5 m zones around the posts.",
+  "message": "Brighter yellow means more passes. The blue areas are the 2.5 m zones around the posts.",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1222
+   ]
+  }
+ },
+ {
   "key": "CENTRE LINE",
   "message": "CENTRE LINE",
   "apps": [
@@ -3245,18 +3257,6 @@
   "lines": {
    "lab": [
     1652
-   ]
-  }
- },
- {
-  "key": "Darker yellow means more passes. The shaded areas are the 2.5 m zones around the posts.",
-  "message": "Darker yellow means more passes. The shaded areas are the 2.5 m zones around the posts.",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1222
    ]
   }
  },
