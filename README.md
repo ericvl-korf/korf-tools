@@ -21,6 +21,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-11-30** **Korf Log:** the orange **Time out start / end** buttons are now **Clock stop / Clock restart**, since the match clock stops for injuries and discussions as well as time outs (Dutch: Klok stop / Klok start).
 - **2026-11-23** **Korf Log:** match setup can restrict the ball finder to **goals only**, so it finishes sooner and uses your computer less. **Korf Lab:** the Highlights tab says how many clips already have ball positions saved by Korf Log (and when they are for goals only).
 - **2026-11-22** **Korf Log and Korf Lab:** a **Dutch interface**, switched with the EN / NL buttons at the top of each app (the choice is remembered, and Dutch browsers start in Dutch; league names stay as written). The Dutch translations are still under review.
 - **2026-11-16** Korf Log match setup has a **Country** dropdown (England, Netherlands, Belgium) that shortens the league list, with Dutch (Korfbal League to 3e klasse) and Belgian (all indoor and outdoor series) leagues and their team names added (Belgian cup "Beker van België" entries left out).
