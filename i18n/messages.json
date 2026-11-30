@@ -12718,8 +12718,8 @@
   }
  },
  {
-  "key": "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half. A half of the court with no passes is left out. Each map is scaled to its own busiest spot.",
-  "message": "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half. A half of the court with no passes is left out. Each map is scaled to its own busiest spot.",
+  "key": "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half.",
+  "message": "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half.",
   "apps": [
    "lab"
   ],
