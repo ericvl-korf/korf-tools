@@ -689,8 +689,8 @@
   }
  },
  {
-  "key": "A pass over the post: played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post. Only the attacking half counts.",
-  "message": "A pass over the post: played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post. Only the attacking half counts.",
+  "key": "A pass played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post.",
+  "message": "A pass played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post.",
   "apps": [
    "lab"
   ],

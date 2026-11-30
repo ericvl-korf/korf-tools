@@ -21,7 +21,7 @@
  "<b>Note:</b> shot map markers are plotted on a simulated 40 × 20 m court, using each shot's distance and angle from the post.": "new",
  "<b>£5 per match*, basic tracking:</b> line-ups, shots and goals, without passes and shot types.<br><b>£10 per match*, full tracking:</b> line-ups, shots and goals, plus every pass and the type of each shot.": "composed",
  "A clock stop is running. Press Clock restart when play restarts.": "new",
- "A pass over the post: played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post. Only the attacking half counts.": "new",
+ "A pass played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post.": "new",
  "Accuracy of other passes": "new",
  "Add the {half_ordinal} half {video_source_name} above to preview it here.": "composed",
  "All matches ({match_count})": "composed",
