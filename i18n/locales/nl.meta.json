@@ -396,6 +396,7 @@
  "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half. A half of the court with no passes is left out. Each map is scaled to its own busiest spot.": "new",
  "Where passes are played from": "new",
  "Where passes are received": "new",
+ "Where passes travel through": "new",
  "Which files do you want to load?": "old",
  "Who set up the goals; goals logged with no assist are not counted for any player": "new",
  "Width (m)": "old",
