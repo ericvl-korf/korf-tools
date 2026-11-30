@@ -8325,8 +8325,8 @@
   }
  },
  {
-  "key": "Over passes are played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post. Block passes are no longer than 1 m and are played within 3 m of the post. Walking the block is a block pass followed by a shot whose rebound the attackers collect; other passes may come in between.",
-  "message": "Over passes are played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post. Block passes are no longer than 1 m and are played within 3 m of the post. Walking the block is a block pass followed by a shot whose rebound the attackers collect; other passes may come in between.",
+  "key": "Over passes are played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post. Block passes are no longer than 1 m and are played within 3 m of the post. Successfully walking the block is an action when a block pass is followed by an attacking rebound.",
+  "message": "Over passes are played from one quarter of the court around the post to the opposite quarter, with both the passer and the receiver at least 3 m from the post. Block passes are no longer than 1 m and are played within 3 m of the post. Successfully walking the block is an action when a block pass is followed by an attacking rebound.",
   "apps": [
    "lab"
   ],
@@ -11433,6 +11433,18 @@
   }
  },
  {
+  "key": "Successfully walked the block",
+  "message": "Successfully walked the block",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1294
+   ]
+  }
+ },
+ {
   "key": "Table",
   "message": "Table",
   "apps": [
@@ -12737,18 +12749,6 @@
    "log": [
     2541,
     2544
-   ]
-  }
- },
- {
-  "key": "Walked the block",
-  "message": "Walked the block",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1294
    ]
   }
  },
