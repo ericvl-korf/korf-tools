@@ -12718,8 +12718,8 @@
   }
  },
  {
-  "key": "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half.",
-  "message": "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half.",
+  "key": "Where on the court passes are tracked. Every team is turned to attack to the right.",
+  "message": "Where on the court passes are tracked. Every team is turned to attack to the right.",
   "apps": [
    "lab"
   ],
