@@ -515,17 +515,19 @@
  "No assist": "new",
  "Assist · {team_name} · Division {division_number}": "new",
  "Assist · {team_name}": "new",
- "Limits the shot visuals below (goals by block, shot %, distance, shot types and assists) to shots taken by one division": "new",
  "{assist_count, plural, one {# assist} other {# assists}}": "new",
  "{assisted_goal_count} of {goal_total_count, plural, one {# goal} other {# goals}} had an assist ({percentage_text})": "new",
  "Assists": "new",
  "Who set up the goals; goals logged with no assist are not counted for any player": "new",
  "Assists per player": "new",
  "No assists logged.": "new",
- "No division was logged for {team_names_without_division}, so their shots are left out when a division is chosen.": "new",
  "Possession": "new",
  "Possession in attack": "new",
  "Possession in transfer": "new",
  "Share of the match time each team has the ball. Attack: the ball is in the attacking half. Transfer: the ball is in the own defensive half, until it moves to attack.": "new",
- "Worked out from the logged events: a possession runs from the event that starts it to the event that ends it.": "new"
+ "Worked out from the logged events: a possession runs from the event that starts it to the event that ends it.": "new",
+ "· Division 1 against Division 2": "new",
+ "Choose a team, and load logs that record divisions, to split by division": "new",
+ "Both (Compare)": "new",
+ "Division 1 against Division 2": "new"
 }
