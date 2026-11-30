@@ -6288,8 +6288,8 @@
   }
  },
  {
-  "key": "Lighter bands mean more passes. The blue areas are the 2.5 m zones around the posts.",
-  "message": "Lighter bands mean more passes. The blue areas are the 2.5 m zones around the posts.",
+  "key": "Lighter bands mean more passes.",
+  "message": "Lighter bands mean more passes.",
   "apps": [
    "lab"
   ],
