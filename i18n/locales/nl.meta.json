@@ -529,5 +529,10 @@
  "· Division 1 against Division 2": "new",
  "Choose a team, and load logs that record divisions, to split by division": "new",
  "Both (Compare)": "new",
- "Division 1 against Division 2": "new"
+ "Division 1 against Division 2": "new",
+ "Choose a team to split by division.": "new",
+ "Possession time needs the transfer events from Korf Log, and at least one loaded match has none.": "new",
+ "Rebounds collected after a shot that did not score. Attacking: the shooting team keeps the ball. Defensive: the other team collects it. With a division chosen, it is the division that collected the rebound.": "new",
+ "Rebounds by type": "new",
+ "Rebound type": "new"
 }
