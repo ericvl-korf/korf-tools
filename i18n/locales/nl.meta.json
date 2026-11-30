@@ -510,5 +510,9 @@
  "· {time_left_phrase} left": "new",
  "‹ Back": "old",
  "← Left (Zone A)": "old",
- "✓ Finished in": "new"
+ "✓ Finished in": "new",
+ "Goal · assist {player_name}": "new",
+ "No assist": "new",
+ "Assist · {team_name} · Division {division_number}": "new",
+ "Assist · {team_name}": "new"
 }
