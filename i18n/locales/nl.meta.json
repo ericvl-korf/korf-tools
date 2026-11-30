@@ -558,5 +558,11 @@
  "Share of passes not followed by a forced or unforced error, by how long the pass was": "new",
  "Pass accuracy by pass length": "new",
  "{accurate_pass_count} of {pass_total_count, plural, one {# pass} other {# passes}} without an error ({percentage_text})": "new",
- "Pass length": "new"
+ "Pass length": "new",
+ "Heat map of pass positions on the whole court": "new",
+ "Where passes are received": "new",
+ "Where passes are played from": "new",
+ "Passing heat map": "new",
+ "Where on the court passes are tracked. Every team is turned to attack to the right, so the left half is its own defensive half. Each map is scaled to its own busiest spot.": "new",
+ "Darker yellow means more passes. The shaded areas are the 2.5 m zones around the posts.": "new"
 }
