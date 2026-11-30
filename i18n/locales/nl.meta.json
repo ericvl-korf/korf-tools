@@ -514,5 +514,13 @@
  "Goal · assist {player_name}": "new",
  "No assist": "new",
  "Assist · {team_name} · Division {division_number}": "new",
- "Assist · {team_name}": "new"
+ "Assist · {team_name}": "new",
+ "Limits the shot visuals below (goals by block, shot %, distance, shot types and assists) to shots taken by one division": "new",
+ "{assist_count, plural, one {# assist} other {# assists}}": "new",
+ "{assisted_goal_count} of {goal_total_count, plural, one {# goal} other {# goals}} had an assist ({percentage_text})": "new",
+ "Assists": "new",
+ "Who set up the goals; goals logged with no assist are not counted for any player": "new",
+ "Assists per player": "new",
+ "No assists logged.": "new",
+ "No division was logged for {team_names_without_division}, so their shots are left out when a division is chosen.": "new"
 }
