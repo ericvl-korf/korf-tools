@@ -2466,14 +2466,23 @@ function hlTrkParse(txt){
 }
 function hlFollowCurve(a,d,half){
   if(!HLTRK) return null;
-  var P=HLTRK.pts.filter(function(p){return !p.h||!half||p.h===half;}).filter(function(p){return p.t>=a-1.5&&p.t<=a+d+1.5;});
+  var P=HLTRK.pts.filter(function(p){return !p.h||!half||p.h===half;}).filter(function(p){return p.t>=a-2.5&&p.t<=a+d+2.5;});
   if(P.length<2) return null;
-  var step=Math.max(1/3,d/60),n=Math.max(2,Math.round(d/step)+1),xs=[],ts=[],i,j,k;
-  for(i=0;i<n;i++){var t=Math.min(d,i*d/(n-1)),ta=a+t;ts.push(t);
-    j=0;while(j<P.length&&P[j].t<ta) j++;
-    var v=j<=0?P[0].x:(j>=P.length?P[P.length-1].x:(P[j].t===P[j-1].t?P[j].x:P[j-1].x+(P[j].x-P[j-1].x)*(ta-P[j-1].t)/(P[j].t-P[j-1].t)));
-    xs.push(v);}
-  xs=xs.map(function(v,q){var s=0,c=0;for(var w=-1;w<=1;w++){var z=xs[q+w];if(z!=null){s+=z;c++;}}return s/c;});
+  /* 1. Drop detections that jump away from their neighbours (the finder sometimes picks up another ball or a spot on the wall). */
+  var med=function(v){v=v.slice().sort(function(x,y){return x-y;});return v[Math.floor(v.length/2)];};
+  var Q=P.filter(function(p,q){var nb=[];for(var w=-3;w<=3;w++){if(P[q+w]) nb.push(P[q+w].x);}return nb.length<4||Math.abs(p.x-med(nb))<0.15;});
+  if(Q.length<2) Q=P;
+  /* 2. Put the ball's x on a fine time grid and smooth it with a bell-shaped window, so the picture glides instead of changing direction at every detection (they are only about 3 per second). */
+  var g=0.1,span=d+4,ng=Math.round(span/g)+1,raw=[],i,j,k,t0=a-2;
+  for(i=0;i<ng;i++){var ta=t0+i*g;j=0;while(j<Q.length&&Q[j].t<ta) j++;
+    raw.push(j<=0?Q[0].x:(j>=Q.length?Q[Q.length-1].x:(Q[j].t===Q[j-1].t?Q[j].x:Q[j-1].x+(Q[j].x-Q[j-1].x)*(ta-Q[j-1].t)/(Q[j].t-Q[j-1].t))));}
+  var sg=0.55/g,hw=Math.ceil(sg*2.5),ker=[],ks=0;
+  for(k=-hw;k<=hw;k++){var kv=Math.exp(-k*k/(2*sg*sg));ker.push(kv);ks+=kv;}
+  var sm=raw.map(function(v,q){var s=0,c=0;for(var w=-hw;w<=hw;w++){var z=raw[Math.min(ng-1,Math.max(0,q+w))];s+=z*ker[w+hw];c+=ker[w+hw];}return s/c;});
+  /* 3. Sample the smoothed line for the clip (the crop expression stays short enough for a Windows command line). */
+  var step=Math.max(0.25,d/48),n=Math.max(2,Math.round(d/step)+1),xs=[],ts=[];
+  for(i=0;i<n;i++){var t=Math.min(d,i*d/(n-1)),gi=(a+t-t0)/g,i0=Math.floor(gi),fr=gi-i0;
+    ts.push(t);xs.push(sm[i0]+(sm[Math.min(ng-1,i0+1)]-sm[i0])*fr);}
   return {ts:ts,xs:xs};
 }
 /* The ball's x (0 to 1 of the picture width) at time t seconds into a clip, from a curve made by hlFollowCurve. */
