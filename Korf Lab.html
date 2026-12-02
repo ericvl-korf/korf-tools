@@ -792,8 +792,8 @@ function possOf(m){
     if(h===2&&half===1){half=2;close(Math.min(Math.max(hb,start),Math.max(t,start)));cur=mk(oth(st0),'attack');}
     if(ev==='pass'){var x1=parseFloat(r.x_m),y1=parseFloat(r.y_m),x2=parseFloat(r.x2_m),y2=parseFloat(r.y2_m);
       prev={team:r.team,t:t,m:m,half:h,x1:x1,y1:y1,x2:x2,y2:y2,len:(isFinite(x1)&&isFinite(y1)&&isFinite(x2)&&isFinite(y2))?Math.sqrt((x2-x1)*(x2-x1)+(y2-y1)*(y2-y1)):null,dv:(cur&&cur.team===r.team&&m.hasX)?cur.dv:0,err:'',sn:0,reb:false};PL.push(prev);pend.push(prev);
-      /* a pass that ended outside the court is a failed pass: the defence gets the ball (out_defence) or the attack starts again (out_attack) */
-      if(r.detail==='out_defence'||r.detail==='out_attack'){prev.err='unforced';close(t);cur=mk(r.detail==='out_defence'?oth(r.team):r.team,r.detail==='out_defence'?'transfer':'attack');prev=null;pend=[];}}
+      /* a pass that ended outside the court is a failed pass: the defence gets the ball (out_defence, which is followed by an unforced error turnover) or the attack starts again (out_attack) */
+      if(r.detail==='out_attack'){prev.err='unforced';close(t);cur=mk(r.team,'attack');prev=null;pend=[];}}
     else{if(ev==='turnover'&&prev&&prev.team===r.team&&(r.detail==='forced'||r.detail==='unforced')) prev.err=r.detail;prev=null;}
     if(ev!=='pass'){if(ev==='shot'){sn++;var rb=r.outcome==='rebound'&&r.rebounder_team===r.team;pend.forEach(function(q){if(q.team===r.team&&!q.sn){q.sn=sn;q.reb=rb;}});}pend=[];}
     if(ev==='shot'){

@@ -682,7 +682,7 @@
  "Pass length needs pass positions, and at least one loaded match counted passes without them.": "Passlengte heeft pass-posities nodig, en minstens één geladen wedstrijd telde passes zonder posities.",
  "Pass length over time": "Passlengte over tijd",
  "Pass out of the court": "Pass uit het veld",
- "Pass out of the court. {team_name} get the ball.": "Pass uit het veld. {team_name} krijgt de bal.",
+ "Pass out of the court, logged as an unforced error. {team_name} get the ball.": "Pass uit het veld, vastgelegd als eigen fout. {team_name} krijgt de bal.",
  "Pass out of the court. {team_name} keep the ball.": "Pass uit het veld. {team_name} houdt de bal.",
  "Pass tracking": "Passes loggen",
  "Passes": "Passes",
