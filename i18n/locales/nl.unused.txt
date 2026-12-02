@@ -1,1 +1,5 @@
+Clock only (video stays)
+Go back 1 second on the match clock only. The video does not move. Events after that time are removed.
+Go forward 1 second on the match clock only. The video does not move.
+Move the match clock only
 Referee calls: pick Penalty, Free pass, or both.
