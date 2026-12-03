@@ -6300,7 +6300,7 @@
   ],
   "lines": {
    "log": [
-    4008
+    4010
    ]
   }
  },
@@ -9708,8 +9708,8 @@
   }
  },
  {
-  "key": "Remove the last event (Ctrl+Z)",
-  "message": "Remove the last event (Ctrl+Z)",
+  "key": "Remove the last event (Ctrl+Z or Esc)",
+  "message": "Remove the last event (Ctrl+Z or Esc)",
   "apps": [
    "log"
   ],
@@ -11305,8 +11305,7 @@
   ],
   "lines": {
    "log": [
-    1654,
-    3944
+    1654
    ]
   }
  },
