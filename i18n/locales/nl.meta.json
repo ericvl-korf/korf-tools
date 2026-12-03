@@ -321,6 +321,7 @@
  "Red card": "new",
  "Referee calls: pick Penalty, Free pass or Yellow and red cards.": "new",
  "Referee calls<small>Tiles above the court</small>": "composed",
+ "Remove the last event (Ctrl+Z or Esc)": "new",
  "Remove video": "old",
  "Remove {player_or_substitute}": "composed",
  "Removed the last event ({event_label}).": "composed",

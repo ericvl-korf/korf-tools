@@ -763,7 +763,7 @@
  "Referee calls<small>Tiles above the court</small>": "Fluitsignalen<small>Knoppen boven het veld</small>",
  "Reload": "Opnieuw laden",
  "Remove": "Verwijderen",
- "Remove the last event (Ctrl+Z)": "Het laatste log verwijderen (Ctrl+Z)",
+ "Remove the last event (Ctrl+Z or Esc)": "Het laatste log verwijderen (Ctrl+Z of Esc)",
  "Remove video": "Video verwijderen",
  "Remove {player_or_substitute}": "Verwijderen {player_or_substitute}",
  "Removed the last event ({event_label}).": "Laatste log ({event_label}) verwijderd.",
