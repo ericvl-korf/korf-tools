@@ -20,6 +20,8 @@ Korf Lab reads the event logs saved by Korf Log (and shot exports from Yellow Bu
 
 ![Figure 1. The opening question: Korf Log files, Yellow Bucket files or Sample file. Korf Log files is chosen, with its Load file(s) button.](images/lab-1.png)
 
+**Extra time:** when a Korf Log match went into extra time (events logged as e.g. 60:00 +01:11), Korf Lab uses it everywhere time matters. Possession and minutes in attack or defence, the timelines, the 5-minute blocks and the shot map and heat map snapshots all run on past full time. The last block shows as *60+ · extra time*, the score progression and substitution charts mark the end of regular time with an orange dashed line and show the extra time at the end of the axis (for example *60′ +01:11*), and the match header and match table mention it (*+01:11 extra time*). Extra time at half time shifts the second half accordingly.
+
 ## 2. Filters and pages
 
 The filter bar sits under the data sources and applies to every page.
