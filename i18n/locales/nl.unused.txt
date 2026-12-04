@@ -1,10 +1,19 @@
 * 20% off on season agreement (min. 10 matches).
 <a href="mailto:eric.vanlooy1982@gmail.com?subject=Korf%20match%20tracking%20request&amp;body=Hi%20Eric%2C%0A%0AI%27d%20like%20to%20book%20match%20tracking.%0A%0ATracking%20option%20%28basic%20%C2%A35%20or%20full%20%C2%A310%29%3A%0ASingle%20match%20or%20season%20agreement%20%28min.%2010%20matches%2C%2020%25%20off%29%3F%0AClub%3A%0ALeague%3A%0ATeam%20name%3A%0AOpponent%20name%3A%0AMatch%20date%3A%0A%0APlayer%20names%20%28line-up%20and%20subs%29%2C%20our%20team%3A%0A%0APlayer%20names%20%28line-up%20and%20subs%29%2C%20opponent%20%28if%20known%29%3A%0A%0AYouTube%20link%28s%29%20to%20the%20match%20video%20%28one%20per%20half%20if%20it%20is%20split%29%3A%0A%0AThanks%21">Email Eric</a> to get started: the email is pre-filled with what I need (player names and the YouTube link).
 <b>£5 per match*, basic tracking:</b> line-ups, shots and goals, without passes and shot types.<br><b>£10 per match*, full tracking:</b> line-ups, shots and goals, plus every pass and the type of each shot.
+Avg attack length
 Clock only (video stays)
 Don't have time to track? Match tracking service from £5
+For {team_label}
 Go back 1 second on the match clock only. The video does not move. Events after that time are removed.
 Go forward 1 second on the match clock only. The video does not move.
+Goal % multi-shot
+Goal % single shot
 I can track your matches for you, from a video of the match, and send you the event log, ready for Korf Lab.
 Move the match clock only
 Referee calls: pick Penalty, Free pass, or both.
+Second chances and tempo
+collected in defence
+first to last event
+shots kept alive
+{percentage_text} of attacks
