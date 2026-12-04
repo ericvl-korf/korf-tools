@@ -1183,7 +1183,7 @@ function build(){
       var s=num(r.seconds);m.maxS=Math.max(m.maxS,s);
       if(r.event==='shot'){
         var d=parseFloat(r.distance_from_post_m),a=parseFloat(r.angle_deg),
-            o={m:m,team:r.team,r:r,k:shotKey(r),goal:r.outcome==='goal',out:outKey(r.outcome),d:isFinite(d)?d:null,a:isFinite(a)?a:null,t:s,half:halfOf(r.period),player:r.player,div:r.division||(adiv(r.team)?String(adiv(r.team)):''),g:r.gender,ast:String(r.assist||'').trim(),dv:Number(r.division)||adiv(r.team),rdv:(r.outcome==='rebound'&&r.rebounder_team&&r.rebounder_team!==r.team&&base[r.rebounder_team])?3-adiv(r.rebounder_team):0};
+            o={m:m,team:r.team,r:r,k:shotKey(r),goal:r.outcome==='goal',out:outKey(r.outcome),d:isFinite(d)?d:null,a:isFinite(a)?a:null,t:s,half:halfOf(r.period),player:r.player,div:r.division||(adiv(r.team)?String(adiv(r.team)):''),g:r.gender,ast:String(r.assist||'').trim(),dv:Number(r.division)||adiv(r.team),odv:(base[r.team===home?away:home]?3-adiv(r.team===home?away:home):0),rdv:(r.outcome==='rebound'&&r.rebounder_team&&r.rebounder_team!==r.team&&base[r.rebounder_team])?3-adiv(r.rebounder_team):0};
         o.rb=(r.outcome==='rebound')?(r.rebounder_team===r.team?'rebound_att':'rebound_def'):o.out;
         o.rng=r.range||(o.d==null?'':(o.d<=2.5?'close':(o.d<=5?'mid':'long')));
         m.shots.push(o);m.goals[r.team]=(m.goals[r.team]||0)+(o.goal?1:0);if(o.goal) gl++;
@@ -1254,14 +1254,14 @@ function sstat(ms,side){
   ms.forEach(function(m){
     var part=side.has(m.home)||side.has(m.away);
     m.shots.forEach(function(s){
-      if(!side.has(s.team)&&part){S.opp++;if(s.goal) S.oppG++;}
+      if(!side.has(s.team)&&part&&(!side.dv||s.odv===side.dv)){S.opp++;if(s.goal) S.oppG++;}
       if(side.has(s.team)&&(!side.dv||s.dv===side.dv)){
         S.shots++;if(s.goal) S.goals++;if(s.d!=null){S.dSum+=s.d;S.dN++;}
         if(s.k==='penalty'){S.pen[1]++;if(s.goal) S.pen[0]++;}
         if(s.k==='freepass'){S.fp[1]++;if(s.goal) S.fp[0]++;}
         if(s.out==='rebound'&&s.r.rebounder_team===s.team) S.reb1++;
       }
-      if(s.out==='rebound'&&s.r.rebounder_team&&s.r.rebounder_team!==s.team&&side.has(s.r.rebounder_team)) S.reb2++;
+      if(s.out==='rebound'&&s.r.rebounder_team&&s.r.rebounder_team!==s.team&&side.has(s.r.rebounder_team)&&(!side.dv||s.rdv===side.dv)) S.reb2++;
     });
     m.atts.forEach(function(a){
       if(!side.has(a.team)||a.set||(side.dv&&a.dv!==side.dv)) return;
@@ -1293,7 +1293,7 @@ function teamPage(ms){
     if(sub&&sub.charAt(0)==='\u0001') return '<div class="kpi dual"><span class="lbl">'+l+'</span><b>'+v+'<span class="dsep"> / </span>'+sub.slice(1)+'</b><small>'+i18n.th('Div 1')+' / '+i18n.th('Div 2')+'</small></div>';
     return kpi(l,v,sub);
   }
-  out+='<section class="card wide" data-card="kpi"><div class="card-head"><div class="ch"><h2>'+esc(dvMode()==='cmp'?view.team:pr.label)+' <button type="button" class="qm" data-tip="'+esc(i18n.t('Divisions')+'\n'+i18n.t('Divisions come from the logged players. For a team with no named players, Division 1 is assumed to be the division that attacks first.'))+'" aria-label="'+i18n.th('More information')+'">?</button></h2><span class="sub">'+i18n.t('{match_count, plural, one {# match} other {# matches}}',{match_count:ms.length})+(view.team&&dvMode()==='cmp'?' '+i18n.t('· Division 1 against Division 2'):view.team?' '+i18n.t('· against {opponent_name}',{opponent_name:view.opp?esc(view.team):(oppName()?esc(oppName()):i18n.t('all opponents'))}):(' '+i18n.t('· all teams')))+'</span><span class="sub">'+setupLine(ms)+'</span></div>'+cardCtl('kpi')+'</div><div class="kpis">'+kpi2(i18n.t('Goals'),PS.goals,ov(opp&&opp.goals))+kpi2(i18n.t('Shots'),PS.shots,ov(opp&&opp.shots))+kpi2(i18n.t('Shot %'),pf(PS.goals,PS.shots),ov(opp&&pf(opp.goals,opp.shots)))+(dvMode()!=='both'?'':kpi2(i18n.t('Rebound %'),pf(PS.reb1+PS.reb2,PS.shots-PS.goals+PS.opp-PS.oppG),ov(opp&&pf(opp.reb1+opp.reb2,opp.shots-opp.goals+opp.opp-opp.oppG))))+kpi2(i18n.t('Attacking rebound %'),pf(PS.reb1,PS.shots-PS.goals),ov(opp&&pf(opp.reb1,opp.shots-opp.goals)))+(dvMode()!=='both'?'':kpi2(i18n.t('Defensive rebound %'),pf(PS.reb2,PS.opp-PS.oppG),ov(opp&&pf(opp.reb2,opp.opp-opp.oppG))))+(HAS.att?kpi2(i18n.t('Open-play attacks'),PS.att,ov(opp&&opp.att))+kpi2(i18n.t('Goals / attack'),pf(PS.attGoal,PS.att),ov(opp&&pf(opp.attGoal,opp.att)))+
+  out+='<section class="card wide" data-card="kpi"><div class="card-head"><div class="ch"><h2>'+esc(dvMode()==='cmp'?view.team:pr.label)+' <button type="button" class="qm" data-tip="'+esc(i18n.t('Divisions')+'\n'+i18n.t('Divisions come from the logged players. For a team with no named players, Division 1 is assumed to be the division that attacks first.'))+'" aria-label="'+i18n.th('More information')+'">?</button></h2><span class="sub">'+i18n.t('{match_count, plural, one {# match} other {# matches}}',{match_count:ms.length})+(view.team&&dvMode()==='cmp'?' '+i18n.t('· Division 1 against Division 2'):view.team?' '+i18n.t('· against {opponent_name}',{opponent_name:view.opp?esc(view.team):(oppName()?esc(oppName()):i18n.t('all opponents'))}):(' '+i18n.t('· all teams')))+'</span><span class="sub">'+setupLine(ms)+'</span></div>'+cardCtl('kpi')+'</div><div class="kpis">'+kpi2(i18n.t('Goals'),PS.goals,ov(opp&&opp.goals))+kpi2(i18n.t('Shots'),PS.shots,ov(opp&&opp.shots))+kpi2(i18n.t('Shot %'),pf(PS.goals,PS.shots),ov(opp&&pf(opp.goals,opp.shots)))+(kpi2(i18n.t('Rebound %'),pf(PS.reb1+PS.reb2,PS.shots-PS.goals+PS.opp-PS.oppG),ov(opp&&pf(opp.reb1+opp.reb2,opp.shots-opp.goals+opp.opp-opp.oppG))))+kpi2(i18n.t('Attacking rebound %'),pf(PS.reb1,PS.shots-PS.goals),ov(opp&&pf(opp.reb1,opp.shots-opp.goals)))+(kpi2(i18n.t('Defensive rebound %'),pf(PS.reb2,PS.opp-PS.oppG),ov(opp&&pf(opp.reb2,opp.opp-opp.oppG))))+(HAS.att?kpi2(i18n.t('Open-play attacks'),PS.att,ov(opp&&opp.att))+kpi2(i18n.t('Goals / attack'),pf(PS.attGoal,PS.att),ov(opp&&pf(opp.attGoal,opp.att)))+
     (HAS.pass?kpi2(i18n.t('Passes / attack'),PS.att?(PS.passes/PS.att).toFixed(1):'–',ov(opp&&(opp.att?(opp.passes/opp.att).toFixed(1):'–'))):'')+kpi2(i18n.t('Turnovers'),PS.turn,ov(opp&&opp.turn)):'')+(HAS.pass&&HAS.plen?kpi2(i18n.t('Average pass length'),passStat(ms,pr).avg.toFixed(1)+' m',ov(opp&&(passStat(ms,sides[1]).avg.toFixed(1)+' m'))):'')+(HAS.pass&&HAS.perr?kpi2(i18n.t('Pass accuracy'),Math.round(passStat(ms,pr).acc)+'%',ov(opp&&(Math.round(passStat(ms,sides[1]).acc)+'%'))):'')+(HAS.poss?kpi2(i18n.t('Possession'),Math.round(possShare(ms,pr))+'%',ov(opp&&(Math.round(possShare(ms,sides[1]))+'%'))):'')+'</div><p class="note">'+i18n.th('Goals cannot be rebounded, so they are left out of the rebound percentages. Rebound % = rebounds collected ÷ all shots that did not score. Attacking rebound % = rebounds collected by the shooting team ÷ its own shots that did not score. Defensive rebound % = rebounds collected by the defending team ÷ opponent shots that did not score. {turnover_note}',{turnover_note:i18n.html(HAS.att?i18n.t('Turnovers = open-play attacks that ended with the ball lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}.',{turnover_extra:HAS.turn?i18n.t(', or a logged turnover'):''}):i18n.t('Attack, pass and turnover figures are left out because these files do not record passes or turnovers.'))})+'</p></section>';
 
   /* head to head */
@@ -1303,8 +1303,7 @@ function teamPage(ms){
     [i18n.t('Turnovers'),function(s){return s.turn;},0,0,'att'],[i18n.t('Attacking rebounds'),function(s){return s.reb1;}],[i18n.t('Defensive rebounds'),function(s){return s.reb2;}],
     [i18n.t('Penalties scored'),function(s){return s.pen[0];}],[i18n.t('Free pass goals'),function(s){return s.fp[0];}]];
   var hrows=[],hl=[];
-  var TWO=[i18n.t('Rebound %'),i18n.t('Defensive rebound %'),i18n.t('Defensive rebounds')],dvSplit=sides.some(function(x){return x.dv;});
-  HM=HM.filter(function(h){return (!h[4]||HAS[h[4]])&&!(dvSplit&&TWO.indexOf(h[0])>=0);});
+  HM=HM.filter(function(h){return !h[4]||HAS[h[4]];});
   HM.forEach(function(h){
     var vals=ST.map(h[1]),mx=Math.max.apply(null,vals.concat([0.0001]));
     sides.forEach(function(sd,i){

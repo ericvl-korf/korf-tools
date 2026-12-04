@@ -37,7 +37,7 @@ The filter bar sits under the data sources and applies to every page.
 
 ![Figure 2. Team dashboard: the Team, Match and Print dropdowns and headline statistics, including the rebound percentages, with the opponent's figures under each number.](images/lab-2.png)
 
-- **Headline numbers:** goals, shots, shot %, the rebound percentages and more, with the opponent's figures under each number. The **?** next to the team name explains where divisions come from. In **Both (Compare)** each number shows Division 1 / Division 2 side by side.
+- **Headline numbers:** goals, shots, shot %, the rebound percentages and more, with the opponent's figures under each number. The **?** next to the team name explains where divisions come from. In **Both (Compare)** each number shows Division 1 / Division 2 side by side. This includes Rebound % and Defensive rebound %: a division's defensive figures count the rebounds it collected and the opponent's missed shots taken while it was defending.
 - **Head to head:** the two teams (or Division 1 against Division 2) side by side on the main measures.
 - **Possession:** the share of match time each team has the ball, split into attack (ball in the attacking half) and transfer (ball in the own half, until it moves to attack).
 - **Score progression:** cumulative goals, with a dashed line at half time.
