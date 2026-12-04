@@ -24,10 +24,9 @@ Korf Lab reads the event logs saved by Korf Log (and shot exports from Yellow Bu
 
 The filter bar sits under the data sources and applies to every page.
 
-- **Team:** a single choice. With one match it lists the two teams and All teams. With several matches it lists the team found in every match (for example Team A only), **Opponents only** (all of that team's opponents together, compared with the team) and All teams. If the matches share no team, every team is listed.
-- **Division:** when the logs record divisions (the two groups of four, or of three, players who take turns to attack and defend), choose Div 1, Div 2 or **Both**, or **Both (Compare)** to show Division 1 against Division 2 side by side wherever the page supports it. Division choices are available when a single team is selected.
+- **Team and Division (on each card):** there is no Team or Division choice in the filter bar. Instead every card that can be split by team has its own **Team** dropdown in its header, and every card that can be split by division has its own **Division** dropdown next to it, so you can show Team A's shot map beside Team B's passing map. Cards start on **All teams**. With one match the Team dropdown lists the two teams and All teams. With several matches it lists the team found in every match (for example Team A only), **Opponents only** (all of that team's opponents together, compared with the team) and All teams. If the matches share no team, every team is listed. Division choices are Div 1, Div 2, **Both** or **Both (Compare)**, and work once a card is set to one team whose logs record divisions. The Players page has one Team dropdown in its profile card, which sets whose players appear. The Attack replay and the Highlights page keep their own team filters.
 - **Match:** a multi-select. Tick the matches you want, or tick **Select all**. The Team choices follow the matches you tick.
-- **Print:** report and export choices (section 6 and section 7).
+- **Print:** report and export choices. Under **Team report** and **Coach report** you pick the team the report is made for (a team, or All teams). See section 6 and section 7.
 - **Pages:** switch between **Team**, **Players** and **Highlights**.
 - **Only shared stats:** when several matches are selected, Korf Lab shows a stat only if every selected match logged it, for example passes, turnovers, shot types, shooter gender and division, player rebounds and minutes. A line under the filters names what is hidden. Untick the match that lacks it and the stat comes back. If shot types are missing from some matches, distance shots and runners count as plain open-play shots.
 - **Chart or table:** most cards have a **Chart / Table** switch; the table holds the same numbers. Hover a mark for its figures.
@@ -127,7 +126,7 @@ The Highlights page lists every logged shot and turns the shots you pick into cl
 
 ## 6. Print reports
 
-Choose a report in the **Print** dropdown next to the Match filter.
+Choose a report in the **Print** dropdown next to the Match filter. Under Team report and Coach report, pick the team the report is made for.
 
 - **Team report:** a paginated PDF of the team dashboard for the team and match you have selected. Unlike the screen, which shows one shot map at a time, the printed report shows several shot maps side by side, one for each way of colouring the shots (see Figures 12 and 13).
 - **Coach report:** team statistics followed by every player.
