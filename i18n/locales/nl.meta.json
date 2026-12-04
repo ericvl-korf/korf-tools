@@ -253,6 +253,7 @@
  "Medium (5–10 m)": "new",
  "Mid (2.5–5 m)": "new",
  "Minimum 30 × 15": "old",
+ "More information": "new",
  "Most of the match is weak, so the overall offset will not be applied. Check that this is the right video file for the half and that its start time is about right.": "new",
  "Moved {offset_event_count, plural, one {# event} other {# events}} by the overall offset.": "new",
  "Multi-shot attack · {team_name}": "composed",
