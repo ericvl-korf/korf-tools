@@ -951,6 +951,7 @@
  "The ball finder did not find the ball in these clips.": "De baltracker heeft de bal in deze fragmenten niet gevonden.",
  "The ball positions come from your log; nothing had to be searched.": "De balposities komen uit je wedstrijdlog; er hoefde niets gezocht te worden.",
  "The court size is locked once events are logged.": "De veldgrootte ligt vast zodra er logs zijn geregistreerd.",
+ "The last {minute_count} minutes until then": "De laatste {minute_count} minuten tot dan",
  "The match is at full time.": "De wedstrijd is afgelopen.",
  "The match video is split into one video per half": "De wedstrijd heeft één video per helft",
  "The number of periods is locked once events are logged.": "Het aantal periodes ligt vast zodra er logs zijn geregistreerd.",
