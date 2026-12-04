@@ -12025,6 +12025,18 @@
   }
  },
  {
+  "key": "The last {minute_count} minutes until then",
+  "message": "The last {minute_count} minutes until then",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1340
+   ]
+  }
+ },
+ {
   "key": "The match is at full time.",
   "message": "The match is at full time.",
   "apps": [
