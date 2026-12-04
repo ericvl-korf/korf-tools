@@ -1167,6 +1167,15 @@ function build(){
     var base={},gl=0;
     rows.forEach(function(r){if(r.event!=='lineup'||!r.player||!r.team) return;var dv=Number(r.division)||0;if(r.detail==='attack'&&dv) base[r.team]=dv;else if(r.detail==='defence'&&dv&&!base[r.team]) base[r.team]=3-dv;});
     (function(){var g=0;rows.forEach(function(r){if(r.event!=='shot') return;var dv=Number(r.division)||0;if(dv&&r.team&&!base[r.team]) base[r.team]=(Math.floor(g/2)%2)?3-dv:dv;if(r.outcome==='goal') g++;});})();
+    /* a team with no named players: assume the division attacking in its first attack is Division 1 (the divisions swap after every second goal of the match) */
+    [home,away].forEach(function(t){
+      if(base[t]) return;
+      var g=0,found=false;
+      for(var ri=0;ri<rows.length&&!found;ri++){var rr=rows[ri];
+        if(rr.team===t&&(rr.event==='shot'||rr.event==='pass'||rr.event==='turnover')){base[t]=(Math.floor(g/2)%2)?2:1;found=true;}
+        else if(rr.event==='shot'&&rr.outcome==='goal') g++;
+      }
+    });
     m.base=base;m.hasX=rows.some(function(r){return r.event==='transfer';});
     function adiv(t,g){var b=base[t];if(g==null) g=gl;return b?((Math.floor(g/2)%2)?3-b:b):0;}
     var A={};
@@ -1174,7 +1183,7 @@ function build(){
       var s=num(r.seconds);m.maxS=Math.max(m.maxS,s);
       if(r.event==='shot'){
         var d=parseFloat(r.distance_from_post_m),a=parseFloat(r.angle_deg),
-            o={m:m,team:r.team,r:r,k:shotKey(r),goal:r.outcome==='goal',out:outKey(r.outcome),d:isFinite(d)?d:null,a:isFinite(a)?a:null,t:s,half:halfOf(r.period),player:r.player,div:r.division,g:r.gender,ast:String(r.assist||'').trim(),dv:Number(r.division)||adiv(r.team),rdv:(r.outcome==='rebound'&&r.rebounder_team&&r.rebounder_team!==r.team&&base[r.rebounder_team])?3-adiv(r.rebounder_team):0};
+            o={m:m,team:r.team,r:r,k:shotKey(r),goal:r.outcome==='goal',out:outKey(r.outcome),d:isFinite(d)?d:null,a:isFinite(a)?a:null,t:s,half:halfOf(r.period),player:r.player,div:r.division||(adiv(r.team)?String(adiv(r.team)):''),g:r.gender,ast:String(r.assist||'').trim(),dv:Number(r.division)||adiv(r.team),rdv:(r.outcome==='rebound'&&r.rebounder_team&&r.rebounder_team!==r.team&&base[r.rebounder_team])?3-adiv(r.rebounder_team):0};
         o.rb=(r.outcome==='rebound')?(r.rebounder_team===r.team?'rebound_att':'rebound_def'):o.out;
         o.rng=r.range||(o.d==null?'':(o.d<=2.5?'close':(o.d<=5?'mid':'long')));
         m.shots.push(o);m.goals[r.team]=(m.goals[r.team]||0)+(o.goal?1:0);if(o.goal) gl++;
@@ -1960,6 +1969,7 @@ function renderOverview(){
         }
       });
       m.shots.forEach(function(q){if(q.k==='distance'||q.k==='runner') f.typed=1;});
+      if(f.dv&&f.shots) f.div=1;
       f.att=f.pass||f.turn?1:0;
       return f;
     });
