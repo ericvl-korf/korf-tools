@@ -3,6 +3,7 @@
 <b>£5 per match*, basic tracking:</b> line-ups, shots and goals, without passes and shot types.<br><b>£10 per match*, full tracking:</b> line-ups, shots and goals, plus every pass and the type of each shot.
 Avg attack length
 Choose a team to split by division.
+Choose a team, and load logs that record divisions, to split by division
 Clock only (video stays)
 Create a separate team + player report PDF for each player you select
 Create a separate, anonymised Korf Lab page for each player you select

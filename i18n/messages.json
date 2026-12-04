@@ -2269,8 +2269,8 @@
   }
  },
  {
-  "key": "Choose a team, and load logs that record divisions, to split by division",
-  "message": "Choose a team, and load logs that record divisions, to split by division",
+  "key": "Choose a team, with a log that records named players or attacks, to split by division",
+  "message": "Choose a team, with a log that records named players or attacks, to split by division",
   "apps": [
    "lab"
   ],
@@ -4085,6 +4085,31 @@
    "log": [
     1587,
     2742
+   ]
+  }
+ },
+ {
+  "key": "Divisions",
+  "message": "Divisions",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1296
+   ]
+  }
+ },
+ {
+  "key": "Divisions come from the logged players. For a team with no named players, Division 1 is assumed to be the division that attacks first.",
+  "message": "Divisions come from the logged players. For a team with no named players, Division 1 is assumed to be the division that attacks first.",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    983,
+    1296
    ]
   }
  },
@@ -7277,7 +7302,8 @@
   ],
   "lines": {
    "lab": [
-    973
+    973,
+    1296
    ]
   }
  },
