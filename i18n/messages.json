@@ -1340,8 +1340,8 @@
   }
  },
  {
-  "key": "Attacking fouls made",
-  "message": "Attacking fouls made",
+  "key": "Attacking fouls",
+  "message": "Attacking fouls",
   "apps": [
    "lab"
   ],
@@ -3579,8 +3579,8 @@
   }
  },
  {
-  "key": "Defensive fouls made",
-  "message": "Defensive fouls made",
+  "key": "Defensive fouls",
+  "message": "Defensive fouls",
   "apps": [
    "lab"
   ],
@@ -4685,8 +4685,8 @@
   }
  },
  {
-  "key": "Errors and fouls come from the logged turnovers: unforced and forced errors made are the team's own error turnovers, errors forced are the opponent's forced errors, attacking fouls are attacking foul turnovers and defensive fouls are the penalties and free passes awarded to the opponent. ",
-  "message": "Errors and fouls come from the logged turnovers: unforced and forced errors made are the team's own error turnovers, errors forced are the opponent's forced errors, attacking fouls are attacking foul turnovers and defensive fouls are the penalties and free passes awarded to the opponent. ",
+  "key": "Errors and fouls are counted from the logged turnovers, so they are not a breakdown of Turnovers above. Turnovers also include attacks lost through a defended shot, a defensive rebound or the ball going out, and leave out a logged error that came after a shot. Unforced and forced errors and attacking fouls are the team's own logged turnovers; Errors forced are the opponent's forced errors; Defensive fouls are the penalties and free passes awarded to the opponent.",
+  "message": "Errors and fouls are counted from the logged turnovers, so they are not a breakdown of Turnovers above. Turnovers also include attacks lost through a defended shot, a defensive rebound or the ball going out, and leave out a logged error that came after a shot. Unforced and forced errors and attacking fouls are the team's own logged turnovers; Errors forced are the opponent's forced errors; Defensive fouls are the penalties and free passes awarded to the opponent.",
   "apps": [
    "lab"
   ],
@@ -5310,19 +5310,8 @@
   ],
   "lines": {
    "lab": [
+    1331,
     1379
-   ]
-  }
- },
- {
-  "key": "Forced errors made",
-  "message": "Forced errors made",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1331
    ]
   }
  },
@@ -13264,19 +13253,8 @@
   ],
   "lines": {
    "lab": [
+    1331,
     1379
-   ]
-  }
- },
- {
-  "key": "Unforced errors made",
-  "message": "Unforced errors made",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1331
    ]
   }
  },
