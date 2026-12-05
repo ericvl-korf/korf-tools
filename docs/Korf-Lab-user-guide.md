@@ -46,7 +46,7 @@ The filter bar sits under the data sources and applies to every page.
 
 ![Figure 3. Score progression: cumulative goals for both teams, with a dashed line at half time.](images/lab-3.png)
 
-- **Goals by 5-minute block** and **Shot % by distance** (open play only).
+- **Goals by 5-minute block** and **Shot % by distance** (open play only; the **Close / mid / long** and **1 m bands** buttons switch the x axis between the three ranges and 1 m bands like the shot distance histogram).
 - **Shot distance histogram:** shots in each 1 m band from the post (the last band collects everything beyond 12 m), one set of bars per team.
 - **Shot types and outcomes:** how each type of shot ended, and the share that scored.
 
