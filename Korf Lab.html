@@ -3056,6 +3056,15 @@ $('#ybCancel').addEventListener('click',function(){$('#ybDlg').hidden=true;ybNex
 $('#ybSave').addEventListener('click',function(){ybGo(false);});
 $('#ybView').addEventListener('click',function(){ybGo(true);});
 
+/* Timeline strips of one card (shot map, passing heat map) side by side, e.g. Division 1 and Division 2: scrolling one scrolls the others to the same place */
+var STRIPSYNC=false;
+document.addEventListener('scroll',function(e){
+  var t=e.target;if(STRIPSYNC||!t||!t.classList||!t.classList.contains('pstrip')) return;
+  var c=t.closest('.card');if(!c) return;
+  STRIPSYNC=true;
+  c.querySelectorAll('.pstrip').forEach(function(o){if(o!==t&&Math.abs(o.scrollLeft-t.scrollLeft)>0.5) o.scrollLeft=t.scrollLeft;});
+  requestAnimationFrame(function(){STRIPSYNC=false;});
+},true);
 /* ---------- attack replay (screen only): steps through one attack on the full court ---------- */
 var RP={team:'',seq:0,step:-1,spd:1,timer:null,key:'',seqs:[],mode:'',pi:0,hold:0};
 function rpNum(v){var n=parseFloat(v);return isFinite(n)?n:null;}
