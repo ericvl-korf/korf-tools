@@ -25,3 +25,4 @@ collected in defence
 first to last event
 shots kept alive
 {percentage_text} of attacks
+Result
