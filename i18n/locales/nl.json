@@ -1395,5 +1395,16 @@
  "e.g. rebound, pass length": "bijv. rebound, passlengte",
  "No visuals match": "Geen visuals gevonden",
  "Section": "Sectie",
- "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.": "Elke aanval telt één keer mee, alleen dynamische aanvallen. Schoten gevolgd door een aanvallende rebound of uitbal voor het aanvallende team, worden bij dezelfde aanvalsactie geteld. Het label naast de balk toont het aandeel aanvallen dat in een goal eindigde en het aandeel dat verloren ging: een verdedigd schot, een verdedigende rebound, uitbal waarbij de verdediging de bal krijgt{turnover_extra}. De rest valt onder Overig, bijvoorbeeld een aanval die wordt afgebroken door het einde van een helft."
+ "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.": "Elke aanval telt één keer mee, alleen dynamische aanvallen. Schoten gevolgd door een aanvallende rebound of uitbal voor het aanvallende team, worden bij dezelfde aanvalsactie geteld. Het label naast de balk toont het aandeel aanvallen dat in een goal eindigde en het aandeel dat verloren ging: een verdedigd schot, een verdedigende rebound, uitbal waarbij de verdediging de bal krijgt{turnover_extra}. De rest valt onder Overig, bijvoorbeeld een aanval die wordt afgebroken door het einde van een helft.",
+ "Targets": "Doelen",
+ "Set a target to compare results against. It shows as a marker on the summary tiles and as a dashed line on the charts it applies to. Higher is better for every target. Counts are per match. Targets are saved in this browser.": "Stel een doel in om resultaten mee te vergelijken. Het verschijnt als markering bij de samenvattingstegels en als stippellijn in de grafieken waarop het van toepassing is. Voor elk doel geldt: hoger is beter. Aantallen zijn per wedstrijd. Doelen worden in deze browser bewaard.",
+ "Shot count": "Aantal schoten",
+ "Goal count": "Aantal doelpunten",
+ "Per match · higher is better": "Per wedstrijd · hoger is beter",
+ "Higher is better": "Hoger is beter",
+ "Clear targets": "Doelen wissen",
+ "Target reached": "Doel gehaald",
+ "Below target": "Onder doel",
+ "Target {target_text}": "Doel {target_text}",
+ "{target_value} per match": "{target_value} per wedstrijd"
 }
