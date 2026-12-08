@@ -255,6 +255,7 @@ details.card>summary::-webkit-details-marker{display:none}
 details.card>summary::after{content:var(--i18n-show,"Show");font:600 .8rem var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
 details.card[open]>summary::after{content:var(--i18n-hide,"Hide")}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:16px;align-items:stretch}
+@media(min-width:1001px){.sec[data-sec=oth] .dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.sec[data-sec=oth] .card[data-card=errtime]{grid-column:span 2}.sec[data-sec=oth] .card.wide{grid-column:1/-1}}
 .wide{grid-column:1/-1}
 .ch{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ch .sub{max-width:62ch}
@@ -1645,7 +1646,7 @@ function teamPage(ms){
     });
     cp+='</div>';
     var table2=tbl([i18n.t('Match'),i18n.t('Team'),i18n.t('Forced errors'),i18n.t('Unforced errors'),i18n.t('Total')],rows);
-    return card('errtime',title,i18n.t('Running total of forced (solid line) and unforced (dashed line) errors through the match, with a dot for each error; dashed vertical line marks the end of the first half. A shaded area (solid for forced, hatched for unforced errors) marks where a team made at least 3 times as many errors of that type as the opponent within 10 minutes, and either the opponent made at least 2 or the team itself made at least 5'),cp,{wide:true,table:table2,ctl:ctl,legend:'<div class="lg">'+lg2.join('')+'</div>'});
+    return card('errtime',title,i18n.t('Running total of forced (solid line) and unforced (dashed line) errors through the match, with a dot for each error; dashed vertical line marks the end of the first half. A shaded area (solid for forced, hatched for unforced errors) marks where a team made at least 3 times as many errors of that type as the opponent within 10 minutes, and either the opponent made at least 2 or the team itself made at least 5'),cp,{table:table2,ctl:ctl,legend:'<div class="lg">'+lg2.join('')+'</div>'});
   }
   if(HAS.pass){
     sides=SDP('passing');
@@ -2413,7 +2414,7 @@ function renderOverview(){
     window.__variantRender=false;
   }
   TSELON=false;
-  var SECS=[['tgt',i18n.t('Targets'),['targets']],['sum',i18n.t('Summary Stats'),['kpi','poss','score','blocks','trend','']],['sho',i18n.t('Shots'),['dist','hist','types','map','mapT','mapO']],['att',i18n.t('Other Attack'),HAS.ast?['replay','attacks','atypes','passes','assists','divg']:['replay','attacks','passes','atypes','divg']],['pas',i18n.t('Passing'),['passing','plen','pacc','ptime','patime','pheat','overp']],['oth',i18n.t('Other'),null]],secH={};
+  var SECS=[['tgt',i18n.t('Targets'),['targets']],['sum',i18n.t('Summary Stats'),['kpi','poss','score','blocks','trend','']],['sho',i18n.t('Shots'),['dist','hist','types','map','mapT','mapO']],['att',i18n.t('Other Attack'),HAS.ast?['replay','attacks','atypes','passes','assists','divg']:['replay','attacks','passes','atypes','divg']],['pas',i18n.t('Passing'),['passing','plen','pacc','ptime','patime','pheat','overp']],['oth',i18n.t('Other'),['errtime','rebtime']]],secH={};
   baseP.forEach(function(x){var i=cid(x),v=free&&i&&TSEL.indexOf(i)>=0?cteamOf(i):'all',html=(v!=='all'&&vars[v]&&vars[v][i])||x,k='oth';
     SECS.forEach(function(s){if(s[2]&&s[2].indexOf(i)>=0) k=s[0];});(secH[k]=secH[k]||[]).push({i:i,html:html});});
   $('#teamGrid').innerHTML=SECS.filter(function(s){return secH[s[0]];}).map(function(s){return '<details class="sec"'+(view.secOpen&&view.secOpen[s[0]]?' open':'')+' data-sec="'+s[0]+'"><summary><h2>'+esc(s[1])+'</h2></summary><div class="dgrid">'+secH[s[0]].map(function(x,n){var p=s[2]?s[2].indexOf(x.i):-1;return {p:p<0?999:p,n:n,html:x.html};}).sort(function(a,b){return a.p-b.p||a.n-b.n;}).map(function(x){return x.html;}).join('')+'</div></details>';}).join('');rpMount();
