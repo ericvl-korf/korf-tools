@@ -1493,7 +1493,7 @@ function teamPage(ms){
     lg2.push('<span>'+ico(0)+i18n.t('Forced errors')+'</span>','<span>'+ico(1)+i18n.t('Unforced errors')+'</span>');
     if(esd.length===2&&!esd[0].dvSide&&!esd[1].dvSide) lg2.push('<span><i style="background:var(--muted);opacity:.35"></i>'+i18n.t('Shaded: 3x or more the opponent\'s errors in 10 minutes (hatched = unforced)')+'</span>');
     ms.forEach(function(m){
-      var W=300,H=170,l=26,r=26,t=10,b=22,pw=W-l-r,ph=H-t-b;
+      var W=ms.length===1?520:300,H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
       function X(s){return l+pw*s/Te;} function Y(g){return t+ph*(1-g/cs.max);}
       var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(i18n.t('Cumulative forced and unforced errors, {match_name}',{match_name:m.name}))+'">';
       for(var v=0;v<=cs.max+1e-9;v+=cs.step) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" style="font-size:10px">'+v+'</text>';
@@ -1534,7 +1534,7 @@ function teamPage(ms){
     });
     cp+='</div>';
     var table2=tbl([i18n.t('Match'),i18n.t('Team'),i18n.t('Forced errors'),i18n.t('Unforced errors'),i18n.t('Total')],rows);
-    return card('errtime',title,i18n.t('Running total of forced (solid line) and unforced (dashed line) errors through the match, with a dot for each error; dashed vertical line marks the end of the first half. A shaded area (solid for forced, hatched for unforced errors) marks where a team made at least 3 times as many errors of that type as the opponent within 10 minutes, and either the opponent made at least 2 or the team itself made at least 5'),cp,{wide:true,table:table2,ctl:ctl,legend:'<div class="lg">'+lg2.join('')+'</div>'});
+    return card('errtime',title,i18n.t('Running total of forced (solid line) and unforced (dashed line) errors through the match, with a dot for each error; dashed vertical line marks the end of the first half. A shaded area (solid for forced, hatched for unforced errors) marks where a team made at least 3 times as many errors of that type as the opponent within 10 minutes, and either the opponent made at least 2 or the team itself made at least 5'),cp,{table:table2,ctl:ctl,legend:'<div class="lg">'+lg2.join('')+'</div>'});
   }
   if(HAS.pass){
     sides=SDP('passing');
@@ -1648,7 +1648,7 @@ function teamPage(ms){
   var gmax=1;ms.forEach(function(m){Object.keys(m.goals).forEach(function(k){gmax=Math.max(gmax,m.goals[k]);});});
   var gs=scale(gmax),sp='<div class="mini-grid">';
   ms.forEach(function(m){
-    var W=300,H=170,l=26,r=26,t=10,b=22,pw=W-l-r,ph=H-t-b;
+    var W=ms.length===1?520:300,H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
     function X(s){return l+pw*s/Tmax;} function Y(g){return t+ph*(1-g/gs.max);}
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+i18n.th('Score progression, {match_name}',{match_name:m.name})+'">';
     for(var v=0;v<=gs.max+1e-9;v+=gs.step) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" style="font-size:10px">'+v+'</text>';
@@ -1675,7 +1675,7 @@ function teamPage(ms){
   sp+='</div>';
   var spt=tbl([i18n.t('Match'),i18n.t('Team'),i18n.t('Goals'),i18n.t('First half'),i18n.t('Second half')],[].concat.apply([],ms.map(function(m){return [m.home,m.away].map(function(t){var g1=m.shots.filter(function(q){return q.team===t&&q.goal&&q.half===1;}).length,g2=m.goals[t]-g1;return [esc(m.name),esc(t),m.goals[t],g1,g2];});})));
   var tset={};ms.forEach(function(m){tset[m.home]=1;tset[m.away]=1;});
-  out+=card('score',i18n.t('Score progression'),i18n.t('Cumulative goals through the match; dashed line marks the end of the first half. A shaded band marks momentum: 3 or more goals in a row by one team, starting from the last goal of the other team'),sp,{wide:true,table:spt,legend:leg(Object.keys(tset).sort().map(function(t){return {c:tcol(t),l:t};}))});
+  out+=card('score',i18n.t('Score progression'),i18n.t('Cumulative goals through the match; dashed line marks the end of the first half. A shaded band marks momentum: 3 or more goals in a row by one team, starting from the last goal of the other team'),sp,{table:spt,legend:leg(Object.keys(tset).sort().map(function(t){return {c:tcol(t),l:t};}))});
 
   /* goals per 5 min block */
   sides=SD('blocks');
