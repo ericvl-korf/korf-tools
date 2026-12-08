@@ -9,6 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-12-08** **Korf Lab:** the Targets section has a team slicer that chooses which teams the targets apply to.
 - **2026-12-08** **Korf Lab:** a new first **Targets** section: set targets for shot count, goal count, shot % and rebound %, shown as markers on the summary tiles and dashed lines on Shot % by distance, Rebound % over time and Match by match.
 - **2026-12-08** **Korf Lab:** the sections on the team page now start collapsed.
 - **2026-12-08** **Korf Lab:** the How attacks end help text now explains the % goal and % lost figures, and the legend labels drop the "Turnover: " prefix.
