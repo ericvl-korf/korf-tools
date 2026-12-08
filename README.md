@@ -9,6 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-12-08** **Korf Lab:** terminology harmonised: every goals-out-of-shots figure is now called Shot % (shot type outcomes, attack types, gender comparison); the Passes per attack table column is Goals / attack; shot outcomes use Ball out, Defended shot and Attacking / Defensive rebound; the gender comparison's team success rate is now Overall Rebound %; Dutch uses Schot % throughout.
 - **2026-12-08** **Korf Lab:** Forced and unforced errors over time is now two-thirds width with Rebound % over time beside it, at the same height.
 - **2026-12-08** **Korf Lab:** the Targets section has a team slicer that chooses which teams the targets apply to.
 - **2026-12-08** **Korf Lab:** a new first **Targets** section: set targets for shot count, goal count, shot % and rebound %, shown as markers on the summary tiles and dashed lines on Shot % by distance, Rebound % over time and Match by match.
