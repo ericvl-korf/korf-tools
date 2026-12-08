@@ -1394,5 +1394,6 @@
  "{rebound_count, plural, one {# rebound} other {# rebounds}} from {shot_count, plural, one {# missed shot} other {# missed shots}}": "{rebound_count, plural, one {# rebound} other {# rebounds}} uit {shot_count, plural, one {# gemist schot} other {# gemiste schoten}}",
  "Trend": "Trend",
  "percentage points per 10 minutes": "procentpunt per 10 minuten",
- "Trend (weighted by shot volume in each block)": "Trend (gewogen naar schotvolume in elk blok)"
+ "Trend (weighted by shot volume in each block)": "Trend (gewogen naar schotvolume in elk blok)",
+ "Other Attack": "Overige aanval"
 }
