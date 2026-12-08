@@ -1493,6 +1493,12 @@
   ],
   "lines": {
    "lab": [
+    855,
+    1827,
+    1840,
+    2533,
+    3584,
+    3835,
     3840
    ]
   }
@@ -1508,6 +1514,7 @@
     1548,
     1881,
     1882,
+    1930,
     1938,
     2109,
     2118
@@ -1866,6 +1873,21 @@
   "lines": {
    "log": [
     2449
+   ]
+  }
+ },
+ {
+  "key": "Ball out",
+  "message": "Ball out",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    855,
+    856,
+    1827,
+    1840
    ]
   }
  },
@@ -3771,21 +3793,6 @@
   }
  },
  {
-  "key": "Defended",
-  "message": "Defended",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    855,
-    856,
-    1827,
-    1840
-   ]
-  }
- },
- {
   "key": "Defended shot",
   "message": "Defended shot",
   "apps": [
@@ -3798,6 +3805,10 @@
     2833
    ],
    "lab": [
+    855,
+    856,
+    1827,
+    1840,
     2048,
     2055,
     2530,
@@ -3840,8 +3851,13 @@
   ],
   "lines": {
    "lab": [
+    855,
+    1827,
+    1840,
     2048,
-    2055
+    2055,
+    2533,
+    3584
    ]
   }
  },
@@ -3856,6 +3872,7 @@
     1548,
     1881,
     1882,
+    1931,
     1938,
     2110,
     2118
@@ -6117,32 +6134,6 @@
   }
  },
  {
-  "key": "Goal %",
-  "message": "Goal %",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1840,
-    2064,
-    2081
-   ]
-  }
- },
- {
-  "key": "Goal % by distance range",
-  "message": "Goal % by distance range",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1927
-   ]
-  }
- },
- {
   "key": "Goal count",
   "message": "Goal count",
   "apps": [
@@ -6203,7 +6194,8 @@
   ],
   "lines": {
    "lab": [
-    1546
+    1546,
+    2064
    ]
   }
  },
@@ -9259,22 +9251,7 @@
   ],
   "lines": {
    "lab": [
-    1840,
     2321
-   ]
-  }
- },
- {
-  "key": "Out of bounds",
-  "message": "Out of bounds",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    855,
-    856,
-    1827
    ]
   }
  },
@@ -9397,6 +9374,19 @@
   "lines": {
    "lab": [
     1753
+   ]
+  }
+ },
+ {
+  "key": "Overall Rebound %",
+  "message": "Overall Rebound %",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1929,
+    1938
    ]
   }
  },
@@ -10395,8 +10385,7 @@
     1507,
     1548,
     1881,
-    1882,
-    1938
+    1882
    ]
   }
  },
@@ -10433,48 +10422,6 @@
   "lines": {
    "log": [
     2827
-   ]
-  }
- },
- {
-  "key": "Rebound by attack",
-  "message": "Rebound by attack",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    855,
-    1827,
-    1840,
-    3584
-   ]
-  }
- },
- {
-  "key": "Rebound by defence",
-  "message": "Rebound by defence",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    855,
-    1827,
-    1840,
-    3584
-   ]
-  }
- },
- {
-  "key": "Rebound by {attack_or_defence}{rebounder_phrase}",
-  "message": "Rebound by {attack_or_defence}{rebounder_phrase}",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    2533
    ]
   }
  },
@@ -11675,6 +11622,8 @@
    "lab": [
     1507,
     1545,
+    1840,
+    2081,
     2107,
     2118,
     2122,
@@ -11697,6 +11646,18 @@
   "lines": {
    "lab": [
     1808
+   ]
+  }
+ },
+ {
+  "key": "Shot % by distance range",
+  "message": "Shot % by distance range",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1927
    ]
   }
  },
@@ -12110,8 +12071,8 @@
   }
  },
  {
-  "key": "Shots, goals and distances are grouped by the gender of the shooter, rebounds by the gender of the player who took the rebound, for {team_label}. Goal % is goals out of the shooter's own shots. The team success rate under the rebound charts is for the whole team, as in the summary: rebound % is out of all missed shots of both teams, attacking out of the team's own misses and defensive out of the opponents' misses. The rebound charts show how those rebounds are shared between Female and Male, so each pair adds up to 100%; a missed rebound is not credited to a gender. Distance ranges: close up to 2.5 m, mid up to 5 m, long beyond. Players of unknown gender are left out of the shares{skipped_text}.",
-  "message": "Shots, goals and distances are grouped by the gender of the shooter, rebounds by the gender of the player who took the rebound, for {team_label}. Goal % is goals out of the shooter's own shots. The team success rate under the rebound charts is for the whole team, as in the summary: rebound % is out of all missed shots of both teams, attacking out of the team's own misses and defensive out of the opponents' misses. The rebound charts show how those rebounds are shared between Female and Male, so each pair adds up to 100%; a missed rebound is not credited to a gender. Distance ranges: close up to 2.5 m, mid up to 5 m, long beyond. Players of unknown gender are left out of the shares{skipped_text}.",
+  "key": "Shots, goals and distances are grouped by the gender of the shooter, rebounds by the gender of the player who took the rebound, for {team_label}. Shot % is goals out of the shooter's own shots. The Overall Rebound % under the rebound charts is for the whole team, as in the summary: rebound % is out of all missed shots of both teams, attacking out of the team's own misses and defensive out of the opponents' misses. The rebound charts show how those rebounds are shared between Female and Male, so each pair adds up to 100%; a missed rebound is not credited to a gender. Distance ranges: close up to 2.5 m, mid up to 5 m, long beyond. Players of unknown gender are left out of the shares{skipped_text}.",
+  "message": "Shots, goals and distances are grouped by the gender of the shooter, rebounds by the gender of the player who took the rebound, for {team_label}. Shot % is goals out of the shooter's own shots. The Overall Rebound % under the rebound charts is for the whole team, as in the summary: rebound % is out of all missed shots of both teams, attacking out of the team's own misses and defensive out of the opponents' misses. The rebound charts show how those rebounds are shared between Female and Male, so each pair adds up to 100%; a missed rebound is not credited to a gender. Distance ranges: close up to 2.5 m, mid up to 5 m, long beyond. Players of unknown gender are left out of the shares{skipped_text}.",
   "apps": [
    "lab"
   ],
@@ -12989,19 +12950,6 @@
   "lines": {
    "lab": [
     799
-   ]
-  }
- },
- {
-  "key": "Team success rate",
-  "message": "Team success rate",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1935,
-    1938
    ]
   }
  },
@@ -14816,15 +14764,11 @@
   "key": "attack",
   "message": "attack",
   "apps": [
-   "log",
-   "lab"
+   "log"
   ],
   "lines": {
    "log": [
     3271
-   ],
-   "lab": [
-    2533
    ]
   }
  },
@@ -14909,18 +14853,6 @@
   "lines": {
    "lab": [
     1593
-   ]
-  }
- },
- {
-  "key": "defence",
-  "message": "defence",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    2533
    ]
   }
  },
