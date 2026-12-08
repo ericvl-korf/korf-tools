@@ -355,7 +355,6 @@
  "Double-click (or double-tap) to log a shot.": "Dubbelklik (of dubbeltik) om een schot te loggen.",
  "Download this match as a backup file": "Deze wedstrijd downloaden als back-upbestand",
  "Download this match as a backup file you can import later": "Download een back-upbestand dat je later kunt importeren",
- "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack.": "Elke aanval telt één keer mee, alleen dynamische aanvallen. Schoten gevolgd door een aanvallende rebound of uitbal voor het aanvallende team, worden bij dezelfde aanvalsactie geteld",
  "Each dot is a player; click one to open their profile": "Elke stip is een speler; klik op een stip om het profiel te openen",
  "Each half has its own video. Enter the video time at which the clock starts in each one (use 0:00 if the video starts right at the whistle).": "Elke helft heeft een eigen video. Vul bij elke video de tijd in waarop de klok start (vul 00:00 in als de video precies bij het fluitsignaal begint).",
  "Each hexagon is coloured by its number of passes; hover for the count. The blue areas are the 2.5 m zones around the posts.": "Elke zeshoek is gekleurd naar het aantal passes; beweeg erover voor het aantal. De blauwe vlakken zijn de zones van 2,5 m rond de palen.",
@@ -1071,10 +1070,6 @@
  "Turnover – forced error": "Balverovering – afgedwongen fout",
  "Turnover – shot clock": "Balverovering – schotklok",
  "Turnover – unforced error": "Balverovering – onnodige fout",
- "Turnover: ball out, defence gets it": "Balverovering: uitbal, verdediging krijgt de bal",
- "Turnover: defended shot": "Balverovering: verdedigd schot",
- "Turnover: defensive rebound": "Balverovering: verdedigende rebound",
- "Turnover: logged turnover": "Balverovering: gelogde balverovering",
  "Turnovers": "Balverovering",
  "Turnovers = open-play attacks that ended with the ball lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}.": "Balveroveringen = dynamische aanvallen die eindigden met balverlies: een verdedigd schot, een verdedigende rebound, uitbal waarbij de verdediging de bal krijgt{turnover_extra}.",
  "Turnovers in total": "Totale balveroveringen",
@@ -1399,5 +1394,6 @@
  "Search visuals": "Visuals zoeken",
  "e.g. rebound, pass length": "bijv. rebound, passlengte",
  "No visuals match": "Geen visuals gevonden",
- "Section": "Sectie"
+ "Section": "Sectie",
+ "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.": "Elke aanval telt één keer mee, alleen dynamische aanvallen. Schoten gevolgd door een aanvallende rebound of uitbal voor het aanvallende team, worden bij dezelfde aanvalsactie geteld. Het label naast de balk toont het aandeel aanvallen dat in een goal eindigde en het aandeel dat verloren ging: een verdedigd schot, een verdedigende rebound, uitbal waarbij de verdediging de bal krijgt{turnover_extra}. De rest valt onder Overig, bijvoorbeeld een aanval die wordt afgebroken door het einde van een helft."
 }

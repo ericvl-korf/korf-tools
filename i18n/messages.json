@@ -285,7 +285,8 @@
   ],
   "lines": {
    "lab": [
-    1507
+    1507,
+    2004
    ]
   }
  },
@@ -1927,6 +1928,7 @@
   ],
   "lines": {
    "lab": [
+    1998,
     3525
    ]
   }
@@ -3759,6 +3761,7 @@
     2833
    ],
    "lab": [
+    1998,
     2005,
     2480,
     3525,
@@ -3800,6 +3803,7 @@
   ],
   "lines": {
    "lab": [
+    1998,
     2005
    ]
   }
@@ -4567,8 +4571,8 @@
   }
  },
  {
-  "key": "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack.",
-  "message": "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack.",
+  "key": "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.",
+  "message": "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.",
   "apps": [
    "lab"
   ],
@@ -7192,6 +7196,7 @@
   ],
   "lines": {
    "lab": [
+    1998,
     2005
    ]
   }
@@ -13742,54 +13747,6 @@
    "log": [
     991,
     881
-   ]
-  }
- },
- {
-  "key": "Turnover: ball out, defence gets it",
-  "message": "Turnover: ball out, defence gets it",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1998
-   ]
-  }
- },
- {
-  "key": "Turnover: defended shot",
-  "message": "Turnover: defended shot",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1998
-   ]
-  }
- },
- {
-  "key": "Turnover: defensive rebound",
-  "message": "Turnover: defensive rebound",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1998
-   ]
-  }
- },
- {
-  "key": "Turnover: logged turnover",
-  "message": "Turnover: logged turnover",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1998
    ]
   }
  },
