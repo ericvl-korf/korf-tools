@@ -9,6 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-12-08** **Korf Log:** an **Adjust clock** row above Speed has −10 s, −1 s, +1 s and +10 s buttons that move the match clock without moving the video, for when the start of the match was not recorded.
 - **2026-12-07** **Korf Lab:** the Team page has a **Gender comparison** card: shots, goals, average shot and goal distance, shots, goals and goal % by distance range, rebounds, rebound % and attacking and defensive rebound %, also by shot distance, for female and male shooters side by side.
 - **2026-12-07** **Korf Lab:** the team **Shot map** has a **Distance** filter: tick any of **Close** (up to 2.5 m), **Mid** (2.5–5 m) and **Long** (over 5 m).
 - **2026-12-07** **Korf Lab:** the **Shot locations** map in a player's profile now has the same views as the team shot map (**Shots**, **Density**, **Filled contours**, **Hexbin**, **Zones**), the colour choices (player, shot type, half, division, gender and match), shot type, half and mark size, plus a **Timeline** in 15-minute blocks (only that period or everything so far). With several matches loaded, **Matches: Compare match by match** draws one map per match, on the Players page and on the team shot map. Dutch translations added.
