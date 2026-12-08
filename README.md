@@ -9,6 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-12-08** **Korf Lab:** the Head to head visual is gone (the summary shows the same numbers); the summary adds **Penalty conversion** and **Free pass conversion** and stays on two rows; Match by match and Match results only show when two or more matches are loaded; the Team slicer on each card is now multi-select, with **Both (Compare)** when two teams are ticked.
 - **2026-12-08** **Korf Log:** an **Adjust clock** row above Speed has −10 s, −1 s, +1 s and +10 s buttons that move the match clock without moving the video, for when the start of the match was not recorded.
 - **2026-12-07** **Korf Lab:** the Team page has a **Gender comparison** card: shots, goals, average shot and goal distance, shots, goals and goal % by distance range, rebounds, rebound % and attacking and defensive rebound %, also by shot distance, for female and male shooters side by side.
 - **2026-12-07** **Korf Lab:** the team **Shot map** has a **Distance** filter: tick any of **Close** (up to 2.5 m), **Mid** (2.5–5 m) and **Long** (over 5 m).
