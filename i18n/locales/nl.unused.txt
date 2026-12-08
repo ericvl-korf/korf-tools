@@ -9,20 +9,28 @@ Clock only (video stays)
 Create a separate team + player report PDF for each player you select
 Create a separate, anonymised Korf Lab page for each player you select
 Defensive rebound % by shot distance
+Division 1 against Division 2
 Don't have time to track? Match tracking service from £5
 For {team_label}
+Free pass goals
 Go back 1 second on the match clock only. The video does not move. Events after that time are removed.
 Go forward 1 second on the match clock only. The video does not move.
 Goal % multi-shot
 Goal % single shot
+Goals per attack %
+Head to head
 I can track your matches for you, from a video of the match, and send you the event log, ready for Korf Lab.
 Move the match clock only
+Penalties scored
 Print or save the team report as a paginated PDF
 Print the team report followed by stats for every player
 Referee calls: pick Penalty, Free pass, or both.
 Second chances and tempo
+Teams side by side
 collected in defence
 first to last event
+its opponents
 shots kept alive
 {percentage_text} of attacks
+{team_label} against {opponent_name}
 Result
