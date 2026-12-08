@@ -167,7 +167,7 @@ h2{font-size:1.15rem;font-weight:700;letter-spacing:.06em;text-transform:upperca
 .top p{margin:4px 0 0;color:var(--muted);max-width:60ch}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px;align-items:stretch}
 input[type=text],input[type=search]{font:500 .95rem var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;min-height:42px;padding:.4rem .6rem;min-width:0;width:100%}
 .btn{font:600 .92rem var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;min-height:42px;padding:.4rem .9rem;cursor:pointer}
 .btn:hover{background:var(--surface-2)}
@@ -250,7 +250,7 @@ details.card>summary{cursor:pointer;list-style:none;display:flex;justify-content
 details.card>summary::-webkit-details-marker{display:none}
 details.card>summary::after{content:var(--i18n-show,"Show");font:600 .8rem var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
 details.card[open]>summary::after{content:var(--i18n-hide,"Hide")}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:16px;align-items:start}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:16px;align-items:stretch}
 .wide{grid-column:1/-1}
 .ch{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ch .sub{max-width:62ch}
@@ -262,6 +262,8 @@ details.card[open]>summary::after{content:var(--i18n-hide,"Hide")}
 #tip.help{max-width:340px}
 @media print{.ch .sub.hd{display:block}.qm{display:none!important}}
 .seg.sm button{min-height:32px;padding:.2rem .8rem;font-size:.85rem}
+/* slicers and chart/table toggles in a visual's header are 20% smaller */
+.card-head select{font-size:.76rem}.card-head .seg button,.card-head .seg.sm button{font-size:.68rem}
 .kpi small{color:var(--muted);font-size:.8rem}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted)}
 .lg span{display:inline-flex;align-items:center;gap:6px}
@@ -280,7 +282,7 @@ details.card[open]>summary::after{content:var(--i18n-hide,"Hide")}
 .hm{display:flex;flex-direction:column;gap:2px;min-width:0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:16px}
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
-.pgrid{grid-auto-flow:row dense;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:20px;align-items:start}
+.pgrid{grid-auto-flow:row dense;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:20px;align-items:stretch}
 .pmap{max-width:360px}.pmapx{grid-column:1/-1;min-width:0}.pmapx .pm svg{max-width:420px}.pmapx .ptile{flex:0 0 210px}.pmbar{margin:4px 0 8px}.pmbar .grp select{min-height:34px}.pmleg{margin-top:6px}.pmap svg{display:block;width:100%;height:auto;border-radius:10px}
 .sp{margin-top:14px}
 td.hc{text-align:center;font-weight:600;min-width:3rem}td.hz{text-align:center;color:var(--muted)}
@@ -1493,7 +1495,7 @@ function teamPage(ms){
     lg2.push('<span>'+ico(0)+i18n.t('Forced errors')+'</span>','<span>'+ico(1)+i18n.t('Unforced errors')+'</span>');
     if(esd.length===2&&!esd[0].dvSide&&!esd[1].dvSide) lg2.push('<span><i style="background:var(--muted);opacity:.35"></i>'+i18n.t('Shaded: 3x or more the opponent\'s errors in 10 minutes (hatched = unforced)')+'</span>');
     ms.forEach(function(m){
-      var W=ms.length===1?520:300,H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
+      var W=ms.length===1?1040:300,H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
       function X(s){return l+pw*s/Te;} function Y(g){return t+ph*(1-g/cs.max);}
       var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(i18n.t('Cumulative forced and unforced errors, {match_name}',{match_name:m.name}))+'">';
       for(var v=0;v<=cs.max+1e-9;v+=cs.step) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" style="font-size:10px">'+v+'</text>';
@@ -1534,7 +1536,7 @@ function teamPage(ms){
     });
     cp+='</div>';
     var table2=tbl([i18n.t('Match'),i18n.t('Team'),i18n.t('Forced errors'),i18n.t('Unforced errors'),i18n.t('Total')],rows);
-    return card('errtime',title,i18n.t('Running total of forced (solid line) and unforced (dashed line) errors through the match, with a dot for each error; dashed vertical line marks the end of the first half. A shaded area (solid for forced, hatched for unforced errors) marks where a team made at least 3 times as many errors of that type as the opponent within 10 minutes, and either the opponent made at least 2 or the team itself made at least 5'),cp,{table:table2,ctl:ctl,legend:'<div class="lg">'+lg2.join('')+'</div>'});
+    return card('errtime',title,i18n.t('Running total of forced (solid line) and unforced (dashed line) errors through the match, with a dot for each error; dashed vertical line marks the end of the first half. A shaded area (solid for forced, hatched for unforced errors) marks where a team made at least 3 times as many errors of that type as the opponent within 10 minutes, and either the opponent made at least 2 or the team itself made at least 5'),cp,{wide:true,table:table2,ctl:ctl,legend:'<div class="lg">'+lg2.join('')+'</div>'});
   }
   if(HAS.pass){
     sides=SDP('passing');
