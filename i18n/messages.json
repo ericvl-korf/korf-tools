@@ -6465,18 +6465,6 @@
   }
  },
  {
-  "key": "Higher is better",
-  "message": "Higher is better",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    1507
-   ]
-  }
- },
- {
   "key": "Highlight reel",
   "message": "Highlight reel",
   "apps": [
@@ -9930,8 +9918,8 @@
   }
  },
  {
-  "key": "Per match · higher is better",
-  "message": "Per match · higher is better",
+  "key": "Per match",
+  "message": "Per match",
   "apps": [
    "lab"
   ],
@@ -11339,8 +11327,8 @@
   }
  },
  {
-  "key": "Set a target to compare results against. It shows as a marker on the summary tiles and as a dashed line on the charts it applies to. Higher is better for every target. Counts are per match. Choose which teams the targets apply to with the team slicer. Targets are saved in this browser.",
-  "message": "Set a target to compare results against. It shows as a marker on the summary tiles and as a dashed line on the charts it applies to. Higher is better for every target. Counts are per match. Choose which teams the targets apply to with the team slicer. Targets are saved in this browser.",
+  "key": "Set a target to compare results against. It shows as a marker on the summary tiles and as a dashed line on the charts it applies to. Counts are per match. Choose which teams the targets apply to with the team slicer. Targets are saved in this browser.",
+  "message": "Set a target to compare results against. It shows as a marker on the summary tiles and as a dashed line on the charts it applies to. Counts are per match. Choose which teams the targets apply to with the team slicer. Targets are saved in this browser.",
   "apps": [
    "lab"
   ],
