@@ -2367,7 +2367,7 @@ function renderOverview(){
   var SECS=[['sum',i18n.t('Summary Stats'),['kpi','poss','score','blocks','trend','']],['sho',i18n.t('Shots'),['dist','hist','types','map','mapT','mapO']],['att',i18n.t('Other Attack'),HAS.ast?['replay','attacks','atypes','passes','assists','divg']:['replay','attacks','passes','atypes','divg']],['pas',i18n.t('Passing'),['passing','plen','pacc','ptime','patime','pheat','overp']],['oth',i18n.t('Other'),null]],secH={};
   baseP.forEach(function(x){var i=cid(x),v=free&&i&&TSEL.indexOf(i)>=0?cteamOf(i):'all',html=(v!=='all'&&vars[v]&&vars[v][i])||x,k='oth';
     SECS.forEach(function(s){if(s[2]&&s[2].indexOf(i)>=0) k=s[0];});(secH[k]=secH[k]||[]).push({i:i,html:html});});
-  $('#teamGrid').innerHTML=SECS.filter(function(s){return secH[s[0]];}).map(function(s){return '<details class="sec"'+(view.secShut&&view.secShut[s[0]]?'':' open')+' data-sec="'+s[0]+'"><summary><h2>'+esc(s[1])+'</h2></summary><div class="dgrid">'+secH[s[0]].map(function(x,n){var p=s[2]?s[2].indexOf(x.i):-1;return {p:p<0?999:p,n:n,html:x.html};}).sort(function(a,b){return a.p-b.p||a.n-b.n;}).map(function(x){return x.html;}).join('')+'</div></details>';}).join('');rpMount();
+  $('#teamGrid').innerHTML=SECS.filter(function(s){return secH[s[0]];}).map(function(s){return '<details class="sec"'+(view.secOpen&&view.secOpen[s[0]]?' open':'')+' data-sec="'+s[0]+'"><summary><h2>'+esc(s[1])+'</h2></summary><div class="dgrid">'+secH[s[0]].map(function(x,n){var p=s[2]?s[2].indexOf(x.i):-1;return {p:p<0?999:p,n:n,html:x.html};}).sort(function(a,b){return a.p-b.p||a.n-b.n;}).map(function(x){return x.html;}).join('')+'</div></details>';}).join('');rpMount();
   TSELON=free;
   var pv=free?(view.pteam||(PE?'t:'+PE.team:'all')):'all';
   $('#playerGrid').innerHTML=withChoice(pv,function(){var m3=pv==='all'?ms:build();fixTypes(m3);return playersPage(m3);});
@@ -3252,8 +3252,8 @@ function withChoice(v,fn){
   box.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b) go(items[Number(b.getAttribute('data-i'))]);});
   document.addEventListener('click',function(e){if(!e.target.closest('.srchgrp')) close();});
 })();
-/* collapsible sections remember what was closed */
-document.addEventListener('toggle',function(e){var d=e.target;if(!d.classList||!d.classList.contains('sec')) return;view.secShut=view.secShut||{};view.secShut[d.getAttribute('data-sec')]=!d.open;},true);
+/* collapsible sections start closed and remember what was opened */
+document.addEventListener('toggle',function(e){var d=e.target;if(!d.classList||!d.classList.contains('sec')) return;view.secOpen=view.secOpen||{};view.secOpen[d.getAttribute('data-sec')]=d.open;},true);
 window.addEventListener('beforeprint',function(){document.querySelectorAll('details.sec:not([open])').forEach(function(d){d.setAttribute('data-wasshut','1');d.open=true;});});
 window.addEventListener('afterprint',function(){document.querySelectorAll('details.sec[data-wasshut]').forEach(function(d){d.removeAttribute('data-wasshut');d.open=false;});});
 document.addEventListener('change',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-rebmode')) return;view.rebMode=t.value;var y=window.scrollY;renderOverview();window.scrollTo(0,y);var n=document.querySelector('select[data-rebmode]');if(n) n.focus({preventScroll:true});});

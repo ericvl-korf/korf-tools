@@ -9,6 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-12-08** **Korf Lab:** the sections on the team page now start collapsed.
 - **2026-12-08** **Korf Lab:** the How attacks end help text now explains the % goal and % lost figures, and the legend labels drop the "Turnover: " prefix.
 - **2026-12-08** **Korf Lab:** a **Search visuals** box at the top finds a visual by keyword and jumps to it (opening its section); Assists now sits next to Passes per attack.
 - **2026-12-08** **Korf Lab:** the Attack section is split into **Shots** (all shot visuals) and **Other Attack**; the Penalties and free passes visual is removed (the summary has the conversion tiles).
