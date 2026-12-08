@@ -9,6 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-12-08** **Korf Lab:** the Rebounds visual is replaced by **Attacking rebounds** and **Defensive rebounds** tiles in the summary, and the summary tiles are grouped (scoring, rebounds, attacks, passing, errors and fouls, set pieces) on two rows.
 - **2026-12-08** **Korf Lab:** a new **Rebound % over time** column chart (10-minute blocks, with a slicer for overall, attacking or defensive rebound % and a trend line per team); Rebounds and Gender comparison moved to the Other section.
 - **2026-12-08** **Korf Lab:** **Both (Compare)** is the default for two teams, and the team page is grouped into collapsible sections (Summary Stats, Attack, Passing, Other).
 - **2026-12-08** **Korf Lab:** the Head to head visual is gone (the summary shows the same numbers); the summary adds **Penalty conversion** and **Free pass conversion** and stays on two rows; Match by match and Match results only show when two or more matches are loaded; the Team slicer on each card is now multi-select, with **Both (Compare)** when two teams are ticked.

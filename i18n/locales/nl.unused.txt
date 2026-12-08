@@ -24,6 +24,8 @@ Move the match clock only
 Penalties scored
 Print or save the team report as a paginated PDF
 Print the team report followed by stats for every player
+Rebounds by type
+Rebounds collected after a shot that did not score. Attacking: the shooting team keeps the ball. Defensive: the other team collects it. With a division chosen, it is the division that collected the rebound.
 Referee calls: pick Penalty, Free pass, or both.
 Second chances and tempo
 Teams side by side
