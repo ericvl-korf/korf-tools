@@ -1387,5 +1387,12 @@
  "Free pass conversion": "Conversie vrije worp",
  "Compare": "Vergelijken",
  "· {first_team} against {second_team}": "· {first_team} tegen {second_team}",
- "Summary Stats": "Samenvatting"
+ "Summary Stats": "Samenvatting",
+ "Rebound % over time": "Rebound % over tijd",
+ "Rebounds collected as a share of the shots that did not score, in each 10-minute block, all matches added together. Rebound %: all shots that did not score. Attacking: the shooting team keeps the ball, of its own missed shots. Defensive: the defending team collects it, of the opponent's missed shots.": "Rebounds als aandeel van de schoten die niet scoorden, per blok van 10 minuten, alle wedstrijden bij elkaar. Rebound %: alle schoten die niet scoorden. Aanvallend: het schietende team houdt de bal, van zijn eigen gemiste schoten. Verdedigend: het verdedigende team pakt hem, van de gemiste schoten van de tegenstander.",
+ "Rebound percentage per ten minute block": "Reboundpercentage per blok van tien minuten",
+ "{rebound_count, plural, one {# rebound} other {# rebounds}} from {shot_count, plural, one {# missed shot} other {# missed shots}}": "{rebound_count, plural, one {# rebound} other {# rebounds}} uit {shot_count, plural, one {# gemist schot} other {# gemiste schoten}}",
+ "Trend": "Trend",
+ "percentage points per 10 minutes": "procentpunt per 10 minuten",
+ "Trend (weighted by shot volume in each block)": "Trend (gewogen naar schotvolume in elk blok)"
 }
