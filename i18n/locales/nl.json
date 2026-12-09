@@ -1426,5 +1426,10 @@
  "All remaining players": "Alle overige spelers",
  "{player_count, plural, one {# player} other {# players}}": "{player_count, plural, one {# speler} other {# spelers}}",
  "Choose which players a set of targets applies to; use + to add a set for the others.": "Kies voor welke spelers een set doelen geldt; gebruik + om een set voor de anderen toe te voegen.",
- "Add a set of targets for the other players": "Een set doelen voor de andere spelers toevoegen"
+ "Add a set of targets for the other players": "Een set doelen voor de andere spelers toevoegen",
+ "1st half: clock at video start": "1e helft: klok bij start video",
+ "2nd half: clock at video start": "2e helft: klok bij start video",
+ "Clock at video start: use it when the video begins after the half has started. For example 00:20 means the video starts 20 seconds into the half, so the clock starts at 00:20 when the video is at 00:00.": "Klok bij start video: gebruik dit als de video begint nadat de helft al is begonnen. Bijvoorbeeld 00:20 betekent dat de video 20 seconden na het begin van de helft start, zodat de klok op 00:20 begint als de video op 00:00 staat.",
+ "The {video_kind} clock at video start must look like 00:20 (minutes:seconds).": "De klok bij start video voor de {video_kind} moet eruitzien als 00:20 (minuten:seconden).",
+ "mm:ss, e.g. 00:20": "mm:ss, bijv. 00:20"
 }
