@@ -1422,5 +1422,9 @@
  "Player profile": "Spelersprofiel",
  "Set a target for the selected player. It shows as a marker on the profile tiles and as a dashed line on the match-by-match charts. Counts are per match played. Average shot distance is a maximum: a shorter distance is on target. Targets are saved in this browser.": "Stel een doel in voor de geselecteerde speler. Het verschijnt als markering op de profieltegels en als stippellijn in de wedstrijd-voor-wedstrijdgrafieken. Aantallen zijn per gespeelde wedstrijd. Gemiddelde schotafstand is een maximum: een kortere afstand haalt het doel.",
  "per match": "per wedstrijd",
- "{average_value} per match": "{average_value} per wedstrijd"
+ "{average_value} per match": "{average_value} per wedstrijd",
+ "All remaining players": "Alle overige spelers",
+ "{player_count, plural, one {# player} other {# players}}": "{player_count, plural, one {# speler} other {# spelers}}",
+ "Choose which players a set of targets applies to; use + to add a set for the others.": "Kies voor welke spelers een set doelen geldt; gebruik + om een set voor de anderen toe te voegen.",
+ "Add a set of targets for the other players": "Een set doelen voor de andere spelers toevoegen"
 }
