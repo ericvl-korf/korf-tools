@@ -427,7 +427,6 @@
  "Fixture": "Wedstrijd",
  "Fixture date *": "Wedstrijddatum *",
  "Fixture week (optional)": "Speelweek (optioneel)",
- "Fixture week <span style=\"font-weight:500;text-transform:none;letter-spacing:0\">(optional)</span>": "Speelweek <span style=\"font-weight:500;text-transform:none;letter-spacing:0\">(optioneel)</span>",
  "Following the ball in the clips": "De bal volgen in de fragmenten",
  "For {team_label}": "Voor {team_label}",
  "For {team_label}. Open play only: attacks without a shot, with one shot, and with several shots (kept alive by an attacking rebound or by the ball going out with the attack keeping it). Length runs from the first to the last event of the attack.": "Voor {team_label}. Alleen open spel: aanvallen zonder schot, met één schot en met meerdere schoten (in leven gehouden door een aanvallende rebound of doordat de bal uit ging en de aanval hem hield). De duur loopt van de eerste tot de laatste gebeurtenis van de aanval.",
@@ -1431,5 +1430,8 @@
  "2nd half: clock at video start": "2e helft: klok bij start video",
  "Clock at video start: use it when the video begins after the half has started. For example 00:20 means the video starts 20 seconds into the half, so the clock starts at 00:20 when the video is at 00:00.": "Klok bij start video: gebruik dit als de video begint nadat de helft al is begonnen. Bijvoorbeeld 00:20 betekent dat de video 20 seconden na het begin van de helft start, zodat de klok op 00:20 begint als de video op 00:00 staat.",
  "The {video_kind} clock at video start must look like 00:20 (minutes:seconds).": "De klok bij start video voor de {video_kind} moet eruitzien als 00:20 (minuten:seconden).",
- "mm:ss, e.g. 00:20": "mm:ss, bijv. 00:20"
+ "mm:ss, e.g. 00:20": "mm:ss, bijv. 00:20",
+ "Fixture week <span class=\"plain\">(optional)</span>": "Speelweek <span class=\"plain\">(optioneel)</span>",
+ "CSV or JSON match files": "CSV- of JSON-wedstrijdbestanden",
+ "CSV match files": "CSV-wedstrijdbestanden"
 }

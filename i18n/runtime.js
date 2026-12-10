@@ -39,7 +39,11 @@
     }
     return out;
   }
-  function num(n,o){try{return new Intl.NumberFormat(LOC==='pseudo'?'en':(LOC==='nl'?'nl-NL':'en-GB'),o).format(n);}catch(e){return String(n);}}
+  /* BCP 47 tag for number, date and sort formatting: follows the app language (not the browser's), and exports (asEnglish) stay English */
+  function tag(){return FORCE_EN||LOC==='pseudo'||LOC==='en'?'en-GB':(LOC==='nl'?'nl-NL':LOC);}
+  function num(n,o){try{return new Intl.NumberFormat(tag(),o).format(n);}catch(e){return String(n);}}
+  function date(d,o){try{return new Intl.DateTimeFormat(tag(),o||{}).format(d);}catch(e){return String(d);}}
+  function cmp(a,b){try{return String(a).localeCompare(String(b),tag());}catch(e){return String(a)<String(b)?-1:String(a)>String(b)?1:0;}}
   /* pseudo locale: every translated string is wrapped in ⟦ ⟧ so untranslated text stands out */
   function pseudo(s){return '⟦'+s+'⟧';}
   function lookup(src,ctx){
@@ -91,7 +95,10 @@
   function initial(){
     var m=/[?&]lang=([\w-]+)/.exec(location.search);if(m)return m[1];
     try{var sv=localStorage.getItem('korf_lang');if(sv)return sv;}catch(e){}
-    return /^nl\b/i.test(navigator.language||'')&&CAT.nl?'nl':'en';
+    /* first language in the browser's preference list that the app has; English otherwise */
+    var prefs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+    for(var i=0;i<prefs.length;i++){var p=String(prefs[i]||'').toLowerCase().split('-')[0];if(p==='en')return 'en';if(CAT[p])return p;}
+    return 'en';
   }
   window.t=t;window.th=th;window.N_=function(s){return s;};
   window.i18n={
@@ -102,7 +109,10 @@
       return wrap(src);},
     locale:function(){return LOC;},set:set,onChange:function(f){LISTEN.push(f);},apply:apply,
     html:function(h){return new Raw(h);},
-    number:num,                                           // i18n.number(2.5) -> "2,5" in Dutch
+    number:num,                                           // i18n.number(2.5) -> "2,5" in Dutch; pass {minimumFractionDigits:1,maximumFractionDigits:1} to fix the decimals
+    date:date,                                            // i18n.date(new Date(), {day:'numeric',month:'short'}) -> "9 dec." in Dutch
+    compare:cmp,                                          // i18n.compare(a,b) for sorting text in the app language
+    tag:tag,                                              // 'nl-NL' / 'en-GB'
     asEnglish:function(fn){FORCE_EN++;try{return fn();}finally{FORCE_EN--;}},   // exports and saved data stay English
     available:function(){return ['en'].concat(Object.keys(CAT));}
   };
