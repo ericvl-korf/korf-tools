@@ -1443,5 +1443,8 @@
  "From {start_distance} m at minute {start_minute} to {end_distance} m at minute {end_minute}": "Van {start_distance} m in minuut {start_minute} naar {end_distance} m in minuut {end_minute}",
  "Shot distance trend line": "Trendlijn van de schotafstand",
  "Minute {minute}, {distance} m from the post": "Minuut {minute}, {distance} m van de paal",
- "Click to highlight": "Klik om te markeren"
+ "Click to highlight": "Klik om te markeren",
+ "Avg. distance": "Gem. afstand",
+ "Att. rebound %": "Aanv. rebound-%",
+ "Def. rebound %": "Verd. rebound-%"
 }

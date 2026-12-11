@@ -57,3 +57,4 @@ Move the match clock back 10 seconds. The video does not move. Events after that
 Move the match clock back 1 second. The video does not move. Events after that time are removed.
 Move the match clock forward 1 second. The video does not move.
 Move the match clock forward 10 seconds. The video does not move.
+Average distance
