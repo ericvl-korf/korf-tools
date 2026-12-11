@@ -53,6 +53,7 @@ The filter bar sits under the data sources and applies to every page.
 
 - **Goals by 5-minute block** and **Shot % by distance** (open play only; the **Close / mid / long** and **1 m bands** buttons switch the x axis between the three ranges and 1 m bands like the shot distance histogram).
 - **Shot distance histogram:** shots in each 1 m band from the post (the last band collects everything beyond 12 m), one set of bars per team.
+- **Shots by distance and time:** every shot with a known distance from the post, placed at the minute it was taken (one tick per minute). Colour and shape show how it ended: goal, attacking rebound, defensive rebound, defended shot or ball out. Each team has its own chart with a **shot distance trend line** (a polynomial of order 2) that shows whether shots move closer or further away as the match goes on. Under the chart, bars show the number of shots in each 10 minutes, and a small table gives the average distance, goal %, and attacking and defensive rebound % for the same blocks. Click any item in the legend to highlight it (click again to clear); you can highlight several at once.
 - **Shot types and outcomes:** how each type of shot ended, and the share that scored.
 
 ![Figure 4. Shot types and outcomes: how each type of shot ended, and the share that scored.](images/lab-4.png)

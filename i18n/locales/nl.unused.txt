@@ -16,7 +16,6 @@ For {team_label}
 Free pass goals
 Go back 1 second on the match clock only. The video does not move. Events after that time are removed.
 Go forward 1 second on the match clock only. The video does not move.
-Goal %
 Goal % by distance range
 Goal % multi-shot
 Goal % single shot
