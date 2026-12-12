@@ -1454,5 +1454,6 @@
  "No rebound, the ball goes into the other half": "Geen rebound, de bal gaat naar de andere helft",
  "Average time in transfer": "Gemiddelde tijd in transfer",
  "{transfer_count, plural, one {# transfer} other {# transfers}}": "{transfer_count, plural, one {# transfer} other {# transfers}}",
- "Average time in transfer is how long a team takes to bring the ball from its own half into attack, per transfer. A longer time for the opponent means your defence slowed it down.": "Gemiddelde tijd in transfer is hoe lang een team erover doet om de bal vanuit de eigen helft in de aanval te brengen, per transfer. Een langere tijd voor de tegenstander betekent dat jouw verdediging die heeft vertraagd."
+ "Average time in transfer is how long a team takes to bring the ball from its own half into attack, per transfer. A longer time for the opponent means your defence slowed it down.": "Gemiddelde tijd in transfer is hoe lang een team erover doet om de bal vanuit de eigen helft in de aanval te brengen, per transfer. Een langere tijd voor de tegenstander betekent dat jouw verdediging die heeft vertraagd.",
+ "The selected matches did not all log what this visual needs. Choose matches that did.": "Niet alle geselecteerde wedstrijden hebben vastgelegd wat deze visual nodig heeft. Kies wedstrijden die dat wel hebben."
 }
