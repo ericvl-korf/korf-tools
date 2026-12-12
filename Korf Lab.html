@@ -2602,7 +2602,7 @@ function renderVariant(ids,v,free,page,any){
   var sn={has:HAS,tk:TKEYS.slice(),tc:TCOL.slice(),nt:NOTYPED,cb:view.colorBy,dv:view.div,gn:view.gen,ty:view.type,hs:window.__hiddenStats,dh:window.__dvHint},vm=view.matches,res,hasAny=null;
   view.matches=ids;window.__variantRender=true;
   try{
-    var run=function(){var m2=build();prepMs(m2,any);hasAny=HAS;fixTypes(m2);return page(m2);};
+    var run=function(){var m2=build();prepMs(m2,any);hasAny=HAS;fixTypes(m2);TSELON=!!window.__ovFree;return page(m2);};
     res=free?withChoice(v,run):run();
   }finally{
     view.matches=vm;window.__variantRender=false;HAS=sn.has;TKEYS.length=0;sn.tk.forEach(function(x){TKEYS.push(x);});TCOL.length=0;sn.tc.forEach(function(x){TCOL.push(x);});NOTYPED=sn.nt;
@@ -2627,7 +2627,7 @@ function renderOverview(){
   /* every card is drawn for its own team: the page is drawn once for each team asked for, and each card is taken from the matching drawing */
   function pieces(h){return h.split(/(?=<section class="card)/);}
   function cid(x){var m=/^<section class="card[^"]*" data-card="([^"]+)"/.exec(x);return m?m[1]:'';}
-  TSELON=free;MSELON=true;
+  window.__ovFree=free;TSELON=free;MSELON=true;
   var baseP=pieces(teamPage(ms)),vars={},uni=null,uniHas=null,uniOnly={};
   /* when a stat is hidden because not every match logged it, the cards that need it still appear, so a match choice can be made on them */
   if(window.__hiddenStats&&window.__hiddenStats.length){var ra=renderVariant([],'all',false,teamPage,true);uni=pieces(ra.html);uniHas=ra.has;}
