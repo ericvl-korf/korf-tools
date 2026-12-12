@@ -2193,7 +2193,7 @@ function renderVideo(){
     if(vlocal.url){URL.revokeObjectURL(vlocal.url);vlocal.url='';}
     var local=!/^https?:$/.test(location.protocol);
     if(lf){vidLocalLoad(fr,lf);$('#vidLink').hidden=true;}else{$('#vidLink').hidden=false;
-    fr.innerHTML=v&&local?'<div class="vidnote"><p>'+i18n.th('YouTube does not play embedded videos in a page opened as a file on this computer (it reports a player configuration error). Open the video on YouTube, or open Korf Log from its web address.')+'</p><a href="'+v.url+'" target="_blank" rel="noopener noreferrer" class="btn sm primary">'+i18n.th('Watch on YouTube')+'</a></div>':v?'<iframe src="https://www.youtube.com/embed/'+v.id+'?rel=0&controls=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(function(){var mt=m.config.meta||{};return vSet(mt)?'&start='+Math.floor(vidTargetNow(m)):(v.start?'&start='+v.start:'');})()+'" title="'+i18n.th('Match video')+'" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>':'';
+    fr.innerHTML=v&&local?'<div class="vidnote"><p>'+i18n.th('YouTube does not play embedded videos in a page opened as a file on this computer (it reports a player configuration error). Open the video on YouTube, or open Korf Log from its web address.')+'</p><a href="'+v.url+'" target="_blank" rel="noopener noreferrer" class="btn sm primary">'+i18n.th('Watch on YouTube')+'</a></div>':v?'<iframe src="https://www.youtube.com/embed/'+v.id+'?rel=0&controls=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(function(){var mt=m.config.meta||{};return vSet(mt)?'&start='+Math.floor(vidTargetNow(m)):(v.start?'&start='+v.start:'');})()+'" title="'+i18n.th('Match video')+'" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>':'';
     vsync.ready=false;vsync.state=-1;vsync.t=null;var fi=fr.querySelector('iframe');if(fi) fi.addEventListener('load',vidHello);
     $('#vidLink').href=v?v.url:'#';}
   }
@@ -2890,13 +2890,11 @@ function renderModal(m,R){
 function placeSheet(){
   var sh=$('#modal .sheet');if(!sh||!ui.popup||ui.popup.kind==='sub'||ui.popup.kind==='card'||ui.popup.kind==='passout'||$('#modal').hidden) return;
   var rc=canvas.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,g=6,l,t,w,h;
-  /* with a video under the court the court can be narrow (video size above 100%): the sheet takes the video's width, and the court's height, so its content is not squashed */
-  var vb=document.body.classList.contains('hasvid')&&!document.body.classList.contains('max')?$('#vidBox'):null,vr=vb&&vb.classList.contains('has')?vb.getBoundingClientRect():null,
-      sl=rc.left,sr=rc.right;if(vr&&vr.width>rc.width+1){sl=Math.min(sl,vr.left);sr=Math.max(sr,vr.right);}
-  var vis=Math.min(vh-g,rc.bottom)-Math.max(g,rc.top);
-  if(rc.width>0&&vis>=Math.min(rc.height*0.85,vh-2*g-1)){l=Math.max(g,sl);t=Math.max(g,rc.top);w=Math.min(vw-g,sr)-l;h=Math.min(vh-g,rc.bottom)-t;}
-  else{w=Math.min(Math.max(rc.width,sr-sl)||vw-2*g,vw-2*g);h=Math.min(rc.height||vh-2*g,vh-2*g);l=(vw-w)/2;t=(vh-h)/2;}
-  sh.classList.toggle('tiny',h<480||w<480);sh.style.cssText='left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;--mh:'+h+'px';
+  /* the sheet keeps the court's height but uses the width that is free around the court (up to 1000 px), centred on the court, so its content is not squashed when the court is narrow (video size above 100%, or Maximise) */
+  var tw=Math.min(vw-2*g,Math.max(rc.width,1000)),cx=(rc.left+rc.right)/2,vis=Math.min(vh-g,rc.bottom)-Math.max(g,rc.top);
+  if(rc.width>0&&vis>=Math.min(rc.height*0.85,vh-2*g-1)){w=tw;l=Math.min(Math.max(g,cx-w/2),vw-g-w);t=Math.max(g,rc.top);h=Math.min(vh-g,rc.bottom)-t;}
+  else{w=tw;h=Math.min(rc.height||vh-2*g,vh-2*g);l=(vw-w)/2;t=(vh-h)/2;}
+  sh.classList.toggle('tiny',h<420||w<480);sh.style.cssText='left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;--mh:'+h+'px';
 }
 window.addEventListener('resize',placeSheet);window.addEventListener('scroll',placeSheet,true);
 /* Referee calls made while the ball is still loose after a shot: the shot is logged as a rebound for the side that gets the ball, then the call is logged as its own event. */
