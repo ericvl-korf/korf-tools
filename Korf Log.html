@@ -278,7 +278,7 @@ details.card summary{cursor:pointer;font:700 1.15rem var(--f-display);letter-spa
 #exMsg,#imMsg{color:var(--muted);font-size:.85rem}
 
 /* ---- popups ---- */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(6,14,11,.6);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:10px}
 @media (min-width:700px){.modal{align-items:center}}
 .sheet{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;width:min(100%,900px);max-height:92vh;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -2890,9 +2890,12 @@ function renderModal(m,R){
 function placeSheet(){
   var sh=$('#modal .sheet');if(!sh||!ui.popup||ui.popup.kind==='sub'||ui.popup.kind==='card'||ui.popup.kind==='passout'||$('#modal').hidden) return;
   var rc=canvas.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,g=6,l,t,w,h;
+  /* with a video under the court the court can be narrow (video size above 100%): the sheet takes the video's width, and the court's height, so its content is not squashed */
+  var vb=document.body.classList.contains('hasvid')&&!document.body.classList.contains('max')?$('#vidBox'):null,vr=vb&&vb.classList.contains('has')?vb.getBoundingClientRect():null,
+      sl=rc.left,sr=rc.right;if(vr&&vr.width>rc.width+1){sl=Math.min(sl,vr.left);sr=Math.max(sr,vr.right);}
   var vis=Math.min(vh-g,rc.bottom)-Math.max(g,rc.top);
-  if(rc.width>0&&vis>=Math.min(rc.height*0.85,vh-2*g-1)){l=Math.max(g,rc.left);t=Math.max(g,rc.top);w=Math.min(vw-g,rc.right)-l;h=Math.min(vh-g,rc.bottom)-t;}
-  else{w=Math.min(rc.width||vw-2*g,vw-2*g);h=Math.min(rc.height||vh-2*g,vh-2*g);l=(vw-w)/2;t=(vh-h)/2;}
+  if(rc.width>0&&vis>=Math.min(rc.height*0.85,vh-2*g-1)){l=Math.max(g,sl);t=Math.max(g,rc.top);w=Math.min(vw-g,sr)-l;h=Math.min(vh-g,rc.bottom)-t;}
+  else{w=Math.min(Math.max(rc.width,sr-sl)||vw-2*g,vw-2*g);h=Math.min(rc.height||vh-2*g,vh-2*g);l=(vw-w)/2;t=(vh-h)/2;}
   sh.classList.toggle('tiny',h<480||w<480);sh.style.cssText='left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;--mh:'+h+'px';
 }
 window.addEventListener('resize',placeSheet);window.addEventListener('scroll',placeSheet,true);
