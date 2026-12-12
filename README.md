@@ -9,7 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
-- **2026-12-12** **Korf Log:** the YouTube video no longer shows YouTube's own controls, so the play triangle no longer covers a paused frame. Play, pause and move the video with the clock button, the space bar and the ±1 s buttons.
+- **2026-12-12** **Korf Log:** the YouTube video no longer shows YouTube's own control bar, so less of a paused frame is covered (YouTube's play button still shows, smaller). Play, pause and move the video with the clock button, the space bar and the ±1 s buttons.
 - **2026-12-12** **Korf Log:** a new referee call, **Restart** (an unintentional foul: the attack restarts from the spot of the foul, stopping the passing sequence and starting a new one), and a new shot outcome, **No rebound** (neither side rebounds and the ball does not go out). Both can be switched on or off in the setup and are exported to the CSV. **Korf Lab:** No rebound is its own outcome in the shot charts and tables and in *How attacks end*; a restart splits the attack and the pass sequence. Dutch translations added.
 - **2026-12-12** **Korf Log:** the shot popup now uses the free width around the court (up to 1000 px) instead of the court's width, also in Maximise, and popups no longer dim the video. The YouTube video also hides its title bar and annotations as far as YouTube allows.
 - **2026-12-11** **Korf Lab:** new **Shots by distance and time** chart on the Team page: one mark per shot by minute and distance from the post, coloured and shaped by outcome, with a *Shot distance trend line*, a shots-per-10-minutes strip with a per-block table, a clickable legend that highlights chart elements, and both teams side by side.
