@@ -2648,6 +2648,7 @@ function renderOverview(){
   }
   function pick(x,page,pv){
     var i=cid(x),mk=mkOf(i),isT=page===teamPage,v=isT?((free&&i&&TSEL.indexOf(i)>=0)?cteamOf(i):'all'):pv;
+    if(i==='replay') return x;
     if(isT&&!mk&&uniOnly[i]) return noData(x);
     if(!mk&&(v==='all'||!isT)) return x;
     var vp=varPieces(v,mk,page)[i];
@@ -3959,7 +3960,9 @@ function rpMount(){
   var n1=lst.filter(function(q){return q.half===1;}).length,n2=lst.filter(function(q){return q.half===2;}).length,all=multi?i18n.t('All matches'):i18n.t('Whole match');
   var modeOpts='<optgroup label="Play all attacks in sequence">'+[['h1',i18n.t('1st half'),n1],['h2',i18n.t('2nd half'),n2],['all',all,lst.length]].filter(function(o){return o[2]>0;}).map(function(o){return '<option value="'+o[0]+'"'+(RP.mode===o[0]?' selected':'')+'>'+o[1]+' · '+o[2]+(o[2]===1?' attack':' attacks')+'</option>';}).join('')+'</optgroup>';
   if(RP.mode&&!rpPlaylist().length){RP.mode='';}
-  var seqOpts=lst.map(function(q,i){return '<option value="'+i+'"'+(!RP.mode&&i===RP.seq?' selected':'')+'>'+esc((multi?mShort(q.m,q.m.name)+' · ':'')+mmss(q.t0)+' · '+i18n.t('{pass_count, plural, one {# pass} other {# passes}}',{pass_count:q.np})+' · '+i18n.t('{shot_count, plural, one {# shot} other {# shots}}',{shot_count:q.ns})+' · '+q.res)+'</option>';}).join('');
+  var mids={},mlab={};RP.seqs.forEach(function(q){mids[q.m.id]=q.m;});Object.keys(mids).forEach(function(k){mlab[mShort(mids[k],mids[k].name)]=1;});
+  var sameLab=multi&&Object.keys(mlab).length<Object.keys(mids).length,mOf=function(m){return sameLab?cut(m.name,34):mShort(m,m.name);};
+  var seqOpts=lst.map(function(q,i){return '<option value="'+i+'"'+(!RP.mode&&i===RP.seq?' selected':'')+'>'+esc((multi?mOf(q.m)+' · ':'')+mmss(q.t0)+' · '+i18n.t('{pass_count, plural, one {# pass} other {# passes}}',{pass_count:q.np})+' · '+i18n.t('{shot_count, plural, one {# shot} other {# shots}}',{shot_count:q.ns})+' · '+q.res)+'</option>';}).join('');
   var red=rpReduce(),q0=rpCur(),vidCtl='';
   RV.q=null;
   if(q0&&rpVid(q0)) vidCtl='<div class="grp"><label class="lbl" for="rpVidOn">'+i18n.th('Video')+'</label><label class="chk"><input type="checkbox" id="rpVidOn"'+(RV.on?' checked':'')+'> '+i18n.th('Show video')+'</label></div>'+(RV.on?'<div class="grp"><label class="lbl" for="rpSync" title="'+i18n.th('Logged times run a little behind the action. The replay shows each step this many seconds early so it matches the video.')+'">'+i18n.th('Replay lead')+'</label><select id="rpSync" title="'+i18n.th('Logged times run a little behind the action. The replay shows each step this many seconds early so it matches the video.')+'">'+[0,0.5,1,1.5,2,2.5,3].map(function(v){return '<option value="'+v+'"'+(RV.sync===v?' selected':'')+'>'+v+' s</option>';}).join('')+'</select></div>':'');
@@ -3969,12 +3972,15 @@ function rpMount(){
 function replayCard(ms){
   if(window.__variantRender) return '';
   rpStop();
-  if(!HAS.pass){RP.seqs=[];return '';}
-  RP.seqs=rpSeqs(ms);
-  if(!RP.seqs.length) return '';
-  var key=ms.map(function(m){return m.id;}).join(',')+'|'+RP.seqs.length;
+  /* only matches that logged passes can be replayed; the card keeps its own match choice, so another choice can always be made */
+  var withPass=ms.filter(function(m){return m.rows.some(function(r){return r.event==='pass';});});
+  if(!withPass.length){RP.seqs=[];return '';}
+  var pickIds=(view.cm.replay||[]).filter(function(id){return withPass.some(function(m){return m.id===id;});}),chosen=pickIds.length?withPass.filter(function(m){return pickIds.indexOf(m.id)>=0;}):withPass;
+  RP.seqs=rpSeqs(chosen);
+  var key=chosen.map(function(m){return m.id;}).join(',')+'|'+RP.seqs.length;
   if(key!==RP.key){RP.key=key;RP.step=-1;RP.seq=0;RP.mode='';RP.pi=0;}
-  var h=card('replay',i18n.t('Attack replay'),i18n.t('Step through one attack: each pass, the shot and any rebound. On screen only, not in printed reports'),'<div id="rpBody"></div>',{wide:true});
+  var body=RP.seqs.length?'<div id="rpBody"></div>':'<p class="note">'+i18n.th('The selected matches did not all log what this visual needs. Choose matches that did.')+'</p>';
+  var h=card('replay',i18n.t('Attack replay'),i18n.t('Step through one attack: each pass, the shot and any rebound. On screen only, not in printed reports'),body,{wide:true});
   return h.replace('class="card wide"','class="card wide noprint"');
 }
 function rpStep(d){
