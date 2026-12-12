@@ -815,7 +815,6 @@
  "Red card": "Rode kaart",
  "Referee": "Scheidsrechter",
  "Referee calls": "Fluitsignalen",
- "Referee calls: pick Penalty, Free pass or Yellow and red cards.": "Fluitsignalen: kies Strafworp, Vrije worp of Gele en rode kaarten.",
  "Referee calls: pick Penalty, Free pass, or both.": "Fluitsignalen: kies Strafworp, Vrije worp, of beide.",
  "Referee calls<small>Tiles above the court</small>": "Fluitsignalen<small>Knoppen boven het veld</small>",
  "Reload": "Opnieuw laden",
@@ -828,7 +827,7 @@
  "Replay lead": "Replay vooruit",
  "Replay of one attack on the full court": "Herhaling van één aanval op het hele veld",
  "Report {report_number} of {report_count}: {team_name} · {player_name}. Choose Save as PDF in the print window.": "Rapport {report_number} van {report_count}: {team_name} · {player_name}. Kies Opslaan als pdf in het afdrukvenster.",
- "Restart": "Opnieuw beginnen",
+ "Restart": "Herstart",
  "Restore events": "Logs herstellen",
  "Restore original times": "Oorspronkelijke tijden herstellen",
  "Restored the original time of {event_count, plural, one {# event} other {# events}}.": "De oorspronkelijke tijd van {event_count, plural, one {# log is} other {# logs is}} hersteld.",
@@ -1393,7 +1392,6 @@
  "e.g. rebound, pass length": "bijv. rebound, passlengte",
  "No visuals match": "Geen visuals gevonden",
  "Section": "Sectie",
- "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.": "Elke aanval telt één keer mee, alleen dynamische aanvallen. Schoten gevolgd door een aanvallende rebound of uitbal voor het aanvallende team, worden bij dezelfde aanvalsactie geteld. Het label naast de balk toont het aandeel aanvallen dat in een goal eindigde en het aandeel dat verloren ging: een verdedigd schot, een verdedigende rebound, uitbal waarbij de verdediging de bal krijgt{turnover_extra}. De rest valt onder Overig, bijvoorbeeld een aanval die wordt afgebroken door het einde van een helft.",
  "Targets": "Doelen",
  "Shot count": "Aantal schoten",
  "Goal count": "Aantal doelpunten",
@@ -1446,5 +1444,12 @@
  "Click to highlight": "Klik om te markeren",
  "Avg. distance": "Gem. afstand",
  "Att. rebound %": "Aanv. rebound-%",
- "Def. rebound %": "Verd. rebound-%"
+ "Def. rebound %": "Verd. rebound-%",
+ "Referee calls: pick Penalty, Free pass, Restart or Yellow and red cards.": "Fluitsignalen: kies Strafworp, Vrije worp, Herstart of Gele en rode kaarten.",
+ "Restart for {team_name}. Log the passes from this spot.": "Herstart voor {team_name}. Log de passes vanaf deze plek.",
+ "Restart: click the court where the foul was committed. The attack restarts from that spot. Press Escape to cancel.": "Herstart: klik op het veld waar de overtreding is gemaakt. De aanval start opnieuw vanaf die plek. Druk op Escape om te annuleren.",
+ "No rebound": "Geen rebound",
+ "Ball goes into the other half": "Bal gaat naar de andere helft",
+ "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it, a shot that nobody rebounds{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.": "Elke aanval telt één keer mee, alleen dynamische aanvallen. Schoten gevolgd door een aanvallende rebound of uitbal voor het aanvallende team, worden bij dezelfde aanvalsactie geteld. Het label naast de balk toont het aandeel aanvallen dat in een goal eindigde en het aandeel dat verloren ging: een verdedigd schot, een verdedigende rebound, uitbal waarbij de verdediging de bal krijgt, een schot dat niemand rebound{turnover_extra}. De rest valt onder Overig, bijvoorbeeld een aanval die wordt afgebroken door het einde van een helft.",
+ "No rebound, the ball goes into the other half": "Geen rebound, de bal gaat naar de andere helft"
 }
