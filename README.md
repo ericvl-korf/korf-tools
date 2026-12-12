@@ -9,6 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
+- **2026-12-12** **Korf Lab:** the Match filter at the top is gone. Every visual on the Team and Players pages now has its own **Match** slicer in its header, so each can show one match, a few matches or all of them. A visual that needs data some of the chosen matches did not log says so instead of disappearing.
 - **2026-12-12** **Korf Lab:** the Possession card has a new chart, **Average time in transfer**: how long each team takes, per transfer, to bring the ball from its own half into attack. A longer time for the opponent shows your defence slowed them down.
 - **2026-12-12** **Korf Log:** the YouTube video no longer shows YouTube's own control bar, so less of a paused frame is covered (YouTube's play button still shows, smaller). Play, pause and move the video with the clock button, the space bar and the ±1 s buttons.
 - **2026-12-12** **Korf Log:** a new referee call, **Restart** (an unintentional foul: the attack restarts from the spot of the foul, stopping the passing sequence and starting a new one), and a new shot outcome, **No rebound** (neither side rebounds and the ball does not go out). Both can be switched on or off in the setup and are exported to the CSV. **Korf Lab:** No rebound is its own outcome in the shot charts and tables and in *How attacks end*; a restart splits the attack and the pass sequence. Dutch translations added.
