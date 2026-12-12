@@ -1451,5 +1451,8 @@
  "No rebound": "Geen rebound",
  "Ball goes into the other half": "Bal gaat naar de andere helft",
  "Each attack counted once, open play only. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The bar label shows the share of attacks that ended in a goal, and the share that was lost: a defended shot, a defensive rebound, the ball out with the defence getting it, a shot that nobody rebounds{turnover_extra}. The remainder is Other, for example an attack cut off by the end of a half.": "Elke aanval telt één keer mee, alleen dynamische aanvallen. Schoten gevolgd door een aanvallende rebound of uitbal voor het aanvallende team, worden bij dezelfde aanvalsactie geteld. Het label naast de balk toont het aandeel aanvallen dat in een goal eindigde en het aandeel dat verloren ging: een verdedigd schot, een verdedigende rebound, uitbal waarbij de verdediging de bal krijgt, een schot dat niemand rebound{turnover_extra}. De rest valt onder Overig, bijvoorbeeld een aanval die wordt afgebroken door het einde van een helft.",
- "No rebound, the ball goes into the other half": "Geen rebound, de bal gaat naar de andere helft"
+ "No rebound, the ball goes into the other half": "Geen rebound, de bal gaat naar de andere helft",
+ "Average time in transfer": "Gemiddelde tijd in transfer",
+ "{transfer_count, plural, one {# transfer} other {# transfers}}": "{transfer_count, plural, one {# transfer} other {# transfers}}",
+ "Average time in transfer is how long a team takes to bring the ball from its own half into attack, per transfer. A longer time for the opponent means your defence slowed it down.": "Gemiddelde tijd in transfer is hoe lang een team erover doet om de bal vanuit de eigen helft in de aanval te brengen, per transfer. Een langere tijd voor de tegenstander betekent dat jouw verdediging die heeft vertraagd."
 }
