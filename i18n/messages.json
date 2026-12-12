@@ -1788,6 +1788,18 @@
   }
  },
  {
+  "key": "Avg. shots per 10 minutes",
+  "message": "Avg. shots per 10 minutes",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1955
+   ]
+  }
+ },
+ {
   "key": "Awarded to {team_name}",
   "message": "Awarded to {team_name}",
   "apps": [
@@ -17183,6 +17195,18 @@
   "lines": {
    "lab": [
     1906
+   ]
+  }
+ },
+ {
+  "key": "{shot_count} shots and {goal_count} goals on average per match",
+  "message": "{shot_count} shots and {goal_count} goals on average per match",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    1958
    ]
   }
  },
