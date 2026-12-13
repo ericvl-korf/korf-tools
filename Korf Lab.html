@@ -1689,7 +1689,10 @@ function teamPage(ms){
     esd.forEach(function(sd){lg2.push('<span><i style="background:'+sd.color+'"></i>'+esc(sd.label)+'</span>');});
     lg2.push('<span>'+ico(0)+i18n.t('Forced errors')+'</span>','<span>'+ico(1)+i18n.t('Unforced errors')+'</span>');
     if(esd.length===2&&!esd[0].dvSide&&!esd[1].dvSide) lg2.push('<span><i style="background:var(--muted);opacity:.35"></i>'+i18n.t('Shaded: 3x or more the opponent\'s errors in 10 minutes (hatched = unforced)')+'</span>');
+    var esdAll=esd;
     ms.forEach(function(m){
+      /* only the teams that played this match get lines (a team from another match would show a flat line at zero) */
+      var esd=esdAll.filter(function(sd){return sd.has(m.home)||sd.has(m.away);});
       var W=ms.length===1?1040:300,H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
       function X(s){return l+pw*s/Te;} function Y(g){return t+ph*(1-g/cs.max);}
       var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(i18n.t('Cumulative forced and unforced errors, {match_name}',{match_name:m.name}))+'">';
@@ -1698,7 +1701,7 @@ function teamPage(ms){
       s+=ftMark(m,X,t,t+ph);
       axT(m,Te).forEach(function(a){s+='<text class="m" x="'+X(a[0])+'" y="'+(H-6)+'" text-anchor="'+(a[2]||'middle')+'" style="font-size:10px">'+a[1]+'</text>';});
       /* areas where one team made at least 3x the other team's errors of the same type within a 10-minute window, the other team having made at least 2, or the first team at least 5 */
-      if(esd.length===2&&!esd[0].dvSide&&!esd[1].dvSide){
+      if(esdAll.length===2&&esd.length===2&&!esd[0].dvSide&&!esd[1].dvSide){
         function gIn(sd,p){return m.shots.filter(function(q){return q.goal&&sd.has(q.team)&&q.t>=p[0]&&q.t<=p[1];}).length;}
         var evs=esd.map(function(sd){return (m.err||[]).filter(function(e){return sd.has(e.team)&&(!sd.dv||e.dv===sd.dv);});});
         ['forced','unforced'].forEach(function(k,ki){
