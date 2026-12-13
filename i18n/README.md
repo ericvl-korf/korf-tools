@@ -12,6 +12,8 @@ Both apps are single HTML files. Every piece of text the user can see goes throu
 | `i18n/locales/<lang>.missing.txt` | Generated: messages that still need a translation |
 | `i18n/messages.json` | Generated: every message, which app uses it and on which lines |
 
+**CAT tools:** `python3 i18n/xliff.py export nl` writes one XLIFF 1.2 file per app (`i18n/xliff/Korf-Log.en-nl.xlf`, `Korf-Lab.en-nl.xlf`); after editing them in a CAT tool, `python3 i18n/xliff.py import nl` merges them back into `nl.json`, then run `node i18n/build.js`. Messages shared by both apps appear in both files.
+
 Add a language by adding `i18n/locales/<lang>.json` (e.g. `fr.json`), then add its button to the `.langsw` switch in both HTML files. Nothing else changes.
 
 Build (from the repository root, safe to run repeatedly):
