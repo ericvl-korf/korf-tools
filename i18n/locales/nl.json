@@ -1460,5 +1460,9 @@
  "{shot_count} shots and {goal_count} goals on average per match": "Gemiddeld {shot_count} schoten en {goal_count} goals per wedstrijd",
  "Avg goal distance": "Gem. doelpuntafstand",
  "Average goal distance": "Gemiddelde doelpuntafstand",
- "Reboundability": "Reboundbaarheid"
+ "Reboundability": "Reboundbaarheid",
+ "No rebound · attack keeps it": "Geen rebound · aanval houdt de bal",
+ "Other half · attack keeps the ball": "Andere helft · aanval houdt de bal",
+ "No rebound (attack keeps)": "Geen rebound (aanval houdt de bal)",
+ "No rebound, the ball goes into the other half and the attack keeps it": "Geen rebound, de bal gaat naar de andere helft en de aanval houdt de bal"
 }
