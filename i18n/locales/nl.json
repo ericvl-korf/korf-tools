@@ -1459,5 +1459,6 @@
  "Avg. shots per 10 minutes": "Gem. schoten per 10 minuten",
  "{shot_count} shots and {goal_count} goals on average per match": "Gemiddeld {shot_count} schoten en {goal_count} goals per wedstrijd",
  "Avg goal distance": "Gem. doelpuntafstand",
- "Average goal distance": "Gemiddelde doelpuntafstand"
+ "Average goal distance": "Gemiddelde doelpuntafstand",
+ "Reboundability": "Reboundbaarheid"
 }
