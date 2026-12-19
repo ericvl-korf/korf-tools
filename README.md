@@ -9,7 +9,7 @@ Two free, single-file web apps for korfball, created by Eric Van Looy. They run 
 
 ## Latest features
 
-- **2026-12-19** **Korf Lab:** highlight reel scripts now use the ball positions saved in the log for **Crop follows the ball**, and the message after saving says how many clips have no ball positions and stay in the centre.
+- **2026-12-19** **Korf Lab:** highlight reel scripts now use the ball positions saved in the log for **Crop follows the ball**, and the message after saving says how many clips have no ball positions and stay in the centre. The Volume against efficiency chart's x axis now ends 5 shots beyond the player with the most shots.
 - **2026-12-17** **Korf Lab:** new player stat **Reboundability**: the share of a player's own shots that a team mate rebounded, in the player profile and the All players table. **Korf Log:** new **No rebound** option in the Attack column for a ball that rolls into the other half and is picked up by the attacking team, so the attack keeps the ball.
 - **2026-12-16** **Korf Lab:** average goal distance now sits next to average shot distance: a new chart and table column in Match by match, a profile tile on the Players page and a column in the All players table. The player profile tiles now wrap in a grid with smaller two-line titles, so nothing spills over.
 - **2026-12-13** **Korf Lab:** the Forced and unforced errors chart only draws lines for the teams that played each match, and a revised Dutch translation (83 texts, edited in a CAT tool); XLIFF files for both apps can be exported and imported with `i18n/xliff.py`.

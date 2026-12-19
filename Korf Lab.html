@@ -2472,7 +2472,7 @@ function playersPage(ms){
 
   /* scatter */
   if(list.length>1){
-    var W=520,H=300,l=44,r=16,t=12,b=40,pw=W-l-r,ph=H-t-b,mxS=Math.max.apply(null,list.map(function(p){return p.shots;})),sx=scale(mxS),tot=sum(list.map(function(p){return p.goals;})),ts=sum(list.map(function(p){return p.shots;})),avg=ts?100*tot/ts:0;
+    var W=520,H=300,l=44,r=16,t=12,b=40,pw=W-l-r,ph=H-t-b,mxS=Math.max.apply(null,list.map(function(p){return p.shots;})),sx={max:mxS+5,step:scale(mxS+5).step},tot=sum(list.map(function(p){return p.goals;})),ts=sum(list.map(function(p){return p.shots;})),avg=ts?100*tot/ts:0;
     function SX(v){return l+pw*v/sx.max;} var mxP=Math.max.apply(null,list.map(function(p){return p.shots?100*p.goals/p.shots:0;})),yTop=Math.min(100,Math.max(10,mxP*1.1)),yStep=scale(yTop).step;
     function SY(v){return t+ph*(1-v/yTop);}
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+i18n.th('Shots against shot percentage per player')+'">';
