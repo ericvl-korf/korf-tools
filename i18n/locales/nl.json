@@ -1464,5 +1464,6 @@
  "No rebound · attack keeps it": "Geen rebound · aanval houdt de bal",
  "Other half · attack keeps the ball": "Andere helft · aanval houdt de bal",
  "No rebound (attack keeps)": "Geen rebound (aanval houdt de bal)",
- "No rebound, the ball goes into the other half and the attack keeps it": "Geen rebound, de bal gaat naar de andere helft en de aanval houdt de bal"
+ "No rebound, the ball goes into the other half and the attack keeps it": "Geen rebound, de bal gaat naar de andere helft en de aanval houdt de bal",
+ "Crop follows the ball is ticked, but no ball positions were found for {missing_count} of {clip_total} clips, so those stay in the centre. Click Find the ball in my video again with these clips selected.": "Uitsnede volgt de bal is aangevinkt, maar voor {missing_count} van de {clip_total} clips zijn geen balposities gevonden, dus die blijven in het midden. Klik opnieuw op Zoek de bal in mijn video met deze clips geselecteerd."
 }
