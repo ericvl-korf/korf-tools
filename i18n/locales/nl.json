@@ -1472,5 +1472,9 @@
  "{per_match_value} per match over {match_count, plural, one {# match} other {# matches}}": "{per_match_value} per wedstrijd over {match_count, plural, one {# wedstrijd} other {# wedstrijden}}",
  "Average goals per match": "Gemiddeld aantal doelpunten per wedstrijd",
  "Average shots per match": "Gemiddeld aantal schoten per wedstrijd",
- "Average rebounds per match": "Gemiddeld aantal rebounds per wedstrijd"
+ "Average rebounds per match": "Gemiddeld aantal rebounds per wedstrijd",
+ "All opponents separately": "Alle tegenstanders apart",
+ "All opponents merged": "Alle tegenstanders samengevoegd",
+ "{common_value} in all stats": "{common_value} in alle statistieken",
+ "In the Team slicer, choose the team that played in every match to compare Div 1 and Div 2": "Kies in de teamkeuze het team dat in elke wedstrijd speelde om Div 1 en Div 2 te vergelijken"
 }
