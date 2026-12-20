@@ -23,6 +23,7 @@ Goals per attack %
 Head to head
 I can track your matches for you, from a video of the match, and send you the event log, ready for Korf Lab.
 Move the match clock only
+Opponents only
 Out of bounds
 Penalties and free passes
 Penalties scored
