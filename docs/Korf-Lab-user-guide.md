@@ -138,7 +138,7 @@ The Highlights page lists every logged shot and turns the shots you pick into cl
 
 ## 6. Print reports
 
-Choose a report in the **Print** dropdown in the filter bar. Under Team report and Coach report, pick the team the report is made for.
+Choose a report in the **Print** dropdown in the filter bar. Under Team report and Coach report, pick the team the report is made for. Printed reports never highlight a player, even if one is selected on screen.
 
 - **Team report:** a paginated PDF of the team dashboard for the team and match you have selected. Unlike the screen, which shows one shot map at a time, the printed report shows several shot maps side by side, one for each way of colouring the shots (see Figures 12 and 13).
 - **Coach report:** team statistics followed by every player.
