@@ -1507,7 +1507,8 @@ function mkSides(ms,dm){
   if(view.team){
     var me={label:view.team,color:tcol(view.team),has:function(t){return t===view.team;}},ot={label:oppName()||'Opponents',color:'var(--opp)',has:function(t){return t!==view.team;}};dm=dm||'both';
     if(dm==='cmp') return [{label:view.team+' · '+i18n.t('Div 1'),color:'var(--s0)',has:me.has,dv:1,dvSide:1},{label:view.team+' · '+i18n.t('Div 2'),color:'var(--s1)',has:me.has,dv:2,dvSide:1}];
-    if(dm==='1'||dm==='2'){me.dv=Number(dm);me.label=view.team+' · '+(dm==='1'?i18n.t('Div 1'):i18n.t('Div 2'));}
+    /* Div 1 is set against the opponent's Div 2, and Div 2 against the opponent's Div 1 */
+    if(dm==='1'||dm==='2'){me.dv=Number(dm);me.label=view.team+' · '+(dm==='1'?i18n.t('Div 1'):i18n.t('Div 2'));ot.dv=3-me.dv;ot.label=ot.label+' · '+(ot.dv===1?i18n.t('Div 1'):i18n.t('Div 2'));}
     return view.opp?[ot,me]:[me,ot];
   }
   if(view.teams){
