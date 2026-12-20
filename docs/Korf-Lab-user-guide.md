@@ -93,6 +93,8 @@ The filter bar sits under the data sources and applies to every page.
 
 ## 4. The Players page
 
+- **Players with enough matches:** when several matches are selected, individual statistics (the profile, leaderboards, All players table, coach report and player reports) are only shown for players who played in more than half of their team's selected matches. With two matches that means both, with three it means at least two. The line under the filters says how many players are hidden. Select fewer matches to see them. The anonymised player files still include everyone. With one match selected every player is shown.
+- **Per-match leaderboards:** with several matches selected, **Average goals per match**, **Average shots per match** and **Average rebounds per match** (when rebounders are logged) rank the players over the matches they took part in.
 - **All players table:** one row per player (shots, goals, rebounds, shot %, average shot distance, average goal distance, reboundability and, with a line-up, time in attack and defence). Select a column heading to sort by it (names A to Z first, numbers highest first) and select it again to reverse the order. Select a row to open that player's profile.
 - **Reboundability:** the share of a player's own shots that a team mate rebounded (the shooter's team kept the ball and a different player collected it), as a percentage of all the shots that player took. It is a profile tile and an All players column, and needs rebounder names in the log.
 - **Player profile:** shot types, shot locations, shots by distance and match-by-match charts for one player, with gender and division shown.
