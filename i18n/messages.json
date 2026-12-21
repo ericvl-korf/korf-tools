@@ -119,8 +119,8 @@
   }
  },
  {
-  "key": "(percent above or below the mean player's figure for that part, over all matches)",
-  "message": "(percent above or below the mean player's figure for that part, over all matches)",
+  "key": "(percent above or below the mean player's figure for that part; each match is compared with its own mean player, then averaged)",
+  "message": "(percent above or below the mean player's figure for that part; each match is compared with its own mean player, then averaged)",
   "apps": [
    "lab"
   ],
