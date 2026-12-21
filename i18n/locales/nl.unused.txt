@@ -65,4 +65,3 @@ Average score out of 100 per match, from goals, assists, rebounds, missed shots 
 Score out of 100 from goals, assists, rebounds, missed shots and errors
 (points per match above or below the mean player)
 Up: {boost_list} · Down: {drag_list}
-Errors: to the player named in the log, otherwise shared by the 4 players of that division on court (needs a logged line-up). Forced error won +3, forced error lost −3, unforced error lost −4.
