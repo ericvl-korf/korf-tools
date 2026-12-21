@@ -1485,7 +1485,6 @@
  "Match weight": "Wedstrijdgewicht",
  "Points": "Punten",
  "Mean player": "Gemiddelde speler",
- "Score out of 100": "Score van 100",
  "out of 100, per match": "van 100, per wedstrijd",
  "out of 100": "van 100",
  "Average score out of 100 per match, from goals, assists, rebounds, missed shots and errors; tougher matches count more": "Gemiddelde score van 100 per wedstrijd, uit doelpunten, assists, rebounds, gemiste schoten en fouten; zwaardere wedstrijden tellen zwaarder mee",
@@ -1510,5 +1509,6 @@
  "Shooting return is what missed shots cost; Error balance is the forced errors won against the errors lost.": "Schotrendement is wat gemiste schoten kosten; Foutensaldo zijn de afgedwongen fouten die je won tegenover de fouten die je verloor.",
  "Strength and Challenge: the part furthest above and furthest below the mean player's own figure for that part, as a percentage (in points when that figure is under 2).": "Sterkte en Uitdaging: het onderdeel dat het verst boven en het verst onder de eigen waarde van de gemiddelde speler voor dat onderdeel ligt, als percentage (in punten als die waarde onder 2 ligt).",
  "The mean player column is not printed.": "De kolom Gemiddelde speler wordt niet afgedrukt.",
- "(percent above or below the mean player's figure for that part; each match is compared with its own mean player, then averaged)": "(percentage boven of onder de waarde van de gemiddelde speler voor dat onderdeel; elke wedstrijd wordt vergeleken met de eigen gemiddelde speler, daarna gemiddeld)"
+ "(percent above or below the mean player's figure for that part; each match is compared with its own mean player, then averaged)": "(percentage boven of onder de waarde van de gemiddelde speler voor dat onderdeel; elke wedstrijd wordt vergeleken met de eigen gemiddelde speler, daarna gemiddeld)",
+ "Korf Lab Match Score": "Korf Lab-wedstrijdscore"
 }

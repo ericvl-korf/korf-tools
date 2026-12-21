@@ -7180,6 +7180,18 @@
   }
  },
  {
+  "key": "Korf Lab Match Score",
+  "message": "Korf Lab Match Score",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
   "key": "Korf Lab Score",
   "message": "Korf Lab Score",
   "apps": [
@@ -11865,18 +11877,6 @@
   "lines": {
    "lab": [
     2294
-   ]
-  }
- },
- {
-  "key": "Score out of 100",
-  "message": "Score out of 100",
-  "apps": [
-   "lab"
-  ],
-  "lines": {
-   "lab": [
-    2314
    ]
   }
  },
