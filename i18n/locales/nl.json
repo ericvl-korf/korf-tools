@@ -1515,5 +1515,15 @@
  "All matches separately": "Alle wedstrijden apart",
  "One report per player over all matches together. The file name follows the season report.": "Eén rapport per speler over alle wedstrijden samen. De bestandsnaam volgt het seizoensrapport.",
  "One report per player for each match that player played. The file name follows the match report.": "Eén rapport per speler voor elke wedstrijd die die speler speelde. De bestandsnaam volgt het wedstrijdrapport.",
- "Report {report_number} of {report_count}: {team_name} · {player_name} · {match_name}. Choose Save as PDF in the print window.": "Rapport {report_number} van {report_count}: {team_name} · {player_name} · {match_name}. Kies Opslaan als PDF in het afdrukvenster."
+ "Report {report_number} of {report_count}: {team_name} · {player_name} · {match_name}. Choose Save as PDF in the print window.": "Rapport {report_number} van {report_count}: {team_name} · {player_name} · {match_name}. Kies Opslaan als PDF in het afdrukvenster.",
+ "Goals against": "Tegendoelpunten",
+ "Opponent shots": "Schoten tegenstander",
+ "Errors forced on the opponent": "Afgedwongen fouten bij de tegenstander",
+ "Home · {match_count, plural, one {# match} other {# matches}}": "Thuis · {match_count, plural, one {# wedstrijd} other {# wedstrijden}}",
+ "Away · {match_count, plural, one {# match} other {# matches}}": "Uit · {match_count, plural, one {# wedstrijd} other {# wedstrijden}}",
+ "Statistic": "Statistiek",
+ "{stat_name}: home against away": "{stat_name}: thuis tegenover uit",
+ "Difference (home − away)": "Verschil (thuis − uit)",
+ "Home v away": "Thuis v uit",
+ "Average per match for {team_name}, home matches against away matches. Shown when the team played more than 2 of each. Percentages and distances are worked out over all shots of those matches.": "Gemiddelde per wedstrijd van {team_name}, thuiswedstrijden tegenover uitwedstrijden. Wordt getoond als het team van beide soorten meer dan 2 speelde. Percentages en afstanden zijn berekend over alle schoten van die wedstrijden."
 }
