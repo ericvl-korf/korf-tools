@@ -89,6 +89,7 @@ The filter bar sits under the data sources and applies to every page.
 ![Figure 11. Attack replay: the attack list shows each attack's time, passes, shots and final outcome. One attack is stepped to its last step, the shot, with the latest pass in full colour, earlier passes faded and a dashed ring where the rebound was collected.](images/lab-11.png)
 
 - **Match by match:** the team's numbers in every match, in date order. It and the **Match results** table are only shown when two or more matches are loaded.
+- **Home v away:** for a team that played more than 2 home and more than 2 away matches among the matches shown (home is the team named first in the match name), the average per match for home matches against away matches, with the difference. The **Statistic** slicer in the card picks the stat (goals, shots, shot %, goals against, opponent shots, distances, rebound %, errors, turnovers, passes per attack; the error and attack stats need that logging). Percentages and distances are worked out over all shots of those matches. The card has a chart and a table view.
 - **Substitutions:** when players were swapped; the dashed line is half time.
 
 ## 4. The Players page
