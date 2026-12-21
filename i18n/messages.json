@@ -13463,8 +13463,8 @@
   }
  },
  {
-  "key": "Strength and Challenge: the part furthest above and furthest below the mean player's own figure for that part, as a percentage (in points when that figure is under 2).",
-  "message": "Strength and Challenge: the part furthest above and furthest below the mean player's own figure for that part, as a percentage (in points when that figure is under 2).",
+  "key": "Strength and Challenge: the part (never the bonus) furthest above the mean player's own figure for that part, and the weakest of the other parts (furthest below, or the closest to it when none is below), as a percentage (in points when that figure is under 2).",
+  "message": "Strength and Challenge: the part (never the bonus) furthest above the mean player's own figure for that part, and the weakest of the other parts (furthest below, or the closest to it when none is below), as a percentage (in points when that figure is under 2).",
   "apps": [
    "lab"
   ],
