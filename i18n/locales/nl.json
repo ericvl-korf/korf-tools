@@ -1500,7 +1500,6 @@
  "Score out of 100 from goals, assists, rebounds, shooting return and error balance": "Score van 100 uit doelpunten, assists, rebounds, schotrendement en foutensaldo",
  "Korf Lab Score by match, oldest first: {score_list}": "Korf Lab-score per wedstrijd, oudste eerst: {score_list}",
  "Strength: {strength_part} · Challenge: {challenge_part}": "Sterkte: {strength_part} · Uitdaging: {challenge_part}",
- "(percent above or below the mean player's figure for that part, over all matches)": "(percentage boven of onder de waarde van de gemiddelde speler voor dat onderdeel, over alle wedstrijden)",
  "Strength against mean / Challenge against mean": "Sterkte t.o.v. gemiddelde / Uitdaging t.o.v. gemiddelde",
  "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3.": "Punten: doelpunt 10 (−1 bij een doelpunt van 7 m of verder), strafworp 5, vrije bal 8, assist 5, aanvallende rebound 2, verdedigende rebound 3.",
  "Missed shot: −2 when the ball is lost (−3 from under 2.5 m), −1 when the attack keeps it (−2 from under 2.5 m).": "Gemist schot: −2 als de bal verloren gaat (−3 van onder 2,5 m), −1 als de aanval de bal houdt (−2 van onder 2,5 m).",
@@ -1510,5 +1509,6 @@
  "Mean player: 1/8 of the points of the player's own team in that match (the opponent is not counted); scores 50. Each standard deviation of that team's players' points (at least 2) above or below adds or takes 25, within 0 to 100.": "Gemiddelde speler: 1/8 van de punten van het eigen team van de speler in die wedstrijd (de tegenstander telt niet mee); scoort 50. Elke standaarddeviatie van de punten van de spelers van dat team (minimaal 2) erboven of eronder telt er 25 bij of trekt er 25 af, binnen 0 tot 100.",
  "Shooting return is what missed shots cost; Error balance is the forced errors won against the errors lost.": "Schotrendement is wat gemiste schoten kosten; Foutensaldo zijn de afgedwongen fouten die je won tegenover de fouten die je verloor.",
  "Strength and Challenge: the part furthest above and furthest below the mean player's own figure for that part, as a percentage (in points when that figure is under 2).": "Sterkte en Uitdaging: het onderdeel dat het verst boven en het verst onder de eigen waarde van de gemiddelde speler voor dat onderdeel ligt, als percentage (in punten als die waarde onder 2 ligt).",
- "The mean player column is not printed.": "De kolom Gemiddelde speler wordt niet afgedrukt."
+ "The mean player column is not printed.": "De kolom Gemiddelde speler wordt niet afgedrukt.",
+ "(percent above or below the mean player's figure for that part; each match is compared with its own mean player, then averaged)": "(percentage boven of onder de waarde van de gemiddelde speler voor dat onderdeel; elke wedstrijd wordt vergeleken met de eigen gemiddelde speler, daarna gemiddeld)"
 }
