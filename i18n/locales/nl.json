@@ -1510,5 +1510,6 @@
  "Strength and Challenge: the part furthest above and furthest below the mean player's own figure for that part, as a percentage (in points when that figure is under 2).": "Sterkte en Uitdaging: het onderdeel dat het verst boven en het verst onder de eigen waarde van de gemiddelde speler voor dat onderdeel ligt, als percentage (in punten als die waarde onder 2 ligt).",
  "The mean player column is not printed.": "De kolom Gemiddelde speler wordt niet afgedrukt.",
  "(percent above or below the mean player's figure for that part; each match is compared with its own mean player, then averaged)": "(percentage boven of onder de waarde van de gemiddelde speler voor dat onderdeel; elke wedstrijd wordt vergeleken met de eigen gemiddelde speler, daarna gemiddeld)",
- "Korf Lab Match Score": "Korf Lab Match Score"
+ "Korf Lab Match Score": "Korf Lab Match Score",
+ "Errors: to the player named in the log, otherwise shared by the 4 players of that division on court (needs a logged line-up). Forced error won +3, forced error lost −3, unforced error lost −4; in a harder match (weight above 1) each lost error costs 0.2 less for every 0.1 of the weight above 1.": "Fouten: naar de speler die in het log staat, anders gedeeld door de 4 spelers van dat viertal in het veld (vereist een gelogde opstelling). Afgedwongen fout gewonnen +3, afgedwongen fout verloren −3, onafgedwongen fout verloren −4; in een zwaardere wedstrijd (gewicht boven 1) kost elke verloren fout 0,2 minder voor elke 0,1 die het gewicht boven 1 ligt."
 }
