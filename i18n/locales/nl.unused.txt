@@ -59,3 +59,9 @@ Move the match clock back 1 second. The video does not move. Events after that t
 Move the match clock forward 1 second. The video does not move.
 Move the match clock forward 10 seconds. The video does not move.
 Average distance
+Missed shots
+Errors
+Average score out of 100 per match, from goals, assists, rebounds, missed shots and errors; tougher matches count more
+Score out of 100 from goals, assists, rebounds, missed shots and errors
+(points per match above or below the mean player)
+Up: {boost_list} · Down: {drag_list}
