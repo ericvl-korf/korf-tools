@@ -2370,6 +2370,18 @@
   }
  },
  {
+  "key": "Bonus per match: 2 for every 15 shots, 1 for every 5 attacking rebounds, 1.5 for every 5 defensive rebounds.",
+  "message": "Bonus per match: 2 for every 15 shots, 1 for every 5 attacking rebounds, 1.5 for every 5 defensive rebounds.",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
   "key": "Both",
   "message": "Both",
   "apps": [
@@ -5302,6 +5314,18 @@
   }
  },
  {
+  "key": "Errors: to the player named in the log, otherwise shared by the 4 players of that division on court (needs a logged line-up). Forced error won +3, forced error lost −3, unforced error lost −4.",
+  "message": "Errors: to the player named in the log, otherwise shared by the 4 players of that division on court (needs a logged line-up). Forced error won +3, forced error lost −3, unforced error lost −4.",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
   "key": "Estimated: the shot is taken some seconds after the referee call. Click Find the ball in my video to find the exact moment.",
   "message": "Estimated: the shot is taken some seconds after the referee call. Click Find the ball in my video to find the exact moment.",
   "apps": [
@@ -7163,6 +7187,7 @@
   ],
   "lines": {
    "lab": [
+    2314,
     2545,
     2574,
     2661
@@ -8017,6 +8042,18 @@
   }
  },
  {
+  "key": "Match weight, from the team's goal difference: 1 from −5 to +5; 0.1 more for every further 5 goals behind, 0.1 less for every further 5 goals ahead.",
+  "message": "Match weight, from the team's goal difference: 1 from −5 to +5; 0.1 more for every further 5 goals behind, 0.1 less for every further 5 goals ahead.",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
   "key": "Matches",
   "message": "Matches",
   "apps": [
@@ -8069,6 +8106,18 @@
  {
   "key": "Mean player",
   "message": "Mean player",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
+  "key": "Mean player: 1/8 of the points of the player's own team in that match (the opponent is not counted); scores 50. Each standard deviation of that team's players' points (at least 2) above or below adds or takes 25, within 0 to 100.",
+  "message": "Mean player: 1/8 of the points of the player's own team in that match (the opponent is not counted); scores 50. Each standard deviation of that team's players' points (at least 2) above or below adds or takes 25, within 0 to 100.",
   "apps": [
    "lab"
   ],
@@ -8293,6 +8342,18 @@
   }
  },
  {
+  "key": "Missed shot: −2 when the ball is lost (−3 from under 2.5 m), −1 when the attack keeps it (−2 from under 2.5 m).",
+  "message": "Missed shot: −2 when the ball is lost (−3 from under 2.5 m), −1 when the attack keeps it (−2 from under 2.5 m).",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
   "key": "Misses only",
   "message": "Misses only",
   "apps": [
@@ -8337,7 +8398,8 @@
   "lines": {
    "lab": [
     1086,
-    1638
+    1638,
+    2314
    ]
   }
  },
@@ -10787,8 +10849,8 @@
   }
  },
  {
-  "key": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3. A missed shot costs −2 when the ball is lost (−3 from under 2.5 m) and −1 when the attack keeps it (−2 from under 2.5 m). Errors go to the player named in the log, otherwise they are shared by the 4 players of that division on court at the time (this needs a logged line-up): forced error won +3, forced error lost −3, unforced error lost −4. Bonus per match: 2 for every 15 shots, 1 for every 5 attacking rebounds and 1.5 for every 5 defensive rebounds. The match weight comes from the team's goal difference in that match: 1 from −5 to +5, then 0.1 more for every further 5 goals behind (1.1 from −6 to −10) and 0.1 less for every further 5 goals ahead (0.9 from +6 to +10). The score out of 100 compares the player's points with the mean player of that match, who stands for 1/8 of the team (the team's total points divided by 8) and scores 50. Every standard deviation (the spread of the team's players' points in that match, at least 2) above or below the mean player adds or takes 25 points, within 0 to 100. Shooting return is what missed shots cost (the points lost on misses); Error balance is the forced errors won against the errors lost. Strength is the part that lifted the score most above the mean player's own figure for that part, and Challenge the part that pulled it down most, each as a percentage (in points when the mean player's figure is under 2 points). The mean player column is not printed.",
-  "message": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3. A missed shot costs −2 when the ball is lost (−3 from under 2.5 m) and −1 when the attack keeps it (−2 from under 2.5 m). Errors go to the player named in the log, otherwise they are shared by the 4 players of that division on court at the time (this needs a logged line-up): forced error won +3, forced error lost −3, unforced error lost −4. Bonus per match: 2 for every 15 shots, 1 for every 5 attacking rebounds and 1.5 for every 5 defensive rebounds. The match weight comes from the team's goal difference in that match: 1 from −5 to +5, then 0.1 more for every further 5 goals behind (1.1 from −6 to −10) and 0.1 less for every further 5 goals ahead (0.9 from +6 to +10). The score out of 100 compares the player's points with the mean player of that match, who stands for 1/8 of the team (the team's total points divided by 8) and scores 50. Every standard deviation (the spread of the team's players' points in that match, at least 2) above or below the mean player adds or takes 25 points, within 0 to 100. Shooting return is what missed shots cost (the points lost on misses); Error balance is the forced errors won against the errors lost. Strength is the part that lifted the score most above the mean player's own figure for that part, and Challenge the part that pulled it down most, each as a percentage (in points when the mean player's figure is under 2 points). The mean player column is not printed.",
+  "key": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3.",
+  "message": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3.",
   "apps": [
    "lab"
   ],
@@ -12292,6 +12354,18 @@
   }
  },
  {
+  "key": "Shooting return is what missed shots cost; Error balance is the forced errors won against the errors lost.",
+  "message": "Shooting return is what missed shots cost; Error balance is the forced errors won against the errors lost.",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
   "key": "Short (under 5 m)",
   "message": "Short (under 5 m)",
   "apps": [
@@ -13389,6 +13463,18 @@
   }
  },
  {
+  "key": "Strength and Challenge: the part furthest above and furthest below the mean player's own figure for that part, as a percentage (in points when that figure is under 2).",
+  "message": "Strength and Challenge: the part furthest above and furthest below the mean player's own figure for that part, as a percentage (in points when that figure is under 2).",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
+   ]
+  }
+ },
+ {
   "key": "Strength: {strength_part} · Challenge: {challenge_part}",
   "message": "Strength: {strength_part} · Challenge: {challenge_part}",
   "apps": [
@@ -13930,6 +14016,18 @@
   "lines": {
    "log": [
     789
+   ]
+  }
+ },
+ {
+  "key": "The mean player column is not printed.",
+  "message": "The mean player column is not printed.",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2314
    ]
   }
  },
