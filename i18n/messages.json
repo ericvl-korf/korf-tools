@@ -8484,8 +8484,8 @@
   }
  },
  {
-  "key": "Missed shot: −2 when the ball is lost (−3 from under 2.5 m), −1 when the attack keeps it (−2 from under 2.5 m).",
-  "message": "Missed shot: −2 when the ball is lost (−3 from under 2.5 m), −1 when the attack keeps it (−2 from under 2.5 m).",
+  "key": "Missed shot: −1 when the ball is lost (−2 from under 2.5 m), −0.5 when the attack keeps it (−1 from under 2.5 m).",
+  "message": "Missed shot: −1 when the ball is lost (−2 from under 2.5 m), −0.5 when the attack keeps it (−1 from under 2.5 m).",
   "apps": [
    "lab"
   ],
