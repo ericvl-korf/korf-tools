@@ -160,7 +160,7 @@ Choose a report in the **Print** dropdown in the filter bar. Under Team report a
 
 A PDF shows a player their own numbers; a player file lets them explore **all of Korf Lab** themselves: every chart, the timelines, the shot map and the attack replay.
 
-**Making the files.** Choose **Print → Player files (anonymised)**, tick the players you want (all are ticked at first) and press **Create files**. You get one .zip with one .html page per player, named like "Team A - Anna - Korf Lab.html". The files are made for the matches selected in the Match filter, and each file holds only the matches of that player's team. Send each player their own file; no installation, upload or internet connection is needed to open it.
+**Making the files.** Choose **Print → Player files (anonymised)**, tick the players you want (only players who played at least half of their team's matches in the selection are listed, all ticked at first) and press **Create files**. You get one .zip with one .html page per player, named like "Team A - Anna - Korf Lab.html". The files are made for the matches selected in the Match filter, and each file holds only the matches of that player's team. Send each player their own file; no installation, upload or internet connection is needed to open it.
 
 **What the player sees.** The page opens on their own profile, with a note at the top saying the data is anonymised. They can use the Team, Players and Highlights pages like in Korf Lab itself (the match picker, charts and tables work, and the data stays in their browser). There is no file loader, and the Print menu offers only the team report.
 
