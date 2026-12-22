@@ -11028,8 +11028,8 @@
   }
  },
  {
-  "key": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3, defended shot 4 (shared by the 4 players of the defending division on court; needs a logged line-up).",
-  "message": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3, defended shot 4 (shared by the 4 players of the defending division on court; needs a logged line-up).",
+  "key": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 1, defensive rebound 2, defended shot 4 (shared by the 4 players of the defending division on court; needs a logged line-up).",
+  "message": "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 1, defensive rebound 2, defended shot 4 (shared by the 4 players of the defending division on court; needs a logged line-up).",
   "apps": [
    "lab"
   ],
