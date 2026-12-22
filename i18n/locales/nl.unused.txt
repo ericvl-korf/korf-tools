@@ -65,3 +65,4 @@ Average score out of 100 per match, from goals, assists, rebounds, missed shots 
 Score out of 100 from goals, assists, rebounds, missed shots and errors
 (points per match above or below the mean player)
 Up: {boost_list} · Down: {drag_list}
+Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3.
