@@ -162,7 +162,7 @@ A PDF shows a player their own numbers; a player file lets them explore **all of
 
 **Making the files.** Choose **Print → Player files (anonymised)**, tick the players you want (only players who played at least half of their team's matches in the selection are listed, all ticked at first) and press **Create files**. You get one .zip with one .html page per player, named like "Team A - Anna - Korf Lab.html". The files are made for the matches selected in the Match filter, and each file holds only the matches of that player's team. Send each player their own file; no installation, upload or internet connection is needed to open it.
 
-**What the player sees.** The page opens on their own profile, with a note at the top saying the data is anonymised. They can use the Team, Players and Highlights pages like in Korf Lab itself (the match picker, charts and tables work, and the data stays in their browser). There is no file loader, and the Print menu offers only the team report.
+**What the player sees.** The page opens on their own profile, with a note at the top saying the data is anonymised. They can use the Team and Players pages like in Korf Lab itself (the match picker, charts and tables work, and the data stays in their browser). There is no file loader, and the Print menu offers only the team report.
 
 **Anonymisation.**
 - The player keeps their own name and number everywhere.
@@ -172,7 +172,7 @@ A PDF shows a player their own numbers; a player file lets them explore **all of
 
 **Own shots and own attacks.** Player files add two tick boxes: **Only my shots** on the shot map, and **Only attacks involving me** on the attack replay (attacks where the player shot, collected the rebound or gave the assist).
 
-**Video links.** If the log carries video links and start times, they stay in the file, so the Highlights page can build clips. The video itself shows everyone, so it is not anonymous: remove the links from the logs first if that matters.
+**Video links.** If the log carries video links and start times, they stay in the file, although player files have no Highlights page. The video itself shows everyone, so it is not anonymous: remove the links from the logs first if that matters.
 
 ## 8. Colours
 

@@ -265,7 +265,7 @@ body.pp #pagePlayers details.sec>summary{display:none}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:12px}
 .dlg[hidden]{display:none}
 .chk{display:inline-flex;align-items:center;gap:6px;font-weight:500;min-height:36px;cursor:pointer}
-body.pe #srcDet,body.pe header.top p{display:none}
+body.pe #srcDet,body.pe header.top p,body.pe [data-page="highlights"]{display:none}
 #peBanner{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);font-size:.92rem}
 #peBanner b{font-weight:700}
 @media print{#pxDlg{display:none!important}}
@@ -3570,6 +3570,7 @@ function hlSaveScript(win){
 }
 function hlMsg(t,bad){var m=$('#hlMsg');if(m){m.textContent=t;m.className='msg '+(bad?'err':'');}}
 function setPage(p){
+  if(PE&&p==='highlights') p='players'; /* player files have no Highlights tab */
   view.page=p;
   $('#pageOverview').hidden=p!=='overview';$('#pagePlayers').hidden=p!=='players';$('#pageHighlights').hidden=p!=='highlights';
   document.querySelectorAll('[data-page]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.page===p?'true':'false');});
