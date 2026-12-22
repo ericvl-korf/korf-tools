@@ -1525,5 +1525,7 @@
  "{stat_name}: home against away": "{stat_name}: thuis tegenover uit",
  "Difference (home − away)": "Verschil (thuis − uit)",
  "Home v away": "Thuis v uit",
- "Average per match for {team_name}, home matches against away matches. Shown when the team played more than 2 of each. Percentages and distances are worked out over all shots of those matches.": "Gemiddelde per wedstrijd van {team_name}, thuiswedstrijden tegenover uitwedstrijden. Wordt getoond als het team van beide soorten meer dan 2 speelde. Percentages en afstanden zijn berekend over alle schoten van die wedstrijden."
+ "Average per match for {team_name}, home matches against away matches. Shown when the team played more than 2 of each. Percentages and distances are worked out over all shots of those matches.": "Gemiddelde per wedstrijd van {team_name}, thuiswedstrijden tegenover uitwedstrijden. Wordt getoond als het team van beide soorten meer dan 2 speelde. Percentages en afstanden zijn berekend over alle schoten van die wedstrijden.",
+ "Defended shots": "Verdedigde schoten",
+ "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 2, defensive rebound 3, defended shot 4 (shared by the 4 players of the defending division on court; needs a logged line-up).": "Punten: doelpunt 10 (−1 bij een doelpunt van 7 m of verder), strafworp 5, vrije bal 8, assist 5, aanvallende rebound 2, verdedigende rebound 3, verdedigd schot 4 (gedeeld door de 4 spelers van het verdedigende viertal op het veld; vraagt een gelogde opstelling)."
 }
