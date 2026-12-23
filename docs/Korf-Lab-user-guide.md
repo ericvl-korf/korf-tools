@@ -13,6 +13,7 @@ Korf Lab reads the event logs saved by Korf Log (and shot exports from Yellow Bu
 - Korf Lab opens with the question **Which files do you want to load?** Choose one of three options:
   - **Korf Log files:** press **Load file(s)** and pick one or more event logs (CSV, or the JSON backups saved from Korf Log). A JSON file is converted when it loads, with the same results as its CSV. Load each match once, as either CSV or JSON, or it is counted twice.
   - **Yellow Bucket files:** press **Load file(s)** and pick one or more Shot Location exports (CSV). Each is converted into an event log in turn (see section 9).
+  - **Report file:** opens a player file or team file (an .html file made with Korf Lab, see section 7) that you received. Use this on a phone or tablet, which often cannot open those files directly: open the Korf Lab web page (https://ericvl-korf.github.io/korf-tools/Korf%20Lab.html), choose **Report file**, tap **Open report file** and pick the file. The report opens with the same pages and charts as in the file, and the data stays on your device. **Close report** brings you back to the start.
   - **Sample file:** loads a made-up match (Team A v Team B) straight away, to try Korf Lab without any data. It is not real data and may contain slight mistakes. Remove it from the list when you are done.
 - Files you load are kept in this browser for next time. Each file shows its number of events. Reload or remove a file from its row, and press **Load more files** to add others.
 - **Language:** the **EN / NL** switch at the top right changes the whole page between English and Dutch. Your choice is remembered.
@@ -172,6 +173,8 @@ A PDF shows a player their own numbers; a player file lets them explore **all of
 - Korf Lab checks the finished page and stops with a message if a name is still in it.
 
 **Team files (anonymised).** Choose **Print → Team files (anonymised)**, tick the teams you want and press **Create files**. Each team gets one .html file (all in one .zip) that opens on the Team page only: there is no Players or Highlights page. Only that team's matches are included and every player, on both sides, is anonymised as described above, so nobody keeps a name or number. The page shows a note at the top and can still print the team report.
+
+**Opening the files on a phone or tablet.** iPhones and many Android phones cannot open a downloaded .html file as a working page. Send people the link to the Korf Lab web page together with the file: they open the page, choose **Report file** and pick the file they received (see section 1). The Create files windows remind you of this.
 
 **Own shots and own attacks.** Player files add two tick boxes: **Only my shots** on the shot map, and **Only attacks involving me** on the attack replay (attacks where the player shot, collected the rebound or gave the assist).
 
