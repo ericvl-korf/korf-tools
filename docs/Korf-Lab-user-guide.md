@@ -171,6 +171,8 @@ A PDF shows a player their own numbers; a player file lets them explore **all of
 - The starting line-ups of the other players are left out, so minutes in attack and defence are shown only for the player themselves.
 - Korf Lab checks the finished page and stops with a message if a name is still in it.
 
+**Team files (anonymised).** Choose **Print → Team files (anonymised)**, tick the teams you want and press **Create files**. Each team gets one .html file (all in one .zip) that opens on the Team page only: there is no Players or Highlights page. Only that team's matches are included and every player, on both sides, is anonymised as described above, so nobody keeps a name or number. The page shows a note at the top and can still print the team report.
+
 **Own shots and own attacks.** Player files add two tick boxes: **Only my shots** on the shot map, and **Only attacks involving me** on the attack replay (attacks where the player shot, collected the rebound or gave the assist).
 
 **Video links.** If the log carries video links and start times, they stay in the file, although player files have no Highlights page. The video itself shows everyone, so it is not anonymous: remove the links from the logs first if that matters.
