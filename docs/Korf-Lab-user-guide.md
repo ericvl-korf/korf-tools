@@ -169,6 +169,7 @@ A PDF shows a player their own numbers; a player file lets them explore **all of
 **Anonymisation.**
 - The player keeps their own name and number everywhere.
 - Every other player, in either team, loses their name and number and becomes a group by side, gender and division, for example "Teammates · Female · Division 1" or "Opponents · Male · Division 2". This covers shooters, rebounders, assist givers, substitutions and cards. Players in the same group are pooled, so the player sees how that group did, not who within it.
+- The Korf Lab Score is shown for the player only. Every other player or group shows **--**, because merging several players into a group would give a meaningless score. The player's own score is the same as in your normal Korf Lab page: it is worked out on the full data when the file is made (files made before this change need to be created again).
 - The starting line-ups of the other players are left out, so minutes in attack and defence are shown only for the player themselves.
 - Korf Lab checks the finished page and stops with a message if a name is still in it.
 
