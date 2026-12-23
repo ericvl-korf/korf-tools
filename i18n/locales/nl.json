@@ -1560,5 +1560,13 @@
  "Team files (anonymised)": "Teambestanden (geanonimiseerd)",
  "Each team gets one Korf Lab page (an .html file) with the Team tab only, for the match selection above. Only the matches of that team are included. No player keeps a name or number: players are grouped by team, gender and division. All files come in one .zip.": "Elk team krijgt één Korf Lab-pagina (een .html-bestand) met alleen het tabblad Team, voor de wedstrijdselectie hierboven. Alleen de wedstrijden van dat team zijn opgenomen. Geen enkele speler houdt een naam of nummer: spelers worden gegroepeerd per team, geslacht en viertal. Alle bestanden komen in één .zip.",
  "No teams in the loaded files, so there is nothing to export.": "Geen teams in de geladen bestanden, dus er is niets om te exporteren.",
- "Team report for {team_name}. Every player is anonymised: they appear only as a group by team, gender and division.": "Teamrapport voor {team_name}. Elke speler is geanonimiseerd: spelers verschijnen alleen als groep per team, geslacht en viertal."
+ "Team report for {team_name}. Every player is anonymised: they appear only as a group by team, gender and division.": "Teamrapport voor {team_name}. Elke speler is geanonimiseerd: spelers verschijnen alleen als groep per team, geslacht en viertal.",
+ "Report file<small>A player or team file (.html) made with Korf Lab</small>": "Rapportbestand<small>Een speler- of teambestand (.html) gemaakt met Korf Lab</small>",
+ "Open report file": "Rapportbestand openen",
+ "Pick a player file or team file (.html) that you received. It opens here with the same pages and charts as in the file, and the data stays on this device. This works on phones and tablets too. Use Close report to come back.": "Kies een spelersbestand of teambestand (.html) dat je hebt gekregen. Het opent hier met dezelfde pagina's en grafieken als in het bestand, en de gegevens blijven op dit apparaat. Dit werkt ook op telefoons en tablets. Gebruik Rapport sluiten om terug te komen.",
+ "Korf Lab report file": "Korf Lab-rapportbestand",
+ "That is not a Korf Lab player file or team file.": "Dit is geen Korf Lab-spelersbestand of -teambestand.",
+ "This report is too large to open in this browser.": "Dit rapport is te groot om in deze browser te openen.",
+ "Close report": "Rapport sluiten",
+ "Phones and tablets often cannot open these files directly. Send people this web page instead: they open Korf Lab, choose Report file and pick the file they received.": "Telefoons en tablets kunnen deze bestanden vaak niet rechtstreeks openen. Stuur mensen in plaats daarvan deze webpagina: ze openen Korf Lab, kiezen Rapportbestand en selecteren het bestand dat ze kregen."
 }
