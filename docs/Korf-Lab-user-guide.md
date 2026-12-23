@@ -175,6 +175,8 @@ A PDF shows a player their own numbers; a player file lets them explore **all of
 
 **Team files (anonymised).** Choose **Print → Team files (anonymised)**, tick the teams you want and press **Create files**. Each team gets one .html file (all in one .zip) that opens on the Team page only: there is no Players or Highlights page. Only that team's matches are included and every player, on both sides, is anonymised as described above, so nobody keeps a name or number. The page shows a note at the top and can still print the team report.
 
+**Charts on a phone.** The charts follow the width of the screen: they are drawn at the width they get, so text stays readable. Long names are shortened in the middle (for example "Basingstoke… 2") and show in full when you tap or hover them; match names in the substitutions chart wrap on two lines; labels that would overlap are left out. The tables under each chart always show everything. Printed reports keep their normal layout.
+
 **Opening the files on a phone or tablet.** iPhones and many Android phones cannot open a downloaded .html file as a working page. Send people the link to the Korf Lab web page together with the file: they open the page, choose **Report file** and pick the file they received (see section 1). The Create files windows remind you of this.
 
 **Own shots and own attacks.** Player files add two tick boxes: **Only my shots** on the shot map, and **Only attacks involving me** on the attack replay (attacks where the player shot, collected the rebound or gave the assist).

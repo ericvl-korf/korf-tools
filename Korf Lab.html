@@ -956,6 +956,8 @@ function exTxt(m){return m.exT>0?i18n.t('+{extra_time} extra time',{extra_time:m
 /* a marker at the end of regular time on a time axis, when the match went into extra time */
 function ftMark(m,X,y1,y2){if(!(m.exLast>0)) return '';var x=X(m.minutes*60+(m.ox[m.periods]||0));return '<line x1="'+x+'" x2="'+x+'" y1="'+y1+'" y2="'+y2+'" stroke="var(--s3)" stroke-dasharray="2 2"><title>'+esc(i18n.t('End of regular time'))+' · '+esc(exTxt(m))+'</title></line>';}
 /* Axis labels for a time axis: start, half time and the end of regular time, or (without extra time) the middle and the end */
+/* time axis labels that would touch the one before are left out (on a phone the "60'" and the extra time label meet) */
+function axKeep(arr,X){var last=-1e9,out=[];arr.forEach(function(a){var w=tw(a[1],10),x=X(a[0]),x0=a[2]==='end'?x-w:(a[2]==='start'?x:x-w/2);if(x0>=last+4){out.push(a);last=x0+w;}});return out;}
 function axT(m,Tmax){if(!(m.exT>0)) return [[0,'0\''],[Math.round(Tmax/2/60)*60,Math.round(Tmax/2/60)+'\''],[Tmax,Math.round(Tmax/60)+'\'']];var e=m.minutes*60+(m.ox[m.periods]||0);return [[0,'0\''],[m.half,Math.round(m.minutes/2)+'\''],[e,m.minutes+'\'','end'],[e,'+'+mmss(m.exT),'start']];}
 /* Label for a block of minutes a-b: blocks that start after regular time show as a+ (extra time) */
 function regMin(ms){var r=0;ms.forEach(function(m){r=Math.max(r,m.minutes);});return r||60;}
@@ -1100,13 +1102,14 @@ function passHeatSvg(pts,L,crop,style,npass){
   return s+'</svg>';
 }
 function lchart(cats,series,o){
-  o=o||{};var W=o.W||520,H=o.H||230,l=40,r=14,t=16,b=28,pw=W-l-r,ph=H-t-b,mx=0;
+  o=o||{};var W=chartW(o.W||520),H=o.H||230,l=40,r=14,t=16,b=28,pw=W-l-r,ph=H-t-b,mx=0;
   series.forEach(function(se){se.vals.forEach(function(v){if(v!=null) mx=Math.max(mx,v);});});
   var sc=o.hi?{max:o.hi,step:o.step||10}:scale(mx||1),lo=o.lo||0;
   function Y(v){return t+ph*(1-(v-lo)/(sc.max-lo));}function X(i){return l+pw*(cats.length>1?i/(cats.length-1):.5);}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||i18n.t('Line chart'))+'">';
+  var s='<svg'+chAttr()+' viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||i18n.t('Line chart'))+'">';
   for(var v=lo;v<=sc.max+1e-9;v+=sc.step) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+i18n.number(Math.round(v*10)/10)+(o.unit||'')+'</text>';
-  cats.forEach(function(c,i){s+='<text class="m" x="'+X(i)+'" y="'+(H-b+16)+'" text-anchor="middle">'+esc(cut(c,o.cc||8))+'</text>';});
+  var lbs=cats.map(function(c){return cut(c,o.cc||8);}),lst=labStep(lbs,pw/Math.max(1,cats.length-1),12);
+  cats.forEach(function(c,i){if(i%lst) return;s+='<text class="m" x="'+X(i)+'" y="'+(H-b+16)+'" text-anchor="middle">'+esc(lbs[i])+'</text>';});
   series.forEach(function(se,j){
     var d='',pen=false;
     se.vals.forEach(function(v,i){if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;});
@@ -1117,6 +1120,58 @@ function lchart(cats,series,o){
 }
 function pf(a,b){return b?Math.round(100*a/b)+'%':'–';}
 function cut(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+'…':s;}
+/* ---------- charts take the width they really get on screen ---------- */
+/* Every chart is an SVG drawn on a width of its own (its design width). Squeezed onto a phone as a whole, its text shrinks with it and labels collide or get cut. So after a page is built, the width each chart really gets is measured and the page is drawn once more with the charts drawn at that width (never wider than their design width), where text keeps its real size. Printing keeps the design width. */
+var CHM={},CHN=0,CHP=0,CHL=null;
+function chartW(def){
+  var n=++CHN,w=def;
+  if(!view.fix&&!view.only&&CHM[n]) w=Math.min(def,Math.max(240,CHM[n]));
+  CHL={n:n,def:def,w:w};return w;
+}
+function chAttr(){return CHL?' data-chn="'+CHL.n+'" data-def="'+CHL.def+'" data-w="'+CHL.w+'"':'';}
+var TWC=null,TWF='';
+/* the width in pixels of a text in the page font (for sizing label areas) */
+function tw(t,px,bold){
+  if(!TWC){TWC=document.createElement('canvas').getContext('2d');TWF=getComputedStyle(document.body).fontFamily||'sans-serif';}
+  TWC.font=(bold?'600 ':'')+px+'px '+TWF;return TWC.measureText(String(t)).width;
+}
+/* a label shortened to fit a width: in the middle, keeping a short end such as the "2" of "Rooks 2", which tells teams apart */
+function fitLbl(t,max,px){
+  t=String(t);if(tw(t,px)<=max) return t;
+  var m=/\s(\S{1,3})$/.exec(t),tail=m?' '+m[1]:'',head=m?t.slice(0,t.length-tail.length):t,lo=1,hi=head.length-1,best=1;
+  while(lo<=hi){var mid=(lo+hi)>>1;if(tw(head.slice(0,mid).replace(/\s+$/,'')+'…'+tail,px)<=max){best=mid;lo=mid+1;}else hi=mid-1;}
+  return head.slice(0,best).replace(/\s+$/,'')+'…'+tail;
+}
+/* a label on one or two lines: split at " v " or at a space, each line fitted */
+function wrapLbl(t,max,px){
+  t=String(t);if(tw(t,px)<=max) return [t];
+  var k=t.indexOf(' v '),i=k>0?k+2:-1;
+  if(i<0){var mid=t.length/2,best=-1;for(var j=0;j<t.length;j++) if(t.charAt(j)===' '&&(best<0||Math.abs(j-mid)<Math.abs(best-mid))) best=j;i=best;}
+  if(i<=0) return [fitLbl(t,max,px)];
+  return [fitLbl(t.slice(0,i).replace(/\s+$/,''),max,px),fitLbl(t.slice(i).replace(/^\s+/,''),max,px)];
+}
+/* which x labels to draw so that none touch: every n-th */
+function labStep(labels,slot,px){
+  var mx=0;labels.forEach(function(x){mx=Math.max(mx,tw(x,px));});
+  return Math.max(1,Math.ceil((mx+8)/Math.max(1,slot)));
+}
+function fitCharts(){
+  if(view.fix||view.only) return;
+  var ch=false;
+  [].forEach.call(document.querySelectorAll('svg[data-chn]'),function(sv){
+    var w=sv.getBoundingClientRect().width;if(!(w>=150)) return;
+    var n=sv.getAttribute('data-chn'),d=Number(sv.getAttribute('data-def')),cur=Number(sv.getAttribute('data-w')),want=Math.min(d,Math.max(240,Math.round(w)));
+    if(Math.abs(want-cur)>8){CHM[n]=want;ch=true;}
+  });
+  if(ch&&CHP<3){CHP++;var y=window.scrollY;renderOverview(true);window.scrollTo(0,y);}else CHP=0;
+}
+var CHRT=0,CHWW=window.innerWidth;
+window.addEventListener('resize',function(){
+  clearTimeout(CHRT);CHRT=setTimeout(function(){if(Math.abs(window.innerWidth-CHWW)<20) return;CHWW=window.innerWidth;fitCharts();},200);
+});
+/* a section opened later has its charts measured then */
+document.addEventListener('toggle',function(e){if(e.target&&e.target.tagName==='DETAILS'&&e.target.open) setTimeout(fitCharts,0);},true);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){TWC=null;if(document.querySelector('svg[data-chn]')){var y=window.scrollY;renderOverview(true);window.scrollTo(0,y);}});
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function mShort(m,fb){if(m.week) return 'W'+m.week;var d=/^(\d{4})-(\d{2})-(\d{2})/.exec(m.date||'');return d?(d[3]+' '+MON[Number(d[2])-1]):fb;}
 function tp(lines){return ' data-tip="'+esc(lines.join('\n'))+'"';}
@@ -1223,15 +1278,21 @@ function outDonut(o,n,title,blk,set){
   return s+'<text x="60" y="58" text-anchor="middle" style="font-weight:700;font-size:18px;fill:var(--fg)">'+n+'</text><text x="60" y="73" text-anchor="middle" style="font-size:9px;fill:var(--muted)">'+i18n.th('actions')+'</text></svg>';
 }
 function hbars(rows,o){
-  o=o||{};var hl=o.hl;var W=o.W||520,lw=o.lw||118,rw=o.rw||90,bh=o.bh||18,gp=o.gp||12,bw=W-lw-rw;
+  o=o||{};var hl=o.hl;var W=chartW(o.W||520),px=12,bh=o.bh||18,gp=o.gp||12;
+  /* the label area fits the longest label, the value area the longest value; both are kept to a share of a narrow chart, and a label that still does not fit is shortened in the middle */
+  var need=0,vneed=0;
+  rows.forEach(function(r){need=Math.max(need,tw(r.label,px)+(r.dot?14:0));vneed=Math.max(vneed,tw(String(r.val||'').replace(/<[^>]*>/g,'').replace(/&[a-z#0-9]+;/g,'x'),px,true));});
+  var narrow=W<460,lw=narrow?Math.min(Math.ceil(need)+8,Math.round(W*.4)):Math.max(o.lw||118,Math.min(Math.ceil(need)+8,Math.round(W*.42))),rw=narrow?Math.min(Math.ceil(vneed)+10,Math.round(W*.4)):Math.max(o.rw||90,Math.ceil(vneed)+10);
+  if(narrow){lw=Math.max(lw,60);rw=Math.max(rw,28);}
+  var bw=W-lw-rw;
   var max=o.max||Math.max.apply(null,rows.map(function(r){return sum(r.segs.map(function(q){return q.v;}));}).concat([1]));
-  var H=rows.length*(bh+gp)+gp/2,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||i18n.t('Bar chart'))+'">';
+  var H=rows.length*(bh+gp)+gp/2,s='<svg'+chAttr()+' viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||i18n.t('Bar chart'))+'">';
   rows.forEach(function(r,i){
     var y=i*(bh+gp)+gp/2,tot=sum(r.segs.map(function(q){return q.v;})),den=o.pct?(tot||1):max,x=lw;
-    var on=!!(hl&&r.pl===hl);
+    var on=!!(hl&&r.pl===hl),ll=fitLbl(r.label,lw-(r.dot?14:0)-6,px);
     s+='<g'+(r.pl?' data-pl="'+esc(r.pl)+'" class="clk"':'')+'>';
     if(on) s+='<rect class="hlrow" x="-6" y="'+(y-3)+'" width="'+(W+12)+'" height="'+(bh+6)+'" rx="6" fill="var(--accent)" opacity=".14"/>';
-    s+='<text x="'+(r.dot?14:0)+'" y="'+(y+bh-5)+'"'+(on?' class="hlon"':'')+'>'+esc(cut(r.label,o.cut||18))+'</text>';
+    s+='<text x="'+(r.dot?14:0)+'" y="'+(y+bh-5)+'"'+(on?' class="hlon"':'')+'>'+(ll!==String(r.label)?'<title>'+esc(r.label)+'</title>':'')+esc(ll)+'</text>';
     if(r.dot) s+='<circle cx="5" cy="'+(y+bh/2)+'" r="4.5" fill="'+r.dot+'"/>';
     s+='<rect class="track" x="'+lw+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4"/>';
     r.segs.forEach(function(q){
@@ -1246,14 +1307,22 @@ function hbars(rows,o){
 }
 function topRound(x,y,w,h,r){r=Math.min(r,w/2,h);return 'M'+x+' '+(y+h)+'V'+(y+r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'H'+(x+w-r)+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+'V'+(y+h)+'Z';}
 function vbars(cats,series,o){
-  o=o||{};var W=o.W||520,H=o.H||230,l=o.l||36,r=8,t=16,b=o.b||28,pw=W-l-r,ph=H-t-b,mx=o.max||0;
+  o=o||{};var W=chartW(o.W||520),H=o.H||230,l=o.l||36,r=8,t=16,b=o.b||28,pw=W-l-r,ph=H-t-b,mx=o.max||0;
   if(!o.max||o.unit==='%') cats.forEach(function(c,i){if(o.stack) mx=Math.max(mx,sum(series.map(function(s){return s.vals[i]||0;})));else series.forEach(function(s){mx=Math.max(mx,s.vals[i]||0);});});
   if(o.target&&o.target.v!=null&&!o.stack) mx=Math.max(mx,o.target.v);
   var sc=o.unit==='%'?(function(){var top=Math.min(100,Math.max(10,mx*1.1));var st=1;[1,2,2.5,5,10,20,25].forEach(function(c){if(top/c>=3) st=c;});return {max:top,step:st};})():(o.max?{max:o.max,step:o.step||o.max/4}:scale(mx));
+  /* value labels wider than their column stand upright, and the chart gets room above for them */
+  var rotV=false;
+  if(o.labels&&!o.stack){
+    var n0=Math.max(1,Math.max.apply(null,cats.map(function(c,i){return series.filter(function(q){return !q.p||q.p[i];}).length;}))),bw0=Math.min(24,(pw/cats.length)*0.8/n0-2),mw0=0;
+    cats.forEach(function(c,i){series.forEach(function(se,j){if((se.vals[i]||0)>0&&(!se.p||se.p[i])) mw0=Math.max(mw0,tw(String(o.lab?o.lab(i,j):se.vals[i]).replace(/<[^>]*>/g,''),11));});});
+    if(cats.length*n0<=24&&mw0>bw0+3){rotV=true;t=Math.max(t,Math.ceil(mw0)+10);ph=H-t-b;}
+  }
   function Y(v){return t+ph*(1-v/sc.max);}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||i18n.t('Column chart'))+'">';
+  var s='<svg'+chAttr()+' viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||i18n.t('Column chart'))+'">';
   for(var v=0;v<=sc.max+1e-9;v+=sc.step){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text class="m" x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+i18n.number(Math.round(v*10)/10)+(o.unit||'')+'</text>';}
   var gw=pw/cats.length,n=o.stack?1:Math.max(1,Math.max.apply(null,cats.map(function(c,i){return series.filter(function(q){return !q.p||q.p[i];}).length;}))),bw=Math.min(24,o.stack?gw*0.7:gw*0.8/n-2),tot=n*bw+(n-1)*2;
+  var vst=labStep(cats.map(function(c){return cut(c,o.cc||8);}),gw,12);
   cats.forEach(function(c,i){
     var cx=l+gw*(i+0.5),acc=0,pres=series.filter(function(q){return !q.p||q.p[i];}).length||1,pos=0,tot=pres*bw+(pres-1)*2;   /* series with p: only those present in this category take a place, so the columns sit next to each other */
     series.forEach(function(se,j){
@@ -1268,10 +1337,10 @@ function vbars(cats,series,o){
       }else{
         var x=cx-tot/2+(pos++)*(bw+2),y=Y(val),h=Math.max(0,Y(0)-y);
         if(val>0) s+='<path d="'+topRound(x,y,bw,h,4)+'" fill="'+se.color+'"'+(o.tip?tp(o.tip(i,j)):'')+'/>';
-        if(o.labels&&val>0&&cats.length*n<=24) s+='<text x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" style="font-size:11px">'+(o.lab?o.lab(i,j):val)+'</text>';
+        if(o.labels&&val>0&&cats.length*n<=24) s+=rotV?'<text transform="translate('+(x+bw/2+4)+' '+(y-4)+') rotate(-90)" style="font-size:11px">'+(o.lab?o.lab(i,j):val)+'</text>':'<text x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" style="font-size:11px">'+(o.lab?o.lab(i,j):val)+'</text>';
       }
     });
-    s+='<text class="m" x="'+cx+'" y="'+(H-b+16)+'" text-anchor="middle">'+esc(cut(c,o.cc||8))+'</text>';
+    if(i%vst===0) s+='<text class="m" x="'+cx+'" y="'+(H-b+16)+'" text-anchor="middle">'+esc(cut(c,o.cc||8))+'</text>';
   });
   /* target: a dashed line across the chart */
   if(o.target&&o.target.v!=null&&!o.stack){var ty=Y(Math.min(o.target.v,sc.max));s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--warn)" stroke-width="2" stroke-dasharray="3 4"/><text x="'+(W-r)+'" y="'+(ty-5)+'" text-anchor="end" style="font-size:11px;font-weight:600;fill:var(--warn)">'+esc(o.target.label)+'</text>';}
@@ -1763,13 +1832,13 @@ function teamPage(ms){
     ms.forEach(function(m){
       /* only the teams that played this match get lines (a team from another match would show a flat line at zero) */
       var esd=esdAll.filter(function(sd){return sd.has(m.home)||sd.has(m.away);});
-      var W=ms.length===1?1040:300,H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
+      var W=chartW(ms.length===1?1040:300),H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
       function X(s){return l+pw*s/Te;} function Y(g){return t+ph*(1-g/cs.max);}
-      var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(i18n.t('Cumulative forced and unforced errors, {match_name}',{match_name:m.name}))+'">';
+      var s='<svg'+chAttr()+' viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(i18n.t('Cumulative forced and unforced errors, {match_name}',{match_name:m.name}))+'">';
       for(var v=0;v<=cs.max+1e-9;v+=cs.step) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" style="font-size:10px">'+v+'</text>';
       if(m.half) s+='<line x1="'+X(m.half)+'" x2="'+X(m.half)+'" y1="'+t+'" y2="'+(t+ph)+'" stroke="var(--muted)" stroke-dasharray="3 3"/>';
       s+=ftMark(m,X,t,t+ph);
-      axT(m,Te).forEach(function(a){s+='<text class="m" x="'+X(a[0])+'" y="'+(H-6)+'" text-anchor="'+(a[2]||'middle')+'" style="font-size:10px">'+a[1]+'</text>';});
+      axKeep(axT(m,Te),X).forEach(function(a){s+='<text class="m" x="'+X(a[0])+'" y="'+(H-6)+'" text-anchor="'+(a[2]||'middle')+'" style="font-size:10px">'+a[1]+'</text>';});
       /* areas where one team made at least 3x the other team's errors of the same type within a 10-minute window, the other team having made at least 2, or the first team at least 5 */
       if(esdAll.length===2&&esd.length===2&&!esd[0].dvSide&&!esd[1].dvSide){
         function gIn(sd,p){return m.shots.filter(function(q){return q.goal&&sd.has(q.team)&&q.t>=p[0]&&q.t<=p[1];}).length;}
@@ -1918,9 +1987,9 @@ function teamPage(ms){
   var gmax=1;ms.forEach(function(m){Object.keys(m.goals).forEach(function(k){gmax=Math.max(gmax,m.goals[k]);});});
   var gs=scale(gmax),sp='<div class="mini-grid">';
   ms.forEach(function(m){
-    var W=ms.length===1?520:300,H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
+    var W=chartW(ms.length===1?520:300),H=ms.length===1?230:170,l=26,r=ms.length===1?30:26,t=10,b=22,pw=W-l-r,ph=H-t-b;
     function X(s){return l+pw*s/Tmax;} function Y(g){return t+ph*(1-g/gs.max);}
-    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+i18n.th('Score progression, {match_name}',{match_name:m.name})+'">';
+    var s='<svg'+chAttr()+' viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+i18n.th('Score progression, {match_name}',{match_name:m.name})+'">';
     for(var v=0;v<=gs.max+1e-9;v+=gs.step) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" style="font-size:10px">'+v+'</text>';
     if(m.half) s+='<line x1="'+X(m.half)+'" x2="'+X(m.half)+'" y1="'+t+'" y2="'+(t+ph)+'" stroke="var(--muted)" stroke-dasharray="3 3"/>';
     /* momentum: a run of 3+ goals in a row by one team, from the opponent's last goal (or the start) to the last goal of the run */
@@ -1929,7 +1998,7 @@ function teamPage(ms){
       if(rj-ri+1>=3){var x0=ri?gl[ri-1].t:0,x1=gl[rj].t;s+='<rect x="'+X(x0)+'" y="'+t+'" width="'+Math.max(2,X(x1)-X(x0))+'" height="'+ph+'" fill="'+tcol(gl[ri].team)+'" opacity=".16"'+tp([i18n.t('Momentum · {team_name}',{team_name:gl[ri].team}),i18n.t('{goal_count, plural, one {# goal} other {# goals}} in a row',{goal_count:rj-ri+1}),mmss(x0)+' – '+mmss(x1)])+'/>';}
       ri=rj+1;}
     s+=ftMark(m,X,t,t+ph);
-    axT(m,Tmax).forEach(function(a){s+='<text class="m" x="'+X(a[0])+'" y="'+(H-6)+'" text-anchor="'+(a[2]||'middle')+'" style="font-size:10px">'+a[1]+'</text>';});
+    axKeep(axT(m,Tmax),X).forEach(function(a){s+='<text class="m" x="'+X(a[0])+'" y="'+(H-6)+'" text-anchor="'+(a[2]||'middle')+'" style="font-size:10px">'+a[1]+'</text>';});
     [m.home,m.away].forEach(function(team){
       var g=0,d='M'+X(0)+' '+Y(0),pts=[];
       m.shots.filter(function(q){return q.team===team&&q.goal;}).sort(function(a,b){return a.t-b.t;}).forEach(function(q){
@@ -2000,11 +2069,12 @@ function teamPage(ms){
     var stNB=Math.ceil(stT/10),stBmax=1,stPS=sides.map(stPts),stAvg=ms.length>1,stDv=sides.map(function(sd){return stAvg?Math.max(1,ms.filter(function(m){return sd.has(m.home)||sd.has(m.away);}).length):1;}),stBl=stPS.map(function(ps,si){var a=[];for(var bi=0;bi<stNB;bi++) a.push([0,0]);ps.forEach(function(p){var bi=Math.min(stNB-1,Math.floor(p.q.t/600));a[bi][0]++;if(p.q.goal) a[bi][1]++;});a.forEach(function(x){x[0]/=stDv[si];x[1]/=stDv[si];stBmax=Math.max(stBmax,x[0]);});return a;});   /* with several matches the strip shows the average per match */
     var stHl=view.stHl||{},stHlOn=Object.keys(stHl).some(function(k){return stHl[k];}),stS=scale(stm),stOut=OUT5.map(function(o){return {k:o[0],l:o[1],c:o[2]};}),stRows=[],stBody='';
     sides.forEach(function(sd,si){
-      var two=sides.length>1,W=two?520:1040,H1=two?176:190,SB=H1+46,H=SB+10+4*12+6,l=two?62:78,r=two?16:12,t=8,b=24,pw=W-l-r,ph=H1-t-b;
+      var two=sides.length>1,W=chartW(two?520:1040),H1=two?176:190,SB=H1+46,H=SB+10+4*12+6,l=Math.max(two?62:78,Math.ceil(Math.max.apply(null,[i18n.t('Avg. distance'),i18n.t('Goal %'),i18n.t('Att. rebound %'),i18n.t('Def. rebound %')].map(function(q){return tw(q,12);})))+12),r=two?16:12,t=8,b=24,pw=W-l-r,ph=H1-t-b;
+      var stStep=Math.max(1,Math.ceil(30/(pw*5/stT)));
       function X(min){return l+pw*min/stT;} function Y(d){return t+ph*(1-d/stS.max);}
-      var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(i18n.t('Shots by distance from the post and minute of the match, {series_label}',{series_label:sd.label}))+'">';
+      var g='<svg'+chAttr()+' viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(i18n.t('Shots by distance from the post and minute of the match, {series_label}',{series_label:sd.label}))+'">';
       for(var v=0;v<=stS.max+1e-9;v+=stS.step) g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+i18n.number(Math.round(v*10)/10)+' m</text>';
-      for(var mi=0;mi<=stT;mi++){g+='<line x1="'+X(mi)+'" x2="'+X(mi)+'" y1="'+(t+ph)+'" y2="'+(t+ph+(mi%5?2:4))+'" stroke="var(--muted)"/>';if(mi%5===0) g+='<text class="m" x="'+X(mi)+'" y="'+(H1-8)+'" text-anchor="middle">'+mi+'\'</text>';}
+      for(var mi=0;mi<=stT;mi++){g+='<line x1="'+X(mi)+'" x2="'+X(mi)+'" y1="'+(t+ph)+'" y2="'+(t+ph+(mi%5?2:4))+'" stroke="var(--muted)"/>';if(mi%(5*stStep)===0) g+='<text class="m" x="'+X(mi)+'" y="'+(H1-8)+'" text-anchor="middle">'+mi+'\'</text>';}
       if(ms.length===1){g+='<line x1="'+X(ms[0].half/60)+'" x2="'+X(ms[0].half/60)+'" y1="'+t+'" y2="'+(t+ph)+'" stroke="var(--muted)" stroke-dasharray="3 3"/>'+ftMark(ms[0],function(s){return X(s/60);},t,t+ph);}
       var pts=stPS[si];
       pts.forEach(function(p){
@@ -2028,7 +2098,7 @@ function teamPage(ms){
       g+='<text class="m" x="'+l+'" y="'+(H1+9)+'">'+esc(stAvg?i18n.t('Avg. shots per 10 minutes'):i18n.t('Shots per 10 minutes'))+'</text>';
       stBl[si].forEach(function(x,bi){
         var a0=bi*10,a1=Math.min(stT,a0+10),bh=sh*x[0]/stBmax,bx=X(a0)+1.5,bw=Math.max(2,X(a1)-X(a0)-3);
-        g+='<rect x="'+bx+'" y="'+(SB-bh)+'" width="'+bw+'" height="'+Math.max(bh,x[0]?1:0)+'" rx="2" fill="'+sd.color+'" fill-opacity=".75"'+tp([sd.label+' · '+a0+'–'+a1+'\'',(stAvg?i18n.t('{shot_count} shots and {goal_count} goals on average per match',{shot_count:i18n.number(Math.round(x[0]*10)/10,1),goal_count:i18n.number(Math.round(x[1]*10)/10,1)}):i18n.t('{shot_count, plural, one {# shot} other {# shots}}, {goal_count, plural, one {# goal} other {# goals}}',{shot_count:x[0],goal_count:x[1]}))])+'/>'+(x[0]?'<text class="m" x="'+(bx+bw/2)+'" y="'+(SB-2-bh)+'" text-anchor="middle">'+(stAvg?i18n.number(Math.round(x[0]*10)/10,1):x[0])+'</text>':'');
+        g+='<rect x="'+bx+'" y="'+(SB-bh)+'" width="'+bw+'" height="'+Math.max(bh,x[0]?1:0)+'" rx="2" fill="'+sd.color+'" fill-opacity=".75"'+tp([sd.label+' · '+a0+'–'+a1+'\'',(stAvg?i18n.t('{shot_count} shots and {goal_count} goals on average per match',{shot_count:i18n.number(Math.round(x[0]*10)/10,1),goal_count:i18n.number(Math.round(x[1]*10)/10,1)}):i18n.t('{shot_count, plural, one {# shot} other {# shots}}, {goal_count, plural, one {# goal} other {# goals}}',{shot_count:x[0],goal_count:x[1]}))])+'/>'+(x[0]&&tw(stAvg?i18n.number(Math.round(x[0]*10)/10,1):x[0],11)<=bw+6?'<text class="m" x="'+(bx+bw/2)+'" y="'+(SB-2-bh)+'" text-anchor="middle">'+(stAvg?i18n.number(Math.round(x[0]*10)/10,1):x[0])+'</text>':'');
       });
       /* the same blocks of 10 minutes, as a small table under the bars: average distance, goal % and how the shots ended */
       var stRw=[[i18n.t('Avg. distance')],[i18n.t('Goal %')],[i18n.t('Att. rebound %')],[i18n.t('Def. rebound %')]];
@@ -2038,7 +2108,8 @@ function teamPage(ms){
             bg=bp.filter(function(p){return p.q.goal;}).length,ba=bp.filter(function(p){return p.q.rb==='rebound_att';}).length,bd=bp.filter(function(p){return p.q.rb==='rebound_def';}).length,
             bv=[bn?i18n.number(Math.round(bp.reduce(function(a,p){return a+p.q.d;},0)/bn*10)/10)+' m':'–',pf(bg,bn),pf(ba,bn),pf(bd,bn)];
         g+='<g'+tp([sd.label+' · '+(bj*10)+'–'+Math.min(stT,bj*10+10)+'\'',i18n.t('{shot_count, plural, one {# shot} other {# shots}}, {goal_count, plural, one {# goal} other {# goals}}',{shot_count:bn,goal_count:bg}),stOut[1].l+': '+ba,stOut[2].l+': '+bd])+'>';
-        bv.forEach(function(v,ri){g+='<text class="tv" x="'+cx+'" y="'+(SB+19+ri*12)+'" text-anchor="middle">'+v+'</text>';});
+        var cw=X(Math.min(stT,bj*10+10))-X(bj*10)-3;
+        bv.forEach(function(v,ri){if(tw(v,11)>cw) v=v.replace(/ m$/,'');if(tw(v,11)>cw) return;g+='<text class="tv" x="'+cx+'" y="'+(SB+19+ri*12)+'" text-anchor="middle">'+v+'</text>';});
         g+='<rect x="'+X(bj*10)+'" y="'+(SB+8)+'" width="'+(X(Math.min(stT,bj*10+10))-X(bj*10))+'" height="52" fill="transparent"/></g>';
       }
       stBody+='<div class="stside">'+(two?'<h3 class="sub">'+esc(sd.label)+'</h3>':'')+g+'</svg></div>';
@@ -2728,18 +2799,29 @@ function playersPage(ms){
 
   /* scatter */
   if(list.length>1){
-    var W=520,H=300,l=44,r=16,t=12,b=40,pw=W-l-r,ph=H-t-b,mxS=Math.max.apply(null,list.map(function(p){return p.shots;})),sx={max:mxS+5,step:scale(mxS+5).step},tot=sum(list.map(function(p){return p.goals;})),ts=sum(list.map(function(p){return p.shots;})),avg=ts?100*tot/ts:0;
+    var W=chartW(520),H=300,l=44,r=16,t=12,b=40,pw=W-l-r,ph=H-t-b,mxS=Math.max.apply(null,list.map(function(p){return p.shots;})),sx={max:mxS+5,step:scale(mxS+5).step},tot=sum(list.map(function(p){return p.goals;})),ts=sum(list.map(function(p){return p.shots;})),avg=ts?100*tot/ts:0;
     function SX(v){return l+pw*v/sx.max;} var mxP=Math.max.apply(null,list.map(function(p){return p.shots?100*p.goals/p.shots:0;})),yTop=Math.min(100,Math.max(10,mxP*1.1)),yStep=scale(yTop).step;
     function SY(v){return t+ph*(1-v/yTop);}
-    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+i18n.th('Shots against shot percentage per player')+'">';
+    var s='<svg'+chAttr()+' viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+i18n.th('Shots against shot percentage per player')+'">';
     for(var v=0;v<=yTop+1e-9;v+=yStep) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+SY(v)+'" y2="'+SY(v)+'" stroke="var(--line)"/><text class="m" x="'+(l-6)+'" y="'+(SY(v)+4)+'" text-anchor="end">'+v+'%</text>';
     for(v=0;v<=sx.max+1e-9;v+=sx.step) s+='<text class="m" x="'+SX(v)+'" y="'+(H-b+16)+'" text-anchor="middle">'+v+'</text>';
     s+='<text class="m" x="'+(l+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+i18n.th('Shots taken')+'</text>';
     s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+SY(avg)+'" y2="'+SY(avg)+'" stroke="var(--muted)" stroke-dasharray="4 4"/><text class="m" x="'+(W-r)+'" y="'+(SY(avg)-5)+'" text-anchor="end" style="font-size:11px">'+i18n.th('Average {average_percent}%',{average_percent:Math.round(avg)})+'</text>';
-    list.slice().sort(function(a,b){return a.shots-b.shots;}).forEach(function(p){
+    var sbox=[[W-r-tw(i18n.t('Average {average_percent}%',{average_percent:Math.round(avg)}),11)-2,SY(avg)-17,W-r,SY(avg)]];
+    list.forEach(function(p){var dx=SX(p.shots),dy=SY(p.shots?100*p.goals/p.shots:0);sbox.push([dx-7,dy-7,dx+7,dy+7]);});/* label boxes already drawn: a label that would cover another one is left out (the selected player is drawn first) */
+    function sfree(x0,y0,w0){var bx=[x0,y0-10,x0+w0,y0+4];for(var q=0;q<sbox.length;q++){var o=sbox[q];if(bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]) return false;}sbox.push(bx);return true;}
+    var sord=list.slice().sort(function(a,b){return a.shots-b.shots;}),slab={};
+    sord.slice().sort(function(a,b){return (pid(b)===view.player)-(pid(a)===view.player);}).forEach(function(p){
+      if(!(list.length<=14||pid(p)===view.player)) return;
+      var x=SX(p.shots),y=SY(p.shots?100*p.goals/p.shots:0),room=W-4-(x+8),lt=fitLbl(p.name,Math.max(room,x-8-l),11),w1=tw(lt,11),left=w1>room;
+      var bx=left?x-8-w1:x+8;
+      if(sfree(bx,y+4,w1)) slab[pid(p)]=[lt,left,p.name];
+    });
+    sord.forEach(function(p){
       var x=SX(p.shots),y=SY(p.shots?100*p.goals/p.shots:0);
       s+='<g data-pl="'+esc(pid(p))+'" class="clk"><circle'+(pid(p)===view.player?' class="hlon"':'')+' cx="'+x+'" cy="'+y+'" r="'+(pid(p)===view.player?7:5)+'" fill="'+GCOL[p.gen||'']+'" stroke="'+(pid(p)===view.player?'var(--fg)':'var(--surface)')+'" stroke-width="2"'+tp([p.name+' · '+p.team,i18n.t('{goal_count, plural, one {# goal} other {# goals}} from {shot_count, plural, one {# shot} other {# shots}} ({percentage_text})',{goal_count:p.goals,shot_count:p.shots,percentage_text:pf(p.goals,p.shots)})])+'/>';
-      if(list.length<=14||pid(p)===view.player) s+='<text x="'+(x+8)+'" y="'+(y+4)+'" class="sct'+(pid(p)===view.player?' hlon':'')+'">'+esc(cut(p.name,10))+'</text>';
+      var sl=slab[pid(p)];
+      if(sl) s+='<text x="'+(sl[1]?x-8:x+8)+'" y="'+(y+4)+'"'+(sl[1]?' text-anchor="end"':'')+' class="sct'+(pid(p)===view.player?' hlon':'')+'">'+(sl[0]!==sl[2]?'<title>'+esc(sl[2])+'</title>':'')+esc(sl[0])+'</text>';
       s+='</g>';
     });
     var gens={};list.forEach(function(p){gens[p.gen||'']=1;});
@@ -2777,15 +2859,16 @@ function playersPage(ms){
   var smx=ms.filter(function(m){return m.subs.length;});
   if(smx.length){
     var Tm=60;ms.forEach(function(m){Tm=Math.max(Tm,m.minutes*60,Math.ceil(m.maxS/60)*60);});
-    var W2=520,l2=96,pw2=W2-l2-14,rowH=40,H2=smx.length*rowH+22,ss='<svg viewBox="0 0 '+W2+' '+H2+'" role="img" aria-label="'+i18n.th('Substitution timeline')+'">';
+    var W2=chartW(520),sl2=(function(){var mx=0;smx.forEach(function(m){var k=m.name.indexOf(' v ');(k>0?[m.name.slice(0,k+2),m.name.slice(k+3)]:[m.name]).forEach(function(q){mx=Math.max(mx,tw(q,11));});});return Math.max(W2<460?70:96,Math.min(Math.ceil(mx)+8,Math.round(W2*.4)));})(),l2=sl2,pw2=W2-l2-14,rowH=smx.some(function(m){return wrapLbl(m.name,l2-6,11).length>1;})?44:40,H2=smx.length*rowH+22,ss='<svg'+chAttr()+' viewBox="0 0 '+W2+' '+H2+'" role="img" aria-label="'+i18n.th('Substitution timeline')+'">';
     smx.forEach(function(m,i){
       var y=i*rowH+22,X=function(t){return l2+pw2*t/Tm;};
-      ss+='<text x="0" y="'+(y+4)+'" style="font-size:11px">'+esc(cut(m.name,16))+'</text><line x1="'+l2+'" x2="'+(l2+pw2)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="2"/>';
+      var wl=wrapLbl(m.name,l2-6,11);
+      ss+=wl.map(function(t2,k2){return '<text x="0" y="'+(y+(wl.length>1?(k2?10:-3):4))+'" style="font-size:11px">'+(wl.length===1&&t2===m.name?'':'<title>'+esc(m.name)+'</title>')+esc(t2)+'</text>';}).join('')+'<line x1="'+l2+'" x2="'+(l2+pw2)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="2"/>';
       if(m.half) ss+='<line x1="'+X(m.half)+'" x2="'+X(m.half)+'" y1="'+(y-12)+'" y2="'+(y+12)+'" stroke="var(--muted)" stroke-dasharray="3 3"/>';
       ss+=ftMark(m,X,y-12,y+12);
       m.subs.forEach(function(sb2){ss+='<circle cx="'+X(sb2.t)+'" cy="'+y+'" r="6" fill="'+tcol(sb2.team)+'" stroke="var(--surface)" stroke-width="2"'+tp([sb2.team+' · '+mmss(sb2.t),i18n.t('Out: {players_out}',{players_out:sb2.out||i18n.t('none')}),i18n.t('In: {players_in}',{players_in:sb2.inn||(/injured/.test(sb2.raw)?i18n.t('nobody (injured)'):i18n.t('none'))})])+'/>';});
     });
-    (function(m){axT(m,Tm).forEach(function(a){ss+='<text class="m" x="'+(l2+pw2*a[0]/Tm)+'" y="12" text-anchor="'+(a[2]||'middle')+'" style="font-size:10px">'+a[1]+'</text>';});})(smx.filter(function(m){return m.exT>0;})[0]||smx[0]);
+    (function(m){axKeep(axT(m,Tm),function(v){return l2+pw2*v/Tm;}).forEach(function(a){ss+='<text class="m" x="'+(l2+pw2*a[0]/Tm)+'" y="12" text-anchor="'+(a[2]||'middle')+'" style="font-size:10px">'+a[1]+'</text>';});})(smx.filter(function(m){return m.exT>0;})[0]||smx[0]);
     var st2={};smx.forEach(function(m){m.subs.forEach(function(q){st2[q.team]=1;});});
     var srows=[];smx.forEach(function(m){m.subs.forEach(function(q){srows.push([esc(m.name),mmss(q.t),esc(q.team),esc(q.out||'–'),esc(q.inn||(/injured/.test(q.raw)?i18n.t('Nobody (injured)'):'–'))]);});});
     out+=card('subs',i18n.t('Substitutions'),i18n.t('When players were swapped; the dashed line is half time'),ss+'</svg>',{table:tbl([i18n.t('Match'),i18n.t('Time'),i18n.t('Team'),i18n.t('Out'),i18n.t('In')],srows),legend:leg(Object.keys(st2).sort().map(function(t){return {c:tcol(t),l:t};}))});
@@ -2873,7 +2956,8 @@ function renderVariant(ids,v,free,page,any){
   }
   return {html:res,has:hasAny};
 }
-function renderOverview(){
+function renderOverview(again){
+  CHN=0;if(again!==true) CHP=0;
   if(PE) peBanner();
   allTeams=teamsOf();colourMapBuild();
   renderSlicer();
@@ -2935,6 +3019,7 @@ function renderOverview(){
   kcPaintAll();
   TSELON=false;MSELON=false;
   hlMount(ms);
+  fitCharts();
   var det=$('#srcDet');if(det&&!window.__folded){window.__folded=true;det.open=false;}
 }
 function printCoachReport(){
@@ -3675,6 +3760,7 @@ function setPage(p){
   view.page=p;
   $('#pageOverview').hidden=p!=='overview';$('#pagePlayers').hidden=p!=='players';$('#pageHighlights').hidden=p!=='highlights';
   document.querySelectorAll('[data-page]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.page===p?'true':'false');});
+  setTimeout(fitCharts,0);
 }
 document.addEventListener('input',function(e){
   var t=e.target;if(!t||!t.closest||!t.closest('#hlGrid')) return;
