@@ -4471,7 +4471,7 @@ function pageTemplate(){
   [].forEach.call(c.querySelectorAll('.dlg,#batchBar,#peBanner'),function(e){e.setAttribute('hidden','');});
   var b=c.querySelector('body');if(b) b.removeAttribute('class');
   /* the part that is not script or style must hold no player name at all */
-  var chk=c.cloneNode(true);[].forEach.call(chk.querySelectorAll('script,style'),function(e){e.remove();});
+  var chk=c.cloneNode(true);[].forEach.call(chk.querySelectorAll('script,style,.credit'),function(e){e.remove();}); /* the credit line names the maker of the app, who may also be a player */
   var vis=chk.outerHTML;
   batchPlayers(true).forEach(function(p){if(p.name&&p.name.length>1&&new RegExp('(^|[^\\p{L}\\p{N}])'+p.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}\\p{N}])','u').test(vis)) throw new Error(i18n.t('Could not create the files: the page still holds a player name ({player_name}). Nothing was saved.',{player_name:p.name}));});
   return '<!DOCTYPE html>\n'+c.outerHTML;
