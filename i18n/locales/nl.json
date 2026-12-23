@@ -1556,5 +1556,9 @@
  "Turnover in attack: the team that won the ball loses it while transferring": "Balverovering in aanval: het team dat de bal won verliest hem tijdens het overbrengen",
  "Turnover in attack: the other team regains the ball before the transfer": "Balverovering in aanval: het andere team herovert de bal vóór het overbrengen",
  "Also in the error balance: attacking foul −1, shot clock turnover −1, turnover in attack −1 when the team that won the ball loses it again while transferring it, and +1 for the other team when it regains the ball before the transfer. Shared like errors.": "Ook in het foutensaldo: aanvalsfout −1, balverovering door de schotklok −1, balverovering in aanval −1 als het team dat de bal won hem weer verliest tijdens het overbrengen, en +1 voor het andere team als het de bal herovert vóór het overbrengen. Verdeeld zoals fouten.",
- "Korf Lab Score Configuration": "Korf Lab Score-configuratie"
+ "Korf Lab Score Configuration": "Korf Lab Score-configuratie",
+ "Team files (anonymised)": "Teambestanden (geanonimiseerd)",
+ "Each team gets one Korf Lab page (an .html file) with the Team tab only, for the match selection above. Only the matches of that team are included. No player keeps a name or number: players are grouped by team, gender and division. All files come in one .zip.": "Elk team krijgt één Korf Lab-pagina (een .html-bestand) met alleen het tabblad Team, voor de wedstrijdselectie hierboven. Alleen de wedstrijden van dat team zijn opgenomen. Geen enkele speler houdt een naam of nummer: spelers worden gegroepeerd per team, geslacht en viertal. Alle bestanden komen in één .zip.",
+ "No teams in the loaded files, so there is nothing to export.": "Geen teams in de geladen bestanden, dus er is niets om te exporteren.",
+ "Team report for {team_name}. Every player is anonymised: they appear only as a group by team, gender and division.": "Teamrapport voor {team_name}. Elke speler is geanonimiseerd: spelers verschijnen alleen als groep per team, geslacht en viertal."
 }
