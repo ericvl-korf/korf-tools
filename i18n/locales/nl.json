@@ -1529,7 +1529,6 @@
  "Points: goal 10 (−1 for a goal from 7 m or further), penalty goal 5, free pass goal 8, assist 5, attacking rebound 1, defensive rebound 2, defended shot 4 (shared by the 4 players of the defending division on court; needs a logged line-up).": "Punten: doelpunt 10 (−1 bij een doelpunt van 7 m of verder), strafworp 5, vrije bal 8, assist 5, aanvallende rebound 1, verdedigende rebound 2, verdedigd schot 4 (gedeeld door de 4 spelers van het verdedigende viertal op het veld; vraagt een gelogde opstelling).",
  "Missed shot: −1 when the ball is lost (−1.5 from under 2.5 m), −0.5 when the attack keeps it (−1 from under 2.5 m).": "Gemist schot: −1 als de bal verloren gaat (−1,5 van onder 2,5 m), −0,5 als de aanval de bal houdt (−1 van onder 2,5 m).",
  "Custom points configuration": "Aangepaste puntenconfiguratie",
- "Korf Lab configuration": "Korf Lab-configuratie",
  "Change how much each data element counts towards the Korf Lab Score. Every slider runs from −10 to +10 in steps of 0.5 and starts at the standard Korf Lab Score. Your choices stay in this browser, are used in player files made from here, and are not part of any printed report.": "Pas aan hoeveel elk gegevenselement meetelt voor de Korf Lab Score. Elke schuif loopt van −10 tot +10 in stappen van 0,5 en begint bij de standaard Korf Lab Score. Je keuzes blijven in deze browser, worden gebruikt in spelersbestanden die je hiervandaan maakt en staan niet in afgedrukte rapporten.",
  "Scoring": "Scoren",
  "Goal from 7 m or further: adjustment": "Doelpunt van 7 m of verder: correctie",
@@ -1556,5 +1555,6 @@
  "Shot clock turnover": "Balverovering door de schotklok",
  "Turnover in attack: the team that won the ball loses it while transferring": "Balverovering in aanval: het team dat de bal won verliest hem tijdens het overbrengen",
  "Turnover in attack: the other team regains the ball before the transfer": "Balverovering in aanval: het andere team herovert de bal vóór het overbrengen",
- "Also in the error balance: attacking foul −1, shot clock turnover −1, turnover in attack −1 when the team that won the ball loses it again while transferring it, and +1 for the other team when it regains the ball before the transfer. Shared like errors.": "Ook in het foutensaldo: aanvalsfout −1, balverovering door de schotklok −1, balverovering in aanval −1 als het team dat de bal won hem weer verliest tijdens het overbrengen, en +1 voor het andere team als het de bal herovert vóór het overbrengen. Verdeeld zoals fouten."
+ "Also in the error balance: attacking foul −1, shot clock turnover −1, turnover in attack −1 when the team that won the ball loses it again while transferring it, and +1 for the other team when it regains the ball before the transfer. Shared like errors.": "Ook in het foutensaldo: aanvalsfout −1, balverovering door de schotklok −1, balverovering in aanval −1 als het team dat de bal won hem weer verliest tijdens het overbrengen, en +1 voor het andere team als het de bal herovert vóór het overbrengen. Verdeeld zoals fouten.",
+ "Korf Lab Score Configuration": "Korf Lab Score-configuratie"
 }
