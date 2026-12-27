@@ -5652,6 +5652,18 @@
   }
  },
  {
+  "key": "Every 10 minutes",
+  "message": "Every 10 minutes",
+  "apps": [
+   "lab"
+  ],
+  "lines": {
+   "lab": [
+    2028
+   ]
+  }
+ },
+ {
   "key": "Every 15 minutes",
   "message": "Every 15 minutes",
   "apps": [
@@ -5659,7 +5671,8 @@
   ],
   "lines": {
    "lab": [
-    1515
+    1515,
+    2028
    ]
   }
  },
