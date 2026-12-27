@@ -1307,7 +1307,6 @@
  "{team_name} start in possession{with_division_phrase} attacking {attack_zone_name} in the {first_period_name}. {attack_start_text}{division_attack_phrase}{defence_zone_name}. Directions flip at the start of the {third_period_name}.{swap_hint}": "{team_name} begint met balbezit{with_division_phrase} en valt aan op {attack_zone_name} in de {first_period_name}. {attack_start_text}{division_attack_phrase}{defence_zone_name}. De richtingen wisselen aan het begin van de {third_period_name}.{swap_hint}",
  "{team_name} · goal {goal_minute}": "{team_name} · doelpunt {goal_minute}",
  "{team_name} · team report and player page for {player_name} · {report_date}": "{team_name} · teamrapport en spelerspagina voor {player_name} · {report_date}",
- "{team_name} · {rebound_type} rebound{division_phrase}": "{team_name} · {rebound_type} rebound{division_phrase}",
  "{team_name}: red card for {player_name}.": "{team_name}: rode kaart voor {player_name}.",
  "{team_name}: second yellow card and red card for {player_name}.": "{team_name}: tweede gele kaart en rode kaart voor {player_name}.",
  "{team_name}: yellow card for {player_name}.": "{team_name}: gele kaart voor {player_name}.",
@@ -1581,5 +1580,7 @@
  "{team_name} turnover.": "{team_name}: balverovering.",
  "{team_name} {turnover_type} turnover.": "{team_name}: balverovering ({turnover_type}).",
  "outcome": "uitkomst",
- "shot": "schot"
+ "shot": "schot",
+ "{team_name} · attacking rebound{division_phrase}": "{team_name} · aanvallende rebound{division_phrase}",
+ "{team_name} · defensive rebound{division_phrase}": "{team_name} · verdedigende rebound{division_phrase}"
 }
