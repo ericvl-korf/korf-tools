@@ -495,6 +495,22 @@ div.wstep3[data-wstep]{display:flex;flex-direction:column;gap:14px}
 #endAfile,#endAyt,#endCText{margin-top:8px}
 .row-actions.mt12{margin-top:12px}
 .row-actions.mt8{margin-top:8px}
+/* ---- touch screens: fields of 16 px (iPhones zoom in on smaller ones), text of 12 px or more and larger tap targets ---- */
+@media screen and (pointer:coarse),screen and (max-width:640px){
+select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]){font-size:16px!important}
+.lbl,.lbl .plain{font-size:12px}
+.langsw button{min-height:40px;min-width:44px}
+.donate a{min-height:40px;box-sizing:border-box}
+summary{min-height:40px;box-sizing:border-box;padding-block:8px}
+input[type=file]{min-height:40px;max-width:100%}
+input[type=range]{min-height:36px}
+.team input:not(:focus){font-size:var(--tnfs,1.15rem)!important}
+.team input{min-height:34px}
+.wsteps button{min-height:40px}
+.card-head{flex-wrap:wrap}.card-head h2{flex:none;max-width:100%}
+.cspeed button,.cadj button{min-height:40px;min-width:44px}
+.vidadd input{min-height:42px;padding:.4rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg)}
+}
 	</style>
 	<style>.credit{max-width:1100px;margin:28px auto 22px;padding:0 16px;text-align:center;font-size:.8rem;color:var(--muted,#5b6b66);letter-spacing:.01em}.credit b{font-weight:600;color:var(--fg,#1c2a26)}@media print{.credit{display:none!important}}body.max .credit{display:none}</style>
 	<style>.svc{max-width:1100px;margin:10px auto 0;padding:0 16px;text-align:center;font-size:.78rem;color:var(--muted,#5b6b66)}.svc summary{display:inline-block;cursor:pointer;list-style:none;opacity:.85}.svc summary::-webkit-details-marker{display:none}.svc summary:hover,.svc summary:focus-visible{opacity:1;text-decoration:underline}.svc[open] summary{margin-bottom:8px}.svc .svcbox{display:inline-block;text-align:left;max-width:420px;padding:10px 14px;border:1px solid var(--line,#d2dcd7);border-radius:10px;background:var(--surface,#fff);line-height:1.5}.svc .svcbox p{margin:0 0 6px}.svc .svcbox p:last-child{margin:0}.svc .svcbox b{color:var(--fg,#14231e);font-weight:600}.svc a{color:inherit;text-decoration:underline}@media print{.svc{display:none!important}}</style>
@@ -2000,12 +2016,12 @@ function renderMatchBar(){
 function fitNames(){
   var cx=fitNames.cx||(fitNames.cx=document.createElement('canvas').getContext('2d'));
   [$('#homeName'),$('#awayName')].forEach(function(el){
-    el.style.fontSize='';
+    el.style.removeProperty('--tnfs');el.style.fontSize='';
     var c=getComputedStyle(el),fs=parseFloat(c.fontSize),room=el.clientWidth-2;
     if(!(room>0)) return;
     cx.font=c.fontWeight+' '+fs+'px '+c.fontFamily;
     var w=cx.measureText(el.value).width;
-    if(w>room) el.style.fontSize=Math.max(11,Math.floor(fs*room/w*10)/10)+'px';
+    if(w>room){var nfs=Math.max(11,Math.floor(fs*room/w*10)/10)+'px';el.style.fontSize=nfs;el.style.setProperty('--tnfs',nfs);}
   });
 }
 window.addEventListener('resize',fitNames);
