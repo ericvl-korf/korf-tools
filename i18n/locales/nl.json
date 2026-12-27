@@ -1572,5 +1572,10 @@
  "average per player in the group": "gemiddelde per speler in de groep",
  "Decrease by 0.5": "0,5 verlagen",
  "Increase by 0.5": "0,5 verhogen",
- "Reset": "Herstellen"
+ "Reset": "Herstellen",
+ "Add the players in the match setup to count passes by player.": "Voeg de spelers toe in de wedstrijdinstellingen om passes per speler te tellen.",
+ "Click the throwing player above the court for each pass in this attack{passes_so_far_phrase}": "Klik voor elke pass in deze aanval op de gooiende speler boven het veld{passes_so_far_phrase}",
+ "Click the throwing player above the court to count the first pass.": "Klik op de gooiende speler boven het veld om de eerste pass te tellen.",
+ "Count tracking with player names<small>Click the throwing player above the court for each pass. Logs pass count per player, not location</small>": "Aantal passes met spelersnamen<small>Klik voor elke pass boven het veld op de gooiende speler. Logt het aantal passes per speler, niet de positie</small>",
+ "Passes by player": "Passes per speler"
 }
