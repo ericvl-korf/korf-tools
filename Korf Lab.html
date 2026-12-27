@@ -152,6 +152,8 @@ details.card[open]>summary::after{content:var(--i18n-hide,"Hide")}
 .kca{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font-size:.8rem;line-height:1;cursor:pointer;padding:0;margin-bottom:16px}
 .kca:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.kca:disabled{opacity:.4;cursor:default}.kca:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .kcbar{display:flex;justify-content:flex-end}
+.pbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:0 0 14px}.pbar:empty{display:none}
+@media print{.pbar{display:none}}
 .kcs{position:relative;display:block;padding-bottom:16px;--kcneg:#d64545;--kcpos:#2e9e5b;--kcc:var(--muted);--kclo:50%;--kchi:50%}
 .kcs input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;margin:0;border-radius:5px;cursor:pointer;background:linear-gradient(to right,var(--line) 0 var(--kclo),var(--kcc) var(--kclo) var(--kchi),var(--line) var(--kchi) 100%)}
 .kcs input[type=range]::-webkit-slider-runnable-track{height:10px;background:transparent}
@@ -637,7 +639,7 @@ details>summary{transition:color .16s var(--ease)}
 
 <div id="printHead" hidden><h1 data-i18n="Korfball team report">Korfball team report</h1><p id="printSub"></p></div>
 <div class="page" id="pageOverview"><div class="secs" id="teamGrid"></div></div>
-<div class="page" id="pagePlayers" hidden><div class="dgrid" id="playerGrid"></div></div>
+<div class="page" id="pagePlayers" hidden><div class="pbar" id="playerBar"></div><div class="dgrid" id="playerGrid"></div></div>
 <div class="page" id="pageHighlights" hidden><div class="hlwrap" id="hlGrid"></div></div>
 </div>
 
@@ -851,6 +853,20 @@ function teamChoices(){
   if(!shared) ch.push({v:'all',l:i18n.t('All teams')});
   return ch;
 }
+/* Players page: which team's players are shown (every team in the loaded matches, or all) */
+function playerTeamChoices(){
+  return [{v:'all',l:i18n.t('All teams')}].concat(teamsOf().map(function(t){return {v:'t:'+t,l:t};}));
+}
+/* the Team and Matches slicers on top of the Players page */
+function playerBar(){
+  var ch=playerTeamChoices(),cur=view.pteam||(PE?'t:'+PE.team:'all');
+  if(!ch.some(function(c){return c.v===cur;})) cur='all';
+  var h='';
+  if(ch.length>2) h+='<div class="grp"><label class="lbl" for="plTeam">'+i18n.th('Team')+'</label><select id="plTeam" class="dsel" data-pteam="players">'+ch.map(function(c){return '<option value="'+esc(c.v)+'"'+(c.v===cur?' selected':'')+'>'+esc(c.l)+'</option>';}).join('')+'</select></div>';
+  var m=matchSelect('players');
+  if(m) h+='<div class="grp"><span class="lbl">'+i18n.th('Matches')+'</span>'+m+'</div>';
+  return h;
+}
 /* With one match and one team selected the opponents are one team: use its name instead of "Opponents". */
 function oppName(){
   if(!view.team) return '';
@@ -888,7 +904,7 @@ function renderSlicer(){
   var ch=teamChoices(),okv=function(v){var tm=choiceTeams(v);return v==='all'||(tm?tm.every(function(t){return ch.some(function(c){return c.v==='t:'+t;});}):ch.some(function(c){return c.v===v;}));};
   if(view.team&&!ch.some(function(c){return c.v===(view.opp?'opp':'t:'+view.team);})&&!view.fix){view.team='';view.opp=false;}
   Object.keys(view.cteam).forEach(function(k){if(!okv(view.cteam[k])) delete view.cteam[k];});
-  if(view.pteam&&!okv(view.pteam)) view.pteam='';
+  if(view.pteam&&!playerTeamChoices().some(function(c){return c.v===view.pteam;})) view.pteam='';
   /* the Print menu: a report, and under it the team it is made for */
   function po(v,l){return '<option value="'+esc(v)+'">'+esc(l)+'</option>';}
   var ph='<option value="">'+esc(i18n.t('Choose a report…'))+'</option>';
@@ -2704,8 +2720,8 @@ function board(list,key,title,sub,fn,o){
 }
 function playersPage(ms){
   var list=buildPlayers(ms),hid=PLHID;window.__plHid=ms.length>1?hid:0;
-  if(!list.length&&hid) return '<section class="card wide"><div class="card-head"><div class="ch"><h2>'+i18n.th('Players')+'</h2></div>'+teamSelect('pteam','players',view.pteam||(PE?'t:'+PE.team:'all'))+'</div><p class="note">'+i18n.th('No player played in more than half of the selected matches, so no individual statistics are shown. Select fewer matches to see them.')+'</p></section>';
-  if(!list.length) return '<section class="card wide"><div class="card-head"><div class="ch"><h2>'+i18n.th('Players')+'</h2></div>'+teamSelect('pteam','players',view.pteam||(PE?'t:'+PE.team:'all'))+'</div><p class="note">'+i18n.th('No named players in the loaded files{team_phrase}. Players appear when the tracker setup lists them.',{team_phrase:i18n.html(view.team?' '+i18n.t('for {team_label}',{team_label:esc(teamLabel())}):'')})+'</p></section>';
+  if(!list.length&&hid) return '<section class="card wide"><div class="card-head"><div class="ch"><h2>'+i18n.th('Players')+'</h2></div></div><p class="note">'+i18n.th('No player played in more than half of the selected matches, so no individual statistics are shown. Select fewer matches to see them.')+'</p></section>';
+  if(!list.length) return '<section class="card wide"><div class="card-head"><div class="ch"><h2>'+i18n.th('Players')+'</h2></div></div><p class="note">'+i18n.th('No named players in the loaded files{team_phrase}. Players appear when the tracker setup lists them.',{team_phrase:i18n.html(view.team?' '+i18n.t('for {team_label}',{team_label:esc(teamLabel())}):'')})+'</p></section>';
   var sel=list.filter(function(p){return pid(p)===view.player;})[0]||list[0];view.player=pid(sel);
   var out='';
   /* targets for the selected player: values are per match played, except the percentages, shots per minute and shot distance */
@@ -2781,7 +2797,7 @@ function playersPage(ms){
   var opts=list.map(function(p){return '<option value="'+esc(pid(p))+'"'+(pid(p)===view.player?' selected':'')+'>'+esc(p.name)+(Object.keys(list.reduce(function(a,q){a[q.team]=1;return a;},{})).length>1?' · '+esc(p.team):'')+'</option>';}).join('');
   var pills='<span class="pill">'+esc(sel.team)+'</span>'+(sel.div?'<span class="pill">'+i18n.th('Division {division_number}',{division_number:sel.div})+'</span>':'')+(sel.gen?'<span class="pill" style="border-color:'+GCOL[sel.gen]+'">'+GLAB[sel.gen]+'</span>':'');
   function brk(title,obj){return '<table><thead><tr><th>'+title+'</th><th>'+i18n.th('Count')+'</th></tr></thead><tbody>'+TKEYS.map(function(x){return '<tr><td>'+TYPE_LABEL[x]+'</td><td>'+obj[x]+'</td></tr>';}).join('')+'</tbody></table>';}
-  out+='<section class="card wide" data-card="profile"><div class="card-head"><div class="ch"><h2>'+esc(sel.name)+'</h2><span class="row">'+pills+'</span></div>'+teamSelect('pteam','players',view.pteam||(PE?'t:'+PE.team:'all'))+'<div class="grp"><label class="lbl" for="plSel">'+i18n.th('Player')+'</label><select id="plSel">'+opts+'</select></div></div><div class="cv">'+prof+klsCard(sel,ms)+sb+'</div></section>';
+  out+='<section class="card wide" data-card="profile"><div class="card-head"><div class="ch"><h2>'+esc(sel.name)+'</h2><span class="row">'+pills+'</span></div><div class="grp"><label class="lbl" for="plSel">'+i18n.th('Player')+'</label><select id="plSel">'+opts+'</select></div></div><div class="cv">'+prof+klsCard(sel,ms)+sb+'</div></section>';
 
   /* leaderboards */
   var tl=leg(TKEYS.map(function(k,i){return {c:TCOL[i],l:TYPE_LABEL[k]};}));
@@ -3019,7 +3035,10 @@ function renderOverview(again){
   $('#teamGrid').innerHTML=SECS.filter(function(s){return secH[s[0]];}).map(function(s){return '<details class="sec"'+(view.secOpen&&view.secOpen[s[0]]?' open':'')+' data-sec="'+s[0]+'"><summary><h2>'+esc(s[1])+'</h2></summary><div class="dgrid">'+secH[s[0]].map(function(x,n){var p=s[2]?s[2].indexOf(x.i):-1;return {p:p<0?999:p,n:n,html:x.html};}).sort(function(a,b){return a.p-b.p||a.n-b.n;}).map(function(x){return x.html;}).join('')+'</div></details>';}).join('');rpMount();
   TSELON=free;
   var pv=free?(view.pteam||(PE?'t:'+PE.team:'all')):'all';
-  var ph=withChoice(pv,function(){var m3=pv==='all'?ms:build();fixTypes(m3);return playersPage(m3);}),plh=window.__plHid||0;
+  /* the Team and Matches slicers of the Players page apply to the whole page, so the cards have no Match slicer of their own */
+  MSELON=false;
+  var gmk=mkOf('players'),ph=gmk?renderVariant(gmk.split(','),pv,free,playersPage).html:withChoice(pv,function(){var m3=pv==='all'?ms:build();fixTypes(m3);return playersPage(m3);}),plh=window.__plHid||0;
+  $('#playerBar').innerHTML=playerBar();
   if(plh) $('#ovSub').textContent+=' · '+i18n.t('{hidden_players, plural, one {# player} other {# players}} hidden because they played in half or fewer of the matches',{hidden_players:plh});
   var pp=pieces(ph).map(function(x){return pick(x,playersPage,pv);}),PSECS=[['ptgt',i18n.t('Targets'),['ptargets']],['pprof',i18n.t('Player profile'),['profile']],['plb',i18n.t('Leaderboards'),['b-kls','b-goals','b-shots','b-pct','b-reb','b-gpg','b-spg','b-rpg','b-min','b-spm','b-gpm']],['pan',i18n.t('Player analysis'),['scatter','divg','heat','subs']],['pall',i18n.t('All players'),['allpl']]],psH={},pk=0;
   pp.forEach(function(x){var i=cid(x),k='';PSECS.forEach(function(s){if(s[2].indexOf(i)>=0) k=s[0];});if(!k){pk++;k='pall';}(psH[k]=psH[k]||[]).push({i:i,html:x});});
@@ -4596,7 +4615,7 @@ function anonCsv(team,name){
 function pageTemplate(){
   var c=document.documentElement.cloneNode(true);
   ['#playerData','#tip'].forEach(function(q){var e=c.querySelector(q);if(e) e.remove();});
-  ['#teamGrid','#playerGrid','#hlGrid','#teamSel'].forEach(function(q){var e=c.querySelector(q);if(e) e.innerHTML='';});
+  ['#teamGrid','#playerGrid','#playerBar','#hlGrid','#teamSel'].forEach(function(q){var e=c.querySelector(q);if(e) e.innerHTML='';});
   var sl=c.querySelector('#srcList');if(sl) sl.innerHTML='<li class="empty">No files yet.</li>';
   ['#pxList','#batchList','#pxMsg','#ybMsg','#dirMsg','#batchMsg'].forEach(function(q){var e=c.querySelector(q);if(e) e.textContent='';});
   [].forEach.call(c.querySelectorAll('.dlg,#batchBar,#peBanner'),function(e){e.setAttribute('hidden','');});
