@@ -153,6 +153,7 @@ details.card[open]>summary::after{content:var(--i18n-hide,"Hide")}
 .kca:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.kca:disabled{opacity:.4;cursor:default}.kca:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .kcbar{display:flex;justify-content:flex-end}
 .pbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:0 0 14px}.pbar:empty{display:none}
+#hlMt{max-width:min(100%,22rem)}
 @media print{.pbar{display:none}}
 .kcs{position:relative;display:block;padding-bottom:16px;--kcneg:#d64545;--kcpos:#2e9e5b;--kcc:var(--muted);--kclo:50%;--kchi:50%}
 .kcs input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;margin:0;border-radius:5px;cursor:pointer;background:linear-gradient(to right,var(--line) 0 var(--kclo),var(--kcc) var(--kclo) var(--kchi),var(--line) var(--kchi) 100%)}
@@ -3201,7 +3202,7 @@ function printReport(){
   setPage(prev);
 }
 /* ---------- highlights list ---------- */
-var HL={ms:[],rows:[],best:'',half:'',team:'',div:'',gen:'',player:'',type:'',out:'',att:'',attNo:'',pre:8,post:4,off:{}};
+var HL={ms:[],rows:[],best:'',match:'',half:'',team:'',div:'',gen:'',player:'',type:'',out:'',att:'',attNo:'',pre:8,post:4,off:{}};
 function hlParse(t){
   t=String(t||'').trim();if(!t) return null;
   var m=/^(?:(\d+):)?(\d{1,3}):(\d{1,2})$/.exec(t);
@@ -3292,6 +3293,7 @@ function hlFiltered(){
 }
 function hlFilteredAll(){
   return HL.rows.filter(function(x){
+    if(HL.match&&x.m.id!==HL.match) return false;
     if(HL.half&&String(x.half)!==HL.half) return false;
     if(HL.team&&x.team!==HL.team) return false;
     if(HL.div&&x.div!==HL.div) return false;
@@ -3308,8 +3310,12 @@ function hlFilteredAll(){
 }
 function hlMount(ms){
   HL.ms=ms;HL.rows=hlBuild(ms);
-  var teams={};HL.rows.forEach(function(x){teams[x.team]=1;});var multi=Object.keys(teams).length>1;
-  var pl={};HL.rows.forEach(function(x){if(x.player) pl[x.team+'|'+x.player]=x.player+(multi?' · '+x.team:'');});
+  var hms=ms.filter(function(m){return m.shots.length;});
+  if(HL.match&&!hms.some(function(m){return m.id===HL.match;})) HL.match='';
+  /* the Team and Shooter choices follow the chosen match */
+  var mrows=HL.match?HL.rows.filter(function(x){return x.m.id===HL.match;}):HL.rows;
+  var teams={};mrows.forEach(function(x){teams[x.team]=1;});var multi=Object.keys(teams).length>1;
+  var pl={};mrows.forEach(function(x){if(x.player) pl[x.team+'|'+x.player]=x.player+(multi?' · '+x.team:'');});
   var plKeys=Object.keys(pl).sort(function(a,b){return pl[a]<pl[b]?-1:1;});
   if(HL.player&&!pl[HL.player]) HL.player='';
   var tms=Object.keys(teams).sort();if(HL.team&&!teams[HL.team]) HL.team='';
@@ -3323,6 +3329,7 @@ function hlMount(ms){
   var h=('<section class="card wide"><div class="card-head"><div class="ch">'+helpHead(i18n.th('Highlights list'),i18n.th('Every logged shot, filtered. Add the video times to get clip start and end times and YouTube links.'))+'</div></div>');
   h+=('<details class="hlsteps" open><summary>'+i18n.th('Steps to make a highlight reel')+'</summary><ol id="hlSteps"></ol></details>');
   h+='<div class="hlf">';
+  if(hms.length>1) h+='<div class="grp"><label class="lbl" for="hlMt">'+i18n.th('Match')+'</label><select id="hlMt">'+opt('',i18n.t('All matches'),HL.match)+hms.map(function(m){return opt(m.id,m.name+(m.week?' '+i18n.t('· Week {week_number}',{week_number:m.week}):''),HL.match);}).join('')+'</select></div>';
   h+='<div class="grp"><label class="lbl" for="hlHf">'+i18n.th('Half')+'</label><select id="hlHf">'+opt('',i18n.t('Whole match'),HL.half)+opt('1',i18n.t('1st half'),HL.half)+opt('2',i18n.t('2nd half'),HL.half)+'</select></div>';
   if(tms.length>1) h+='<div class="grp"><label class="lbl" for="hlTm">'+i18n.th('Team')+'</label><select id="hlTm">'+opt('',i18n.t('Both teams'),HL.team)+tms.map(function(t){return opt(t,t,HL.team);}).join('')+'</select></div>';
   if(hasDiv) h+='<div class="grp"><label class="lbl" for="hlDv">'+i18n.th('Division')+'</label><select id="hlDv">'+opt('',i18n.t('Both divisions'),HL.div)+opt('1',i18n.t('Division 1'),HL.div)+opt('2',i18n.t('Division 2'),HL.div)+'</select></div>';
@@ -3830,7 +3837,7 @@ document.addEventListener('change',function(e){
   }
   if(t.id==='hlTrk'){var tf=t.files&&t.files[0];if(!tf) return;var rd=new FileReader();rd.onload=function(){var r=hlTrkParse(rd.result);if(r){r.name=tf.name;HLTRK=r;var fo=$('#hlFollow');if(fo) fo.checked=true;var po=$('#hl169');if(po) po.checked=true;hlReelMsg(i18n.t('Loaded {ball_position_count, plural, one {# ball position} other {# ball positions}} from {file_name}. Portrait 10:16 and Crop follows the ball are ticked for the ffmpeg script.',{ball_position_count:r.n,file_name:tf.name}),false);}else{HLTRK=null;hlReelMsg(i18n.t('That file has no ball positions. It needs the columns time_s and x (or x_norm).'),true);}var inf=$('#hlTrkInfo');if(inf) inf.innerHTML=hlTrkInfo();};rd.readAsText(tf);return;}
   if(t.dataset&&t.dataset.f){var mm=t.closest('[data-m]');if(mm&&HL.off[mm.dataset.m]){HL.off[mm.dataset.m][t.dataset.f]=(t.files&&t.files[0])||null;hlMount(HL.ms);}return;}
-  if(t.id==='hlHf') HL.half=t.value;else if(t.id==='hlTm') HL.team=t.value;else if(t.id==='hlDv') HL.div=t.value;else if(t.id==='hlGn') HL.gen=t.value;else if(t.id==='hlPl') HL.player=t.value;else if(t.id==='hlTy') HL.type=t.value;else if(t.id==='hlOu') HL.out=t.value;else if(t.id==='hlBest') HL.best=t.value;else if(t.id==='hlAt') HL.att=t.value;else return;
+  if(t.id==='hlHf') HL.half=t.value;else if(t.id==='hlMt'){HL.match=t.value;hlMount(HL.ms);var mt=$('#hlMt');if(mt) mt.focus();return;}else if(t.id==='hlTm') HL.team=t.value;else if(t.id==='hlDv') HL.div=t.value;else if(t.id==='hlGn') HL.gen=t.value;else if(t.id==='hlPl') HL.player=t.value;else if(t.id==='hlTy') HL.type=t.value;else if(t.id==='hlOu') HL.out=t.value;else if(t.id==='hlBest') HL.best=t.value;else if(t.id==='hlAt') HL.att=t.value;else return;
   hlList();
 });
 document.addEventListener('click',function(e){
