@@ -1516,5 +1516,7 @@
  "{match_count, plural, one {# match} other {# matches}} loaded": "{match_count, plural, one {# wedstrijd} other {# wedstrijden}} geladen",
  "· hidden (not logged in every match): {hidden_stat_names}": "· verborgen (niet in elke wedstrijd gelogd): {hidden_stat_names}",
  "Play all attacks in sequence": "Speel alle aanvallen achter elkaar af",
- "One attack": "Eén aanval"
+ "One attack": "Eén aanval",
+ "Language and links": "Taal en links",
+ "Copied.": "Gekopieerd."
 }

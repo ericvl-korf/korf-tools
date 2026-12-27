@@ -98,6 +98,12 @@ function indirect(ast,report,isI18n,values){
     if(fn.id)fn.params.forEach((p,i)=>{if(p.type==='Identifier'&&text.has(p.name))(shows[fn.id.name]=shows[fn.id.name]||[]).push(i);});
   }
   each(ast,n=>{if(isFn(n))scope(n);});
+  /* var done=function(t){msg.textContent=t;}; ... done('Copied.') */
+  each(ast,n=>{
+    const fn=n.type==='VariableDeclarator'&&n.init&&isFn(n.init)?n.init:n.type==='FunctionDeclaration'?n:null;if(!fn||!n.id)return;
+    const ps=fn.params.map(p=>p.name);
+    each(fn.body,m=>{if(m.type==='AssignmentExpression'&&m.left.type==='MemberExpression'&&/^(textContent|innerText|title)$/.test(m.left.property.name)&&m.right.type==='Identifier'&&ps.includes(m.right.name))(shows[n.id.name]=shows[n.id.name]||[]).push(ps.indexOf(m.right.name));});
+  });
   each(ast,n=>{if(n.type==='CallExpression'&&n.callee.type==='Identifier'&&shows[n.callee.name])shows[n.callee.name].forEach(i=>n.arguments[i]&&values(n.arguments[i],[]).forEach(report));});
 }
 function markupFindings(html){
