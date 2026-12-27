@@ -1314,7 +1314,6 @@
  "{team_name}: {incoming_player_name} on{for_player_phrase}.": "{team_name}: {incoming_player_name} erin{for_player_phrase}.",
  "{team_name}: {injured_player_name} off injured, no replacement.": "{team_name}: {injured_player_name} geblesseerd af, geen vervanging.",
  "{team_side_label} colour": "Kleur {team_side_label}",
- "{turnover_type} turnover": "balverovering ({turnover_type})",
  "{video_label} · {elapsed_clock} elapsed": "{video_label} · {elapsed_clock} verstreken",
  "{video_name}: the video is ahead of the log by": "{video_name}: de video loopt voor op het log met",
  "· Attack {attack_number}": "· Aanval {attack_number}",
@@ -1577,5 +1576,10 @@
  "Click the throwing player above the court for each pass in this attack{passes_so_far_phrase}": "Klik voor elke pass in deze aanval op de gooiende speler boven het veld{passes_so_far_phrase}",
  "Click the throwing player above the court to count the first pass.": "Klik op de gooiende speler boven het veld om de eerste pass te tellen.",
  "Count tracking with player names<small>Click the throwing player above the court for each pass. Logs pass count per player, not location</small>": "Aantal passes met spelersnamen<small>Klik voor elke pass boven het veld op de gooiende speler. Logt het aantal passes per speler, niet de positie</small>",
- "Passes by player": "Passes per speler"
+ "Passes by player": "Passes per speler",
+ "{team_name} {shot_kind}: {outcome_text} ({distance_m} m, {angle_deg}°).": "{team_name} {shot_kind}: {outcome_text} ({distance_m} m, {angle_deg}°).",
+ "{team_name} turnover.": "{team_name}: balverovering.",
+ "{team_name} {turnover_type} turnover.": "{team_name}: balverovering ({turnover_type}).",
+ "outcome": "uitkomst",
+ "shot": "schot"
 }
