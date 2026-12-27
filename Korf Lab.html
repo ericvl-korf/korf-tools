@@ -854,8 +854,23 @@ function teamChoices(){
   return ch;
 }
 /* Players page: which team's players are shown (every team in the loaded matches, or all) */
+var NPK='',NPC={};
+/* how many named players each team has in the loaded matches (merged groups in player files are not named players) */
+function namedCounts(){
+  var key=loaded().map(function(l){return l.id;}).join('|');
+  if(key===NPK) return NPC;
+  var c={};
+  renderVariant([],'all',false,function(m2){
+    PLALL=true;
+    try{buildPlayers(m2).forEach(function(p){if(!(p.gN>0)) c[p.team]=(c[p.team]||0)+1;});}finally{PLALL=false;}
+    return '';
+  });
+  NPK=key;NPC=c;return c;
+}
+/* the teams that have named players, each with their number */
 function playerTeamChoices(){
-  return [{v:'all',l:i18n.t('All teams')}].concat(teamsOf().map(function(t){return {v:'t:'+t,l:t};}));
+  var c=namedCounts();
+  return [{v:'all',l:i18n.t('All teams')}].concat(teamsOf().filter(function(t){return c[t]>0;}).map(function(t){return {v:'t:'+t,l:t+' ('+i18n.number(c[t])+')'};}));
 }
 /* the Team and Matches slicers on top of the Players page */
 function playerBar(){
@@ -2715,7 +2730,7 @@ function board(list,key,title,sub,fn,o){
   var hb=hbars(rows.map(function(x){
     var p=x.p;
     return {label:p.name+(multi?' · '+p.team:''),pl:pid(p),val:'<tspan style="font-weight:600">'+(o.fmt?o.fmt(x):x.v)+'</tspan>',segs:o.segs(p)};
-  }),{max:o.pct?100:mx,lw:132,cut:20,aria:title,hl:view.player});
+  }),{max:o.top5?Math.min(100,mx+5):(o.pct?100:mx),lw:132,cut:20,aria:title,hl:view.player});
   return card(key,title,sub,hb,{legend:o.legend||'',table:tbl([i18n.t('Player'),i18n.t('Team'),title],list.map(function(p){return [esc(p.name),esc(p.team),o.fmt?o.fmt({p:p,v:fn(p)}):fn(p)];}).slice(0,o.all?500:50))});
 }
 function playersPage(ms){
@@ -2804,7 +2819,7 @@ function playersPage(ms){
   out+=board(list,'b-goals',i18n.t('Goals'),i18n.t('All players, split by shot type'),function(p){return p.goals;},{all:true,legend:tl,segs:function(p){return TKEYS.map(function(k,i){return {v:p.gl[k],c:TCOL[i],tip:[p.name+' · '+TYPE_LABEL[k],i18n.t('{goal_count, plural, one {# goal} other {# goals}}',{goal_count:p.gl[k]})]};});}});
   out+=board(list,'b-shots',i18n.t('Shots'),i18n.t('All players, split by shot type'),function(p){return p.shots;},{all:true,legend:tl,segs:function(p){return TKEYS.map(function(k,i){return {v:p.st[k],c:TCOL[i],tip:[p.name+' · '+TYPE_LABEL[k],i18n.t('{shot_count, plural, one {# shot} other {# shots}}',{shot_count:p.st[k]})]};});}});
   var minShots=Math.min(5,Math.max(1,Math.round(list[0].shots/3)));
-  out+=board(list.filter(function(p){return p.shots>0;}),'b-pct',i18n.t('Shot %'),i18n.t('All players with at least 1 shot'),function(p){return p.shots?Math.round(100*p.goals/p.shots):0;},{all:true,pct:true,fmt:function(x){return x.v+'% <tspan class="m">'+x.p.goals+'/'+x.p.shots+'</tspan>';},segs:function(p){return [{v:p.goals/p.shots*100,c:'var(--accent)',tip:[p.name,i18n.t('{goal_count, plural, one {# goal} other {# goals}} from {shot_count, plural, one {# shot} other {# shots}}',{goal_count:p.goals,shot_count:p.shots})]}];}});
+  out+=board(list.filter(function(p){return p.shots>0;}),'b-pct',i18n.t('Shot %'),i18n.t('All players with at least 1 shot'),function(p){return p.shots?Math.round(100*p.goals/p.shots):0;},{all:true,pct:true,top5:true,fmt:function(x){return x.v+'% <tspan class="m">'+x.p.goals+'/'+x.p.shots+'</tspan>';},segs:function(p){return [{v:p.goals/p.shots*100,c:'var(--accent)',tip:[p.name,i18n.t('{goal_count, plural, one {# goal} other {# goals}} from {shot_count, plural, one {# shot} other {# shots}}',{goal_count:p.goals,shot_count:p.shots})]}];}});
   if(HAS.reb) out+=board(list,'b-reb',i18n.t('Rebounds'),i18n.t('Attacking and defensive rebounds collected'),function(p){return p.att+p.def;},{all:true,legend:leg([{c:'var(--o1)',l:i18n.t('Attacking')},{c:'var(--o3)',l:i18n.t('Defensive')}]),segs:function(p){return [{v:p.att,c:'var(--o1)',tip:[p.name,i18n.t('{attacking_rebound_count, plural, one {# attacking rebound} other {# attacking rebounds}}',{attacking_rebound_count:p.att})]},{v:p.def,c:'var(--o3)',tip:[p.name,i18n.t('{defensive_rebound_count, plural, one {# defensive rebound} other {# defensive rebounds}}',{defensive_rebound_count:p.def})]}];}});
 
   out+=board(list,'b-kls',i18n.t('Korf Lab Score'),ms.length>1?i18n.t('Average score out of 100 per match, from goals, assists, rebounds, shooting return and error balance; tougher matches count more'):i18n.t('Score out of 100 from goals, assists, rebounds, shooting return and error balance'),function(p){return klsOn(p)?klsAvg(p):0;},{all:true,pct:!!PE,fmt:function(x){return klsOn(x.p)?nf(x.v,0):'--';},segs:function(p){return [{v:klsOn(p)?klsAvg(p):0,c:'var(--accent)',tip:klsOn(p)?[p.name,i18n.t('{score_value} out of 100 per match',{score_value:nf(klsAvg(p),0)}),klsFactorsAvg(p)?klsFactorText(klsFactorsAvg(p).d,klsFactorsAvg(p).m):'']:[p.name,'--']}];}});
