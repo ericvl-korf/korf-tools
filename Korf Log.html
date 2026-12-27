@@ -312,6 +312,7 @@ details.card summary{cursor:pointer;font:700 1.15rem var(--f-display);letter-spa
 .sheet.big .tile .kb{display:inline-block;min-width:1.4em;opacity:.7}
 .sheet.big .tile.skip{flex:.45 1 0}
 .sheet.big .tile.ref{border-width:2px}
+.sheet.big .tile.pshot.pshot.pshot{flex:0 0 auto;min-height:130px}
 .sheet.big .row-actions{display:none}
 .sheet.big.tiny{padding:6px;gap:4px;font-size:13px}
 .sheet.big.tiny #mTitle{font-size:.95em}
@@ -1053,7 +1054,7 @@ input[type=range]{min-height:36px}
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
 <div class="sheet">
-	<div class="sheet-head"><h2 id="mTitle" data-i18n="Shot">Shot</h2><span class="hspace"></span><button class="btn sm to" type="button" id="mTo" data-ptimeout="1">Clock stop</button><button class="btn sm" type="button" data-clkpause="1" id="mClk" title="Pause or resume the match clock (and the video with it)" data-i18n-attrs="title" data-i18n="Pause">Pause</button><button class="btn sm" type="button" id="mBack" data-back="1" hidden data-i18n="‹ Back">‹ Back</button><button class="btn sm" type="button" data-cancel="1" data-i18n="Cancel">Cancel</button></div>
+	<div class="sheet-head"><h2 id="mTitle" data-i18n="Shot">Shot</h2><span class="hspace"></span><button class="btn sm to" type="button" id="mTo" data-ptimeout="1" data-i18n="Clock stop">Clock stop</button><button class="btn sm" type="button" data-clkpause="1" id="mClk" title="Pause or resume the match clock (and the video with it)" data-i18n-attrs="title" data-i18n="Pause">Pause</button><button class="btn sm" type="button" id="mBack" data-back="1" hidden data-i18n="‹ Back">‹ Back</button><button class="btn sm" type="button" data-cancel="1" data-i18n="Cancel">Cancel</button></div>
 	<p class="mmeta" id="mMeta"></p>
 	<label class="cb" id="mFp" hidden><input type="checkbox" id="mFpTick"><span data-i18n-html>This shot was the free pass<small>Untick it to log a standard shot</small></span></label>
 	<div id="mBody"></div>
@@ -1215,7 +1216,7 @@ function normEvent(e,cfg,i,fresh){
   function xy(k1,k2){var x=Number(e[k1]),y=Number(e[k2]);if(!isFinite(x)||!isFinite(y)) return null;return [rd2(clamp(x,0,L)),rd2(clamp(y,0,H))];}
   if(ty==='pass'){
     var a=xy('x','y'),b=xy('x2','y2');
-    if(!a||!b){if(e.count===true&&!a&&!b){o.type='pass';o.count=true;var cpl=normPl(e.pl);if(cpl) o.pl=cpl;return o;}return null;}
+    if(!a||!b){if(e.count===true&&!a&&!b){o.type='pass';o.count=true;var thr=normPl(e.pl);if(thr) o.pl=thr;return o;}return null;}
     o.type='pass';o.x=a[0];o.y=a[1];o.x2=b[0];o.y2=b[1];
     if(e.out==='A'||e.out==='D') o.out=e.out;
   }else if(ty==='shot'||ty==='goal'||ty==='miss'||ty==='penalty'){
@@ -1538,8 +1539,6 @@ function setChain(p,fresh){
   ui.chain={x:p.x,y:p.y,team:R.st.team,lastId:last,mid:m.id,fresh:!!fresh};
 }
 function passMode(cfg){var k=cfg&&cfg.events&&cfg.events.pass?cfg.events.passMode:'';return k==='count'||k==='countnames'?k:'full';}
-/* Both count modes log passes without a location */
-function isCount(cfg){return passMode(cfg)!=='full';}
 /* Count tracking: the Pass button adds one pass to the attack. No location is logged, so the event has no coordinates. */
 function addCountPass(pid){
   var R=ui.R,m=cur(),mode=passMode(m.config);
@@ -2412,7 +2411,6 @@ function render(){
 /* Two helpers that work from the match video file on this computer (nothing is uploaded):
    1. Re-time the log: the camera pans with play, and the logged ball positions move up and down the court. Matching the two over the match finds how far the logged times are from the video, including steps where the clock was stopped.
    2. Suggest shot times: a small ball detector finds the top of each shot's flight in the video and proposes a better time. Nothing changes until the person applies it, and the original times are kept so they can be restored. */
-var KLV_FPS=3;
 var KLV={on:false,stop:false,res:null,sug:null,ts:{taps:{},res:null,sig:''},det:{sess:null,ortP:null},canv:null};
 function klvFile(m,h){var mt=m.config.meta||{};return mt.split?vfiles[h]:vfiles[1];}
 function klvHalfLen(cfg){return cfg.length*30;}
@@ -2468,7 +2466,7 @@ async function klvCheck(){
   var shots=m.events.filter(function(e){return e.type==='shot'&&e.ot==null&&(all||(goalsOnly?(e.out&&e.out.k==='goal'):isPf(e)))&&(e.bt||klvFile(m,klvHalf(cfg,e)));});
   if(!halves.length&&!shots.length){klvMsg(i18n.t('Choose the match video file first (Match video, above the pitch).'),true);return;}
   KLV.on=true;KLV.stop=false;KLV.res=null;KLV.sug=[];KLV.plan={};klvUi();klvRetimeShow();klvSugShow();
-  var failMsg='',opened=new Map(),notes=[],res={},bad={},perHalf={1:{n:0,f:0,s:0},2:{n:0,f:0,s:0}},hn=function(h){return h===1?i18n.t('1st'):i18n.t('2nd');};
+  var failMsg='',opened=new Map(),bad={},perHalf={1:{n:0,f:0,s:0},2:{n:0,f:0,s:0}},hn=function(h){return h===1?i18n.t('1st'):i18n.t('2nd');};
   var wA=0;
   klvPStart('chkProg',i18n.t('Looking at the shots'));
   try{
@@ -2483,7 +2481,7 @@ async function klvCheck(){
         var w=pf?[v0-1,v0+(e.kind==='penalty'?16:8)]:[v0-3,v0+4];
         jobs.push({e:e,pf:pf,v:v0,w:w,n:Math.floor((w[1]-w[0])*3)+1,h:h});
       });
-      var total=jobs.reduce(function(s2,j){return s2+j.n;},0),frames=0,t0=Date.now();
+      var total=jobs.reduce(function(s2,j){return s2+j.n;},0),frames=0;
       if(jobs.length){
         klvPStart('chkProg',i18n.t('Loading the ball finder (20 MB, downloaded once)'));klvPSet(wA,i18n.t('Loading the ball finder (20 MB, downloaded once)'));
         await klvLoadDet();
@@ -2510,7 +2508,6 @@ async function klvCheck(){
   finally{opened.forEach(klvClose);}
   var stopped=KLV.stop;KLV.on=false;KLV.stop=false;
   var found=KLV.sug.filter(function(x){return x.dt!=null;}).length;
-  var errs=[1,2].filter(function(k){return res[k]&&res[k].err;}).map(function(k){return res[k].err;});
   var badTxt=[1,2].filter(function(k){return bad[k]!=null;}).map(function(k){return i18n.t('The {half_name} half video is shorter than its start time ({video_length}), so its shots were skipped. Check the {half_name} half video start time in Match setup (a separate 2nd half video usually starts at 0:00).',{half_name:hn(k),video_length:vFmt(bad[k])});}).join(' ');
   var split=[1,2].filter(function(k){return perHalf[k].n;}).map(function(k){return i18n.t('{half_name} half: {found_count} of {shot_count}',{half_name:hn(k),found_count:perHalf[k].f,shot_count:perHalf[k].n});}).join('; ');
   var sumTxt=(shots.length?i18n.t('Found the top of the shot in {found_count} of {shot_count, plural, one {# shot} other {# shots}}{split_phrase}.',{found_count:found,shot_count:KLV.sug.length-KLV.sug.filter(function(x){return x.skipped;}).length,split_phrase:split?' ('+split+')':''})+' ':'')+badTxt;
@@ -2520,7 +2517,7 @@ async function klvCheck(){
 }
 /* the new time for each event under the found offsets */
 function klvPlan(m,res){
-  var cfg=m.config,hl=klvHalfLen(cfg),plan=[],prev=-1;
+  var cfg=m.config,hl=klvHalfLen(cfg),plan=[];
   m.events.forEach(function(e,i){
     if(e.ot!=null){return;}
     var h=klvHalf(cfg,e),r=res[h];if(!r||!r.wins) return;
@@ -2949,7 +2946,7 @@ function renderModal(m,R){
     if(named){
       h+='<div class="grouplbl">'+i18n.th('{taker_role} · {team_name} · Division {division_number}',{taker_role:i18n.html(pen?i18n.t('Penalty taker'):i18n.t('Shooter')),team_name:teamName(at),division_number:sl.div})+'</div>'+sl.people.map(function(x){return tileHTML('data-shooter="'+x.id+'"',x,p.shooter===x.id,at);}).join('')+(showTypes?'':(('<button type="button" class="tile skip" data-next="1"><span>'+i18n.th('Skip ›')+'</span></button>')));
     }else if(pen&&!showTypes){
-      h+='<button type="button" class="tile" data-pshot="1" style="flex:0 0 auto;min-height:130px"><span>'+i18n.th('Shot')+'</span></button>';
+      h+='<button type="button" class="tile pshot" data-pshot="1"><span>'+i18n.th('Shot')+'</span></button>';
     }
     h+='</div>';
   }else{
@@ -3266,7 +3263,7 @@ function teamCardHTML(side){
   return h+'</section>';
 }
 function capSVG(xa,xb,y){
-  var l=Math.min(xa,xb),r=Math.max(xa,xb),R=2.5,px=xa,sx=xb;
+  var l=Math.min(xa,xb),r=Math.max(xa,xb),R=2.5;
   return '<path class="cap" d="M'+l+' '+(y-R)+' L'+r+' '+(y-R)+' A'+R+' '+R+' 0 0 1 '+r+' '+(y+R)+' L'+l+' '+(y+R)+' A'+R+' '+R+' 0 0 1 '+l+' '+(y-R)+' Z"/>'+
     '<circle class="posy" cx="'+xa+'" cy="'+y+'" r="0.4"/><line class="spot" x1="'+xb+'" y1="'+(y-0.3)+'" x2="'+xb+'" y2="'+(y+0.3)+'"/>';
 }
@@ -3366,12 +3363,11 @@ function lineupAlerts(side){
 function syncCounts(){
   ['home','away'].forEach(function(side){
     var el=document.querySelector('[data-counts="'+side+'"]');if(!el) return;
-    var t=draft[side],rows=t.players.filter(function(p){return !isEmptyRow(p);}),out=[],warn=false;
+    var t=draft[side],rows=t.players.filter(function(p){return !isEmptyRow(p);}),out=[];
     [1,2].forEach(function(d){
       var ps=rows.filter(function(p){return p.div===d;});if(!ps.length) return;
       var mm=ps.filter(function(p){return p.g==='M';}).length,ff=ps.filter(function(p){return p.g==='F';}).length;
       out.push(i18n.t('Division {division_number}: {player_count} ({male_count} male, {female_count} female)',{division_number:d,player_count:ps.length,male_count:mm,female_count:ff}));
-      if(mm>2||ff>2) warn=true;
     });
     var subs=t.subs.filter(function(p){return !isEmptyRow(p);}).length;
     if(subs) out.push(i18n.t('Substitutes: {substitute_names}',{substitute_names:subs}));
@@ -3994,7 +3990,7 @@ $('#maxBtn').addEventListener('click',function(){setMax(!ui.max);});
 var vzPct=100,vzWant=100;try{var vzs=parseInt(localStorage.getItem('klVz'),10);if(vzs>=100&&vzs<=200) vzWant=Math.round(vzs/10)*10;}catch(e){}
 /* The video can only grow as far as the space allows, so the + button stops there and the court never shrinks for nothing. */
 function vzLimit(){
-  var lim=2,mx=document.body.classList.contains('max'),box=document.getElementById('vidBox');
+  var lim=2,mx=document.body.classList.contains('max');
   if(!document.body.classList.contains('hasvid')) return 200;
   if(mx){
     var mn=document.querySelector('.main'),bar=document.getElementById('maxbar'),H=Math.min(window.innerHeight,window.innerHeight)-84;

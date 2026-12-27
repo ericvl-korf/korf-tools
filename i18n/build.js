@@ -5,13 +5,15 @@
    2. Writes i18n/messages.json (all source messages, which app uses them, where).
    3. Checks each locale in i18n/locales/*.json: missing and unused messages, mismatching {placeholders}.
    4. Embeds runtime.js and the locale messages used by each app into its HTML file.
-   Exit code 1 when a locale has a placeholder mismatch. */
+   5. Reports visible text that does not go through i18n (see untranslated.js; exceptions in untranslated-ok.txt).
+   Exit code 1 when a locale has a missing message or a placeholder mismatch, or when untranslated text is found. */
 const fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..');
 let acorn;try{acorn=require('acorn');}catch(e){acorn=require('/tmp/cm/node_modules/acorn');}
 const APPS=[['log','Korf Log.html'],['lab','Korf Lab.html']];
 const runtime=fs.readFileSync(path.join(__dirname,'runtime.js'),'utf8');
 const SEP='\u0004';
+const untranslated=require('./untranslated.js');const bare=[];
 const locales={};for(const f of fs.readdirSync(path.join(__dirname,'locales'))){if(/^[a-z]{2,3}(-[A-Za-z]+)?\.json$/.test(f))locales[f.replace('.json','')]=JSON.parse(fs.readFileSync(path.join(__dirname,'locales',f),'utf8'));}
 const CSS_KEYS=[['show','Show'],['hide','Hide'],['page','Page {page} of {pages}']];   // strings used in CSS content: (name, message)
 function decode(s){return s.replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&middot;/g,'·').replace(/&mdash;/g,'—').replace(/&ndash;/g,'–').replace(/&times;/g,'×').replace(/&#39;/g,"'");}
@@ -23,6 +25,7 @@ function scan(name,html){
     if(/^\s*(window\.__I18N=|\/\* i18n runtime \*\/)/.test(sc.code))continue;
     let ast;try{ast=acorn.parse(sc.code,{ecmaVersion:2022,locations:true});}catch(e){console.error(name,'script parse error',e.message);process.exit(1);}
     const base=body.slice(0,sc.start).split('\n').length-1;
+    untranslated.scriptFindings(ast).forEach(x=>bare.push([name,x.line+base,x.text]));
     (function walk(n){if(!n||typeof n!=='object')return;
       if(Array.isArray(n))return n.forEach(walk);
       if(n.type==='CallExpression'){const c=n.callee;let nm='';
@@ -34,6 +37,7 @@ function scan(name,html){
           else console.warn(name+': i18n.'+nm+' with a non-literal message at line',base+n.loc.start.line);}}
       for(const k in n){if(k==='loc')continue;const v=n[k];if(v&&typeof v==='object')walk(v);}})(ast);
   }
+  untranslated.markupFindings(body).forEach(x=>bare.push([name,x.line,x.text]));
   const bodyNoScript=body.replace(/<script[\s\S]*?<\/script>/g,s=>s.replace(/[^\n]/g,' '));
   const re=/<([a-zA-Z0-9]+)\b([^>]*\bdata-i18n(?:-html)?(?:[\s=][^>]*)?)>([\s\S]*?)<\/\1>/g;let m;
   while((m=re.exec(bodyNoScript))){const attrs=m[2];const ctx=(/data-i18n-ctx="([^"]*)"/.exec(attrs)||[])[1]||'';
@@ -45,7 +49,7 @@ function scan(name,html){
   return found;
 }
 function params(s){const out=[];const re=/(?<!\b(?:one|other|zero|two|few|many|=\d+)\s*)\{\s*([A-Za-z_]\w*)\s*(?:,|\})/g;let m;while((m=re.exec(s)))out.push(m[1]);return [...new Set(out)].sort();}   // names only: a translation may repeat a {placeholder} inside each plural branch
-let bad=0;const all={};const perApp={};
+let bad=0,miss=0;const all={};const perApp={};
 for(const [app,file] of APPS){const p=path.join(root,file);if(!fs.existsSync(p))continue;const html=fs.readFileSync(p,'utf8');const f=scan(app,html);perApp[app]=f;
   for(const x of f){const k=x.ctx?x.ctx+SEP+x.msg:x.msg;const e=all[k]=all[k]||{msg:x.msg,ctx:x.ctx,apps:[],lines:{}};if(!e.apps.includes(app))e.apps.push(app);(e.lines[app]=e.lines[app]||[]).push(x.line);}}
 fs.writeFileSync(path.join(__dirname,'messages.json'),JSON.stringify(Object.keys(all).sort().map(k=>({key:k,message:all[k].msg,context:all[k].ctx||undefined,apps:all[k].apps,lines:all[k].lines})),null,1)+'\n');
@@ -53,6 +57,7 @@ for(const [loc,cat] of Object.entries(locales)){
   const missing=[],unused=[];
   for(const k of Object.keys(all)){if(!(k in cat)||cat[k]==='')missing.push(k);else if(params(k).join()!==params(cat[k]).join()){bad++;console.error(`[${loc}] placeholder mismatch: ${JSON.stringify(k)} -> ${JSON.stringify(cat[k])}`);}}
   for(const k of Object.keys(cat))if(!(k in all))unused.push(k);
+  miss+=missing.length;
   console.log(`[${loc}] ${Object.keys(all).length-missing.length}/${Object.keys(all).length} translated, ${missing.length} missing, ${unused.length} unused`);
   fs.writeFileSync(path.join(__dirname,'locales',loc+'.missing.txt'),missing.join('\n')+'\n');
   fs.writeFileSync(path.join(__dirname,'locales',loc+'.unused.txt'),unused.join('\n')+'\n');
@@ -65,4 +70,6 @@ for(const [app,file] of APPS){const p=path.join(root,file);if(!fs.existsSync(p))
   const block='<!--i18n:start-->\n<script>window.__I18N='+JSON.stringify(cat).replace(/<\//g,'<\\/')+';window.__i18nCss=['+cssVars+'];</script>\n<script>/* i18n runtime */\n'+runtime+'</script>\n<!--i18n:end-->\n';
   const i=html.indexOf('<script');html=html.slice(0,i)+block+html.slice(i);
   fs.writeFileSync(p,html);console.log(app,'embedded',Object.keys(cat).map(l=>l+':'+Object.keys(cat[l]).length).join(' '),'messages in app:',used.size);}
-process.exit(bad?1:0);
+bare.forEach(([app,line,text])=>console.error(`untranslated text in ${app}, line ${line}: ${JSON.stringify(text.slice(0,100))}`));
+console.log(bare.length?bare.length+' untranslated text(s): use i18n.t / i18n.th or data-i18n, or add the text to i18n/untranslated-ok.txt':'no untranslated text found');
+process.exit(bad||miss||bare.length?1:0);
