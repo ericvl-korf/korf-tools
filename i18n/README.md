@@ -7,7 +7,9 @@ Both apps are single HTML files. Every piece of text the user can see goes throu
 | File | What it is |
 |---|---|
 | `i18n/runtime.js` | `t()`, `th()`, `i18n.*` (embedded in both apps by the build) |
-| `i18n/build.js` | Finds every message, checks the locales, embeds runtime and translations |
+| `i18n/build.js` | Finds every message, checks the locales, looks for untranslated text, embeds runtime and translations |
+| `i18n/untranslated.js` | The check for visible text that does not go through i18n |
+| `i18n/untranslated-ok.txt` | Text that stays the same in every language (names), so the check skips it |
 | `i18n/locales/<lang>.json` | One file per language: `{ "English message": "Translation" }` |
 | `i18n/locales/<lang>.missing.txt` | Generated: messages that still need a translation |
 | `i18n/messages.json` | Generated: every message, which app uses it and on which lines |
@@ -22,7 +24,7 @@ Build (from the repository root, safe to run repeatedly):
 node i18n/build.js
 ```
 
-It prints how many messages each language has, lists placeholder mismatches (exit code 1) and rewrites the embedded block in both HTML files.
+It prints how many messages each language has, lists placeholder mismatches, missing translations and visible text that was not wrapped in `i18n.t` / `i18n.th` or `data-i18n` (each of these gives exit code 1), and rewrites the embedded block in both HTML files.
 
 ## Writing messages in code
 
