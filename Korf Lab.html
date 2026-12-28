@@ -457,6 +457,27 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){min-height:40px;b
 #srcDet:not([open]).has>summary{flex-wrap:nowrap}
 .srcwrap #moreTop{font-size:14px;padding-inline:.8rem}
 }
+/* ---- header on a phone: one row with the name, the language and two icon links; the donation link is repeated in full at the bottom of the page ---- */
+.footlink{display:none}
+@media screen and (max-width:640px){
+.app{position:relative}
+.donate{position:absolute;top:0;right:0;z-index:1;flex-wrap:nowrap;gap:6px;margin:0}
+.donate a{width:40px;padding:0;justify-content:center;gap:0;font-size:0}
+.donate a::before,.donate a.tut::before{font-size:17px}
+.donate a.tut::before{font-size:14px}
+header.top h1{display:flex;align-items:center;min-height:40px;font-size:1.3rem;white-space:nowrap}
+header.top h1::after{display:none}
+header.top h1 .ylw{margin-left:.3em}
+header.top p{margin-top:8px}
+.footlink{display:block;margin-top:6px}
+.footlink a{display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-weight:600}
+}
+@media screen and (max-width:379px){
+.langsw button{min-width:36px;padding-inline:.4rem}
+.donate{gap:4px}
+header.top h1{font-size:1.1rem;letter-spacing:.02em}
+}
+@media screen and (max-width:339px){header.top h1{font-size:1rem}}
 	</style>
 	<style>.credit{max-width:1100px;margin:28px auto 22px;padding:0 16px;text-align:center;font-size:.8rem;color:var(--muted,#5b6b66);letter-spacing:.01em}.credit b{font-weight:600;color:var(--fg,#1c2a26)}@media print{.credit{display:none!important}}body.max .credit{display:none}</style>
 </head>
@@ -4935,5 +4956,8 @@ if(PE) setPage(PE.player?'players':'overview');
 i18n.onChange(function(){try{var y=window.scrollY;renderSources();renderOverview();window.scrollTo(0,y);}catch(e){console.error(e);}});
 })();
 </script>
-<footer class="credit" data-i18n-html>Korf Lab · created by <b>Eric Van Looy</b></footer>
+<footer class="credit">
+	<div data-i18n-html>Korf Lab · created by <b>Eric Van Looy</b></div>
+	<div class="footlink"><a href="https://mentalhealth-uk.org/make-a-donation/?tfa_78=5" target="_blank" rel="noopener noreferrer" title="Opens the Mental Health UK donation page in a new tab, with £5 filled in" data-i18n-attrs="title" data-i18n="Donate £5 to Mental Health UK">Donate £5 to Mental Health UK</a></div>
+</footer>
 </body></html>
