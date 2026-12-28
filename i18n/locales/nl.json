@@ -409,7 +409,6 @@
  "Free pass awarded. Log the passes, then double-click the shot.": "Vrije worp toegekend. Log de passes en dubbelklik voor het schot.",
  "Free pass shot": "Schot uit vrije worp",
  "Free pass shots": "Schoten uit vrije worp",
- "From this device (kept in this browser)": "Vanaf dit apparaat (bewaard in deze browser)",
  "Full match length": "Volledige wedstrijdduur",
  "Full time": "Einde wedstrijd",
  "Full time.": "Einde wedstrijd.",
@@ -1138,7 +1137,6 @@
  "{export_kind} saved as {file_name} ({event_count, plural, one {# event} other {# events}}).": "{event_count, plural, one {{export_kind} opgeslagen als {file_name} (# log).} other {{export_kind} opgeslagen als {file_name} (# logs).}}",
  "{export_kind} saved as {file_name} ({event_count, plural, one {# event} other {# events}}). If no file appeared, press Export match when the match has ended and use Copy.": "{event_count, plural, one {{export_kind} opgeslagen als {file_name} (# log). Als er geen bestand verscheen, druk dan na afloop van de wedstrijd op Wedstrijd exporteren en gebruik Kopiëren.} other {{export_kind} opgeslagen als {file_name} (# logs). Als er geen bestand verscheen, druk dan na afloop van de wedstrijd op Wedstrijd exporteren en gebruik Kopiëren.}}",
  "{file_base_name}.mp4. Only the merged file is kept.": "{file_base_name}.mp4. Alleen het samengevoegde bestand blijft bewaard.",
- "{file_count, plural, one {# file} other {# files}}": "{file_count, plural, one {# bestand} other {# bestanden}}",
  "{file_count, plural, one {# file} other {# files}} in {file_name}.": "{file_count, plural, one {# bestand in {file_name}.} other {# bestanden in {file_name}.}}",
  "{file_name}: expected shots from two teams, but found {team_count}: {team_names}.": "{file_name}: schoten van twee teams verwacht, maar {team_count} gevonden: {team_names}.",
  "{file_name}: no shots found in that file.": "{file_name}: geen schoten gevonden in dat bestand.",
@@ -1523,5 +1521,7 @@
  "Menu": "Menu",
  "More": "Meer",
  "Less": "Minder",
- "Clock adjustment": "Klok bijstellen"
+ "Clock adjustment": "Klok bijstellen",
+ "Load more": "Meer laden",
+ "{file_count, plural, one {# file} other {# files}} not loaded": "{file_count, plural, one {# bestand} other {# bestanden}} niet geladen"
 }
