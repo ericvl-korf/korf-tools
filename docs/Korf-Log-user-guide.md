@@ -11,7 +11,7 @@ Korf Log records a korfball match as it is played, one click at a time, and expo
 - **Updates** arrive by themselves the next time you open the app with a connection.
 - **Still needs a connection:** YouTube videos, the video tutorial and finding the ball in a video.
 
-**Video tutorial:** watch a 3 minute walkthrough with music: setup (including the optional ball finding), tracking with video, the video size buttons, the orange Clock stop button, tap sync with the half switch, and the logo back to the start screen: [Korf Log tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-log-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page.
+**Video tutorial:** watch a 2 minute walkthrough with music, using made-up teams: match setup, tracking passes, shots and turnovers, clock stops, substitutions, and saving the match. It has no match footage; a yellow-framed placeholder shows where your match video appears. [Korf Log tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-log-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page.
 
 ## 1. Start, or continue a match
 
