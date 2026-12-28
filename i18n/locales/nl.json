@@ -171,7 +171,6 @@
  "Check times now": "Tijden nu controleren",
  "Choose Transfer to attack once the ball is in their attacking half.": "Kies Omschakeling zodra de bal in hun aanvalshelft is.",
  "Choose a report…": "Kies een rapport…",
- "Choose a team, with a log that records named players or attacks, to split by division": "Kies een team, met een log dat benoemde spelers of aanvallen bevat, om per viertal te splitsen",
  "Choose a video file on this computer first.": "Kies eerst een videobestand op deze computer.",
  "Choose again when tracking: {file_names}": "Kies opnieuw tijdens het loggen: {file_names}",
  "Choose again: {file_names}": "Kies opnieuw: {file_names}",
@@ -1366,7 +1365,6 @@
  "All opponents separately": "Alle tegenstanders apart",
  "All opponents merged": "Alle tegenstanders samengevoegd",
  "{common_value} in all stats": "{common_value} in alle statistieken",
- "In the Team slicer, choose the team that played in every match to compare Div 1 and Div 2": "Kies in de teamkeuze het team dat in elke wedstrijd speelde om Div 1 en Div 2 te vergelijken",
  "Korf Lab Score": "Korf Lab-score",
  "Korf Lab Score by match": "Korf Lab-score per wedstrijd",
  "Missed shots": "Gemiste schoten",
@@ -1529,5 +1527,15 @@
  "Show all": "Toon alles",
  "Install on this device": "Installeren op dit apparaat",
  "Tap the Share button in Safari, then <b>Add to Home Screen</b>. Matches saved in Safari do not move to the app: save a backup of them first and open it there.": "Tik in Safari op de deelknop en daarna op <b>Zet op beginscherm</b>. Wedstrijden die in Safari zijn opgeslagen, gaan niet mee naar de app: maak er eerst een back-up van en open die daar.",
- "Tap the Share button in Safari, then <b>Add to Home Screen</b>. Files you loaded in Safari do not move to the app: load them again there.": "Tik in Safari op de deelknop en daarna op <b>Zet op beginscherm</b>. Bestanden die je in Safari hebt geladen, gaan niet mee naar de app: laad ze daar opnieuw."
+ "Tap the Share button in Safari, then <b>Add to Home Screen</b>. Files you loaded in Safari do not move to the app: load them again there.": "Tik in Safari op de deelknop en daarna op <b>Zet op beginscherm</b>. Bestanden die je in Safari hebt geladen, gaan niet mee naar de app: laad ze daar opnieuw.",
+ "The logs do not record the divisions": "In de logs staan geen viertallen",
+ "Only this card: {own_filter}": "Alleen deze kaart: {own_filter}",
+ "Let this card follow the page filter again": "Deze kaart weer het paginafilter laten volgen",
+ "Filter only this card": "Alleen deze kaart filteren",
+ "Opponents are now merged, because divisions are shown for one side at a time.": "De tegenstanders zijn nu samengevoegd, omdat viertallen per team worden getoond.",
+ "Now showing {team_name}, because divisions are shown for one side at a time.": "Je ziet nu {team_name}, omdat viertallen per team worden getoond.",
+ "Division is back to Both, because divisions are shown for one side at a time.": "Viertal staat weer op Beide, omdat viertallen per team worden getoond.",
+ "Filter": "Filter",
+ "Filter this page": "Deze pagina filteren",
+ "Show results": "Toon resultaten"
 }
