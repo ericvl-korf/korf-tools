@@ -4,7 +4,7 @@
 
 Korf Lab reads the event logs saved by Korf Log (and shot exports from Yellow Bucket) and builds team and player dashboards. It also makes highlight reels, prints PDF reports and creates a personal, anonymised stats page for every player. Everything runs in your browser: your match data never leaves your computer.
 
-**Video tutorial:** watch a short walkthrough with music (1 minute 40): [Korf Lab tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-lab-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page.
+**Video tutorial:** watch a short walkthrough with music (1 minute 40): [Korf Lab tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-lab-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page (the ▶ button on a phone).
 
 **Contents:** 1 Load your data · 2 Filters and pages · 3 The Team page · 4 The Players page · 5 Highlight reels · 6 Print reports · 7 Player files (anonymised) · 8 Colours · 9 Convert a Yellow Bucket export
 
