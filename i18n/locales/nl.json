@@ -1537,5 +1537,10 @@
  "Division is back to Both, because divisions are shown for one side at a time.": "Viertal staat weer op Beide, omdat viertallen per team worden getoond.",
  "Filter": "Filter",
  "Filter this page": "Deze pagina filteren",
- "Show results": "Toon resultaten"
+ "Show results": "Toon resultaten",
+ "More filters": "Meer filters",
+ "Match videos": "Wedstrijdvideo's",
+ "{filter_count, plural, one {# in use} other {# in use}}": "{filter_count, plural, one {# actief} other {# actief}}",
+ "Video added": "Video toegevoegd",
+ "{added_count} of {match_count} added": "{added_count} van {match_count} toegevoegd"
 }
