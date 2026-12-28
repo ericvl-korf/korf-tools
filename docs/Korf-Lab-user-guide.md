@@ -131,7 +131,7 @@ The filter bar sits under the data sources.
 
 ## 5. Highlight reels
 
-The Highlights page lists every logged shot and turns the shots you pick into clip links, a playlist or a highlight video. The list starts with the first 20 shots; press **Show 50 more** or **Show all** below it for the rest. The video, the copied list and the CSV always use every shot that matches your filters. It needs the video of the match, which can be a YouTube link or a video file on your computer.
+The Highlights page lists every logged shot and turns the shots you pick into clip links, a playlist or a highlight video. The list starts with the first 20 shots; press **Show 50 more** or **Show all** below it for the rest. The video, the copied list and the CSV always use every shot that matches your filters. On a phone, the less used parts are folded away so that the list starts near the top: press **More filters**, **Match videos** or **Highlight reel** to open one. The buttons show how many extra filters are in use and how many matches have a video. It needs the video of the match, which can be a YouTube link or a video file on your computer.
 
 **Steps panel.** At the top of the Highlights page, a **Steps to make a highlight reel** panel lists the five steps (pick the shots, add the video, find the ball, choose the look, make it). It ticks each step as you complete it and highlights the next one, so you can see what is still missing.
 
