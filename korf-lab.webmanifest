@@ -2,7 +2,7 @@
 	"id": "/korf-tools/korf-lab",
 	"name": "Korf Lab",
 	"short_name": "Korf Lab",
-	"description": "Korfball team and player statistics from your match files.",
+	"description": "Understand every match.",
 	"lang": "en",
 	"start_url": "Korf%20Lab.html",
 	"scope": "Korf%20Lab.html",

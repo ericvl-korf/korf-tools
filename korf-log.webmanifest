@@ -2,7 +2,7 @@
 	"id": "/korf-tools/korf-log",
 	"name": "Korf Log",
 	"short_name": "Korf Log",
-	"description": "Record a korfball match live, one tap at a time.",
+	"description": "Track every match.",
 	"lang": "en",
 	"start_url": "Korf%20Log.html",
 	"scope": "Korf%20Log.html",
