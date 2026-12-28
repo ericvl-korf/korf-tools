@@ -26,7 +26,7 @@ Korf Lab reads the event logs saved by Korf Log (and shot exports from Yellow Bu
 - **Language:** the **EN / NL** switch at the top right changes the whole page between English and Dutch. Your choice is remembered.
 - **Full width:** Korf Lab uses the whole width of the window, and the charts rearrange themselves when the window is narrower.
 
-![Figure 1. The opening question: Korf Log files, Yellow Bucket files or Sample file. Korf Log files is chosen, with its Load file(s) button.](images/lab-1.png)
+![Figure 1. The opening question: Korf Log files, Yellow Bucket files, Report file or Sample file. Korf Log files is chosen, with its Load file(s) button.](images/lab-1.png)
 
 **Extra time:** when a Korf Log match went into extra time (events logged as e.g. 60:00 +01:11), Korf Lab uses it everywhere time matters. Possession and minutes in attack or defence, the timelines, the 5-minute blocks and the shot map and heat map snapshots all run on past full time. The last block shows as *60+ · extra time*, the score progression and substitution charts mark the end of regular time with an orange dashed line and show the extra time at the end of the axis (for example *60′ +01:11*), and the match header and match table mention it (*+01:11 extra time*). Extra time at half time shifts the second half accordingly.
 
@@ -38,7 +38,7 @@ The filter bar sits under the data sources.
   - **Matches:** all matches, or the ones you tick. It applies to the Team page and the Players page, and to a report you print. The Highlights page has its own filters and always lists all loaded matches.
   - **Opponents** (when your matches share one team): **All opponents separately** shows every team on its own, **All opponents merged** adds the opponents together and shows them against your team. With other matches this choice is called **Team**: tick one or more teams, and with exactly two ticked choose **Both** to add them together or **Both (Compare)** to show them side by side.
   - **Division:** **Both**, **Div 1**, **Div 2** or **Both (Compare)**. Divisions are shown for one side at a time, so choosing one while the teams are shown separately merges the opponents, or picks a team, by itself, and a line under the bar says so. With Div 1 or Div 2 chosen, the figures beside it are the other side's opposite division, because those divisions play against each other.
-- **A different filter for one card:** press the filter button in the top right corner of a card to choose its own matches, team or division, for example to put one team's shot map beside another team's passing map. The card then shows a yellow label, such as "Only this card: Oxford City 1 v Reading Rooks 1", with **Reset** to follow the page again.
+- **A different filter for one card:** press the filter button in the top right corner of a card to choose its own matches, team or division, for example to put one team's shot map beside another team's passing map. The card then shows a yellow label, such as "Only this card: Team A v Team D", with **Reset** to follow the page again.
 - **When a match did not log something:** if a card needs data that not every chosen match logged (passes, for example), the card says so; choose matches that did.
 - **Player files and team files** (section 7) always hold every loaded match, whatever the filter shows.
 - **Print:** report and export choices. Under **Team report** and **Coach report** you pick the team the report is made for (a team, or All teams). See section 6 and section 7.
@@ -48,9 +48,13 @@ The filter bar sits under the data sources.
 
 ## 3. The Team page
 
-*The figures below use one simulated match, Team A v Team B, filtered to Team A. Which cards appear depends on what your logs record: statistics that are missing are hidden.*
+*The figures use three simulated matches of Team A with made-up players. Which cards appear depends on what your logs record: statistics that are missing are hidden.*
 
-![Figure 2. Team dashboard: the Search and Print boxes in the filter bar and headline statistics, including the rebound percentages, with the opponent's figures under each number.](images/lab-2.png)
+![Figure 2. The Team page with three matches loaded: the filter bar with the page buttons and the Matches, Opponents and Division choices, and the headline statistics under Summary Stats.](images/lab-2.png)
+
+![Figure 3. A different filter for one card: Possession shows only Team A v Team D, as the yellow label says, while the rest of the page shows all matches.](images/lab-14.png)
+
+![Figure 4. Korf Lab on a phone: the filter bar, and the choices that open when you press Filter.](images/lab-15.png)
 
 - **Search visuals:** the search box at the top of the page finds a visual by keyword (title or description, for example `rebound` or `pass length`). Pick a result, or press Enter for the first one, and Korf Lab opens its section if it was collapsed, scrolls to it and briefly highlights it. Use the arrow keys to move through the results and Escape to close them.
 - **Targets:** the first section holds four target inputs (test set): **Shot count**, **Goal count**, **Shot %** and **Rebound %**. The counts are per match. Leave a field empty for no target; **Clear targets** removes them all. Targets are saved in your browser. The team slicer in the Targets header chooses which teams the targets apply to (all teams by default): a tile marker or chart line only appears for a team that is chosen, and in a two-team comparison with one team chosen the marker carries that team's colour dot. Each target shows as a marker under its summary tile (▲ above or ▼ below the target, with the difference; for a two-team comparison, one marker per team) and as a dashed line on Shot % by distance, Rebound % over time (overall rebound % only) and, for several matches, the Shots, Goals and Shot % charts in Match by match.
@@ -62,24 +66,24 @@ The filter bar sits under the data sources.
 - **Possession:** the share of match time each team has the ball, split into attack (ball in the attacking half) and transfer (ball in the own half, until it moves to attack). A fourth chart shows the **Average time in transfer**: how long each team takes, per transfer, to bring the ball from its own half into attack, with the number of transfers. A longer time for the opponent means your defence slowed them down.
 - **Score progression:** cumulative goals, with a dashed line at half time and a shaded **momentum** band wherever a team scored 3 or more goals in a row (from the other team's last goal to the last goal of the run).
 
-![Figure 3. Score progression: cumulative goals for both teams, with a dashed line at half time.](images/lab-3.png)
+![Figure 5. Score progression: cumulative goals for both teams in each match, with a dashed line at half time.](images/lab-3.png)
 
 - **Goals by 5-minute block** and **Shot % by distance** (open play only; the **Close / mid / long** and **1 m bands** buttons switch the x axis between the three ranges and 1 m bands like the shot distance histogram).
 - **Shot distance histogram:** shots in each 1 m band from the post (the last band collects everything beyond 12 m), one set of bars per team.
 - **Shots by distance and time:** every shot with a known distance from the post, placed at the minute it was taken (one tick per minute). Colour and shape show how it ended: goal, attacking rebound, defensive rebound, defended shot or ball out. Each team has its own chart with a **shot distance trend line** (a polynomial of order 2) that shows whether shots move closer or further away as the match goes on. Under the chart, bars show the number of shots in each 10 minutes (with more than one match, the average per match, labelled **Avg. shots per 10 minutes**), and a small table gives the average distance, goal %, and attacking and defensive rebound % for the same blocks. Click any item in the legend to highlight it (click again to clear); you can highlight several at once.
 - **Shot types and outcomes:** how each type of shot ended, and the share that scored.
 
-![Figure 4. Shot types and outcomes: how each type of shot ended, and the share that scored.](images/lab-4.png)
+![Figure 6. Shot types and outcomes: how each type of shot ended, and the share that scored, with all opponents merged.](images/lab-4.png)
 
 - **Assists:** who set up the goals (goals logged without an assist are not counted for anyone).
 - **How attacks end:** each attack counted once, open play only, split into goal, defended shot, defensive rebound, ball out to the defence, no rebound (a shot nobody rebounds, which also counts as a lost attack), logged turnover and other. A Restart called by the referee ends the attack, and the next attack starts from the spot of the foul. Shots kept alive by an attacking rebound, or by the ball going out with the attack keeping it, stay in the same multi-shot attack. The label beside each bar gives the **% goal** (attacks that ended in a goal) and the **% lost** (attacks that ended with the ball lost without scoring: a defended shot, a defensive rebound, ball out to the defence or a logged turnover). Both are shares of the team's open-play attacks; the remainder is Other, for example an attack cut off by the end of a half.
 
-![Figure 5. How attacks end: goals, defended shots, turnovers and other results for each team.](images/lab-5.png)
+![Figure 7. How attacks end: goals, defended shots, turnovers and other results, with all opponents merged.](images/lab-5.png)
 
 - **Attack types:** compares attacks with **no shot**, **one shot** and **several shots**. For each type you see the number of attacks, its share of all attacks, the average length in seconds (first to last event) and a 100% bar of how those attacks end. For one-shot and several-shot attacks it adds the shot volume, goal %, attacking rebounds and defensive rebounds. Open play only.
 - **Passes per attack:** attack length, with the share that ended in a goal.
 
-![Figure 6. Passes per attack: attack length, with the share that ended in a goal.](images/lab-6.png)
+![Figure 8. Passes per attack: attack length, with the share that ended in a goal.](images/lab-6.png)
 
 - **Passing** (needs passes in the log): average pass length and pass accuracy, the share of passes not followed straight away by a forced or unforced error.
   - **Pass length histogram** next to **Pass accuracy by length**, and **Pass length over time** (average length per five-minute block) next to **Pass accuracy over time** (accuracy per five-minute block, with the axis starting below 0% so the differences show). **Forced and unforced errors over time** follows it: a running total of errors per team on the match-length axis, with a dot for each error (solid line for forced, dashed line for unforced errors; available without logged passes). A shaded area marks where a team made at least 3 times as many errors of one type as the opponent within a 10-minute window (the opponent must have made at least 2, or the team itself at least 5; solid for forced, hatched for unforced). The tooltip also gives the goals of both teams in that period.
@@ -93,9 +97,9 @@ The filter bar sits under the data sources.
   - **Division (shooter) Both (Compare)** (one team with two logged divisions) draws one shot map per division. The two can be combined.
   - **Matches: Compare match by match** (two or more matches loaded) draws one shot map per match, each labelled with its shots and goals. It can be combined with the options above and with a timeline.
 
-![Figure 7. Shot map coloured by team. Filled dots are goals, hollow dots are misses.](images/lab-7.png)
+![Figure 9. Shot map coloured by team. Filled dots are goals, hollow dots are misses.](images/lab-7.png)
 
-![Figure 8. The same shot map in Density view: warmer colours show where most shots were taken.](images/lab-8.png)
+![Figure 10. The same shot map in Density view: warmer colours show where most shots were taken.](images/lab-8.png)
 
 - **Attack replay:** step through one attack on the full court. The matches chosen for the page, or for this card, decide which matches are listed (matches that did not log passes are left out); when two matches share a week, the attack list names each match. Pick a team and an attack (each is listed with its start time, number of passes, number of shots and final outcome). The first three choices, 1st half, 2nd half and Whole match, play all of those attacks one after another. Press **Play**, or use **Next**, **Back**, **Restart** and the slider to go step by step. Each step adds a numbered pass arrow, then the shot (a gold ring marks a goal) and any rebound. Speed can be 0.5×, 1× or 2×. When the attack ended in a goal, **Similar attacks** lists the team's ten most similar attacks (goals first, then attacks that won an attacking rebound, then the rest), each with a match percentage and a small drawing of its route; **Show this attack** loads one into the replay. Goals tracked with Count tracking in Korf Log have no pass locations, so they cannot be compared. The card needs logs that record passes, is for the screen only, and never appears in printed reports. If your device is set to reduce motion, automatic playback is switched off. **Video:** when the log has a YouTube link and the video start times (see Highlight reels), a **Show video** tick box appears. The video then plays next to the court and the replay follows it: each pass and shot appears as it happens in the clip. Play, Pause, Back, Next, Restart and the slider also move the video. **Replay lead** (default 1.5 s) shows every step that many seconds early, because logged times run a little behind the action; change it if the replay looks early or late. Video needs the page opened from a web address, not from a file.
 
@@ -121,9 +125,9 @@ The filter bar sits under the data sources.
 - **Division and gender:** shooters grouped by the division and gender recorded in the tracker.
 - **Player by match:** darker cells show more goals; switch to Shots or Shot %.
 
-![Figure 9. Player profile (Players page): shot types, shot locations and shots by distance for one player.](images/lab-9.png)
+![Figure 12. Player profile (Players page): headline numbers, the Korf Lab Score by match, shot types, shots by distance and shot locations for one player.](images/lab-9.png)
 
-![Figure 10. Player by match: darker cells show more goals. Switch to Shots or Shot %.](images/lab-10.png)
+![Figure 13. Player by match: darker cells show more goals. Switch to Shots or Shot %.](images/lab-10.png)
 
 ## 5. Highlight reels
 
@@ -131,7 +135,7 @@ The Highlights page lists every logged shot and turns the shots you pick into cl
 
 **Steps panel.** At the top of the Highlights page, a **Steps to make a highlight reel** panel lists the five steps (pick the shots, add the video, find the ball, choose the look, make it). It ticks each step as you complete it and highlights the next one, so you can see what is still missing.
 
-**1. Add the video.** Under the filters, each match has a place for its video: a YouTube link (and a separate 2nd half link if the halves are separate videos) or a video file from your computer, with the video time at which each half starts, each box under its own link or file. If the log was made in Korf Log with a video, these are filled in for you (a local file has to be chosen again, because a browser does not remember files). Otherwise type the start times as mm:ss, for example 04:10. If the log has Time out start and Time out end rows (logged in Korf Log), the video time of each time out is skipped automatically, so clips after a time out still line up with the match clock. If the log was made in Korf Log with a **clock at video start** (the video begins part-way into a half), Korf Lab reads it too and shifts every clip, the replay video and the ball search to match.
+**1. Add the video.** Under the filters, each match has a place for its video: a YouTube link (and a separate 2nd half link if the halves are separate videos) or a video file from your computer, with the video time at which each half starts, each box under its own link or file. If the log was made in Korf Log with a video, these are filled in for you (a local file has to be chosen again, because a browser does not remember files). Otherwise type the start times as mm:ss, for example 04:10. If the log has Clock stop and Clock restart rows (logged in Korf Log), the video time of each time out is skipped automatically, so clips after a time out still line up with the match clock. If the log was made in Korf Log with a **clock at video start** (the video begins part-way into a half), Korf Lab reads it too and shifts every clip, the replay video and the ball search to match.
 
 **2. Filter the shots.** Choose the **Match** (all matches, or one; the Team and Shooter lists then follow that match), **Half** (whole match, 1st half or 2nd half), **Team** (both teams or one), **Division** (1, 2 or both), **Gender** (female players, male players or both), **Shooter**, **Shot type**, **Outcome** (goals or misses), **Attack** (multi-shot or single-shot) and **Attack no.** (the multi-attack index). **Seconds before** and **Seconds after** set how much of the play each clip includes. The list shows each clip's start and end and a YouTube link that opens at the start. **Save CSV** exports the list and **Copy list** copies it as text.
 
@@ -166,9 +170,9 @@ Choose a report in the **Print** dropdown in the filter bar. Under Team report a
 
 **Printed shot maps.** The report prints every colouring of the shot map at once, whatever filter is set on screen: by team, by shot type, by gender, by division and by half. Each map shows the same shots, so you can compare who took them and when. The team's opponents get their own set of maps. These are coloured by gender and division as well when the opponent's players are named in Korf Log, and by team and half only when they are not.
 
-![Figure 12. Printed team report: the team's shot maps, coloured by team, gender, division and half (simulated match).](images/lab-12.png)
+![Figure 14. Printed team report: the team's shot maps, coloured by team, shot type, gender, division and half (simulated match).](images/lab-12.png)
 
-![Figure 13. Printed team report: the opponent's shot maps, coloured by team, gender, division and half (opponent players named).](images/lab-13.png)
+![Figure 15. Printed team report: the opponent's shot maps, coloured by team, shot type, division and half (simulated match).](images/lab-13.png)
 
 
 ## 7. Player files (anonymised)
