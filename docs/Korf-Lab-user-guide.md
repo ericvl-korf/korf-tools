@@ -4,6 +4,13 @@
 
 Korf Lab reads the event logs saved by Korf Log (and shot exports from Yellow Bucket) and builds team and player dashboards. It also makes highlight reels, prints PDF reports and creates a personal, anonymised stats page for every player. Everything runs in your browser: your match data never leaves your computer.
 
+**Install on a phone or tablet:** Korf Lab can sit on your home screen like any other app. It then opens full screen, upright or on its side, and also without an internet connection. You need a connection once, the first time you open it.
+
+- **Android phone or tablet, or Chrome or Edge on a computer:** press **Install on this device** at the bottom of the page. Your loaded files are there too.
+- **iPhone or iPad:** open Korf Lab in Safari, tap the Share button, then **Add to Home Screen**. Files you loaded in Safari do not move to the app: load them again there.
+- **Updates** arrive by themselves the next time you open the app with a connection.
+- **Still needs a connection:** YouTube videos, the video tutorial and finding the ball in a video.
+
 **Video tutorial:** watch a short walkthrough with music (1 minute 40): [Korf Lab tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-lab-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page (the ▶ button on a phone).
 
 **Contents:** 1 Load your data · 2 Filters and pages · 3 The Team page · 4 The Players page · 5 Highlight reels · 6 Print reports · 7 Player files (anonymised) · 8 Colours · 9 Convert a Yellow Bucket export

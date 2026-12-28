@@ -1526,5 +1526,8 @@
  "Undone: {event_label}": "Ongedaan gemaakt: {event_label}",
  "Showing {shown_count} of {clip_count}. The video and the CSV use all of them.": "{shown_count} van {clip_count} getoond. De video en de CSV gebruiken ze allemaal.",
  "Show {more_count} more": "Toon nog {more_count}",
- "Show all": "Toon alles"
+ "Show all": "Toon alles",
+ "Install on this device": "Installeren op dit apparaat",
+ "Tap the Share button in Safari, then <b>Add to Home Screen</b>. Matches saved in Safari do not move to the app: save a backup of them first and open it there.": "Tik in Safari op de deelknop en daarna op <b>Zet op beginscherm</b>. Wedstrijden die in Safari zijn opgeslagen, gaan niet mee naar de app: maak er eerst een back-up van en open die daar.",
+ "Tap the Share button in Safari, then <b>Add to Home Screen</b>. Files you loaded in Safari do not move to the app: load them again there.": "Tik in Safari op de deelknop en daarna op <b>Zet op beginscherm</b>. Bestanden die je in Safari hebt geladen, gaan niet mee naar de app: laad ze daar opnieuw."
 }
