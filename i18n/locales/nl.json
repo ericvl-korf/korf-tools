@@ -861,7 +861,6 @@
  "Show me": "Weergeven",
  "Show this attack": "Toon deze aanval",
  "Show video": "Toon video",
- "Showing the first {shown_count}. The CSV has all {clip_count}.": "De eerste {shown_count} worden getoond. De csv bevat alle {clip_count}.",
  "Similar attacks": "Soortgelijke aanvallen",
  "Single-shot attacks": "Aanvalsacties met één schot",
  "Size of the shot marks": "Grootte van de schotmarkeringen",
@@ -1524,5 +1523,8 @@
  "Clock adjustment": "Klok bijstellen",
  "Load more": "Meer laden",
  "{file_count, plural, one {# file} other {# files}} not loaded": "{file_count, plural, one {# bestand} other {# bestanden}} niet geladen",
- "Undone: {event_label}": "Ongedaan gemaakt: {event_label}"
+ "Undone: {event_label}": "Ongedaan gemaakt: {event_label}",
+ "Showing {shown_count} of {clip_count}. The video and the CSV use all of them.": "{shown_count} van {clip_count} getoond. De video en de CSV gebruiken ze allemaal.",
+ "Show {more_count} more": "Toon nog {more_count}",
+ "Show all": "Toon alles"
 }
