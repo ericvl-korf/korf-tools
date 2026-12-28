@@ -4,6 +4,13 @@
 
 Korf Log records a korfball match as it is played, one click at a time, and exports an event log that Korf Lab turns into team and player reports.
 
+**Install on a phone or tablet:** Korf Log can sit on your home screen like any other app. It then opens full screen, upright or on its side, and also without an internet connection. You need a connection once, the first time you open it.
+
+- **Android phone or tablet, or Chrome or Edge on a computer:** press **Install on this device** at the bottom of the start page. Your saved matches are there too.
+- **iPhone or iPad:** open Korf Log in Safari, tap the Share button, then **Add to Home Screen**. Matches saved in Safari do not move to the app: save a backup of them first and open it in the app.
+- **Updates** arrive by themselves the next time you open the app with a connection.
+- **Still needs a connection:** YouTube videos, the video tutorial and finding the ball in a video.
+
 **Video tutorial:** watch a 3 minute walkthrough with music: setup (including the optional ball finding), tracking with video, the video size buttons, the orange Time out buttons, tap sync with the half switch, and the logo back to the start screen: [Korf Log tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-log-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page.
 
 ## 1. Start, or continue a match
@@ -57,6 +64,7 @@ Team colours fill each team's buttons. Where names are logged, player buttons ge
 - Matches are kept in your browser, so you can stop and finish a match later. **Save backup** (top of the page) downloads a backup file at any time. To carry on a match, choose **Continue a previous match** on the start screen: pick it from the saved list, or open the backup file (.json or .csv).
 - **Ending the match:** press **End match** at full time. If you used a video file on this computer, Korf Log first offers **Check times against the video** (section 5); if you used a YouTube link, it offers **tap sync** instead (section 5); otherwise, or if you skip it, a pop-up offers the export. Choose CSV or JSON, then save the file or copy it. After you apply Check times or tap sync, Korf Log offers the export straight away (**Export the corrected event log**), and when you export later it goes straight to the export instead of offering to check the times again; the original times stay in the file (column time_original_s). Korf Lab and Korf Log both read JSON and CSV. A JSON backup is exact; a CSV rebuilds the match from its events. If you close the pop-up, **Export match** (beside the clock) opens it again.
 - **Tap confirmation:** each time something is logged, the edge of the court lights up green for a moment, a label names it (for example "Pass · Anna") and the button you pressed lights up. An undo lights up orange. Android phones also vibrate: once for a logged event, twice for an undo (iPhones do not let web pages vibrate). If nothing lights up, nothing was logged.
+- **On a tablet** the whole court, the score, the players and all event buttons fit on one screen. Held upright, the buttons are below the court; on its side, they are to the right of it. The match options are behind **Menu**.
 - **On a phone** the score, players, court and main buttons fit on one screen. **More** shows the cards, subs, clock stop, the −1 s and +1 s buttons and the speed. **Menu** shows the match list and the buttons below.
 - **Maximise** hides everything except the clock and speed buttons, score, tracking buttons, a one-line log of the last event (with a delete button) and the court. **Match setup** edits the current match. **New match** returns to the start screen.
 

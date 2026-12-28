@@ -1,0 +1,19 @@
+{
+	"id": "/korf-tools/korf-lab",
+	"name": "Korf Lab",
+	"short_name": "Korf Lab",
+	"description": "Korfball team and player statistics from your match files.",
+	"lang": "en",
+	"start_url": "Korf%20Lab.html",
+	"scope": "Korf%20Lab.html",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#eef2f0",
+	"theme_color": "#eef2f0",
+	"categories": ["sports", "utilities"],
+	"icons": [
+		{ "src": "icons/korf-lab-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "icons/korf-lab-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "icons/korf-lab-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}
