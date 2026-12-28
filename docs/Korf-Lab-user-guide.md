@@ -11,7 +11,7 @@ Korf Lab reads the event logs saved by Korf Log (and shot exports from Yellow Bu
 - **Updates** arrive by themselves the next time you open the app with a connection.
 - **Still needs a connection:** YouTube videos, the video tutorial and finding the ball in a video.
 
-**Video tutorial:** watch a short walkthrough with music (1 minute 40): [Korf Lab tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-lab-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page (the ▶ button on a phone).
+**Video tutorial:** watch a 2 minute walkthrough with music, using made-up matches: loading matches, the filter bar, charts and tables, the shot map, replaying an attack, player profiles, highlights and printing. [Korf Lab tutorial](https://ericvl-korf.github.io/korf-tools/tutorials/korf-lab-tutorial.mp4). It is also behind the **Video tutorial** button at the top of the page (the ▶ button on a phone).
 
 **Contents:** 1 Load your data · 2 Filters and pages · 3 The Team page · 4 The Players page · 5 Highlight reels · 6 Print reports · 7 Player files (anonymised) · 8 Colours · 9 Convert a Yellow Bucket export
 

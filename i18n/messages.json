@@ -10376,8 +10376,8 @@
   }
  },
  {
-  "key": "Opens a 3-minute video tutorial of Korf Log in a new tab",
-  "message": "Opens a 3-minute video tutorial of Korf Log in a new tab",
+  "key": "Opens a 2-minute video tutorial of Korf Log in a new tab",
+  "message": "Opens a 2-minute video tutorial of Korf Log in a new tab",
   "apps": [
    "log"
   ],
