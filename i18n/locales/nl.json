@@ -1523,5 +1523,6 @@
  "Less": "Minder",
  "Clock adjustment": "Klok bijstellen",
  "Load more": "Meer laden",
- "{file_count, plural, one {# file} other {# files}} not loaded": "{file_count, plural, one {# bestand} other {# bestanden}} niet geladen"
+ "{file_count, plural, one {# file} other {# files}} not loaded": "{file_count, plural, one {# bestand} other {# bestanden}} niet geladen",
+ "Undone: {event_label}": "Ongedaan gemaakt: {event_label}"
 }
