@@ -1,0 +1,19 @@
+{
+	"id": "/korf-tools/korf-lab-beta",
+	"name": "Korf Lab beta",
+	"short_name": "Korf Lab beta",
+	"description": "Beta version, still being tested. Understand every match.",
+	"lang": "en",
+	"start_url": "Korf%20Lab%20beta.html",
+	"scope": "Korf%20Lab%20beta.html",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#eef2f0",
+	"theme_color": "#eef2f0",
+	"categories": ["sports", "utilities"],
+	"icons": [
+		{ "src": "icons/korf-lab-beta-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "icons/korf-lab-beta-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "icons/korf-lab-beta-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

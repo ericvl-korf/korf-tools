@@ -1542,5 +1542,8 @@
  "Match videos": "Wedstrijdvideo's",
  "{filter_count, plural, one {# in use} other {# in use}}": "{filter_count, plural, one {# actief} other {# actief}}",
  "Video added": "Video toegevoegd",
- "{added_count} of {match_count} added": "{added_count} van {match_count} toegevoegd"
+ "{added_count} of {match_count} added": "{added_count} van {match_count} toegevoegd",
+ "Beta": "Bèta",
+ "This beta has new features that are still being tested. Matches saved here are kept apart from <a href=\"Korf%20Log.html\">Korf Log</a>. To test with your own match, save a backup in Korf Log and open it here.": "Deze bètaversie heeft nieuwe functies die nog worden getest. Wedstrijden die je hier opslaat, staan los van <a href=\"Korf%20Log.html\">Korf Log</a>. Wil je met je eigen wedstrijd testen, sla dan een back-up op in Korf Log en open die hier.",
+ "This beta has new features that are still being tested. Files loaded here are kept apart from <a href=\"Korf%20Lab.html\">Korf Lab</a>.": "Deze bètaversie heeft nieuwe functies die nog worden getest. Bestanden die je hier laadt, staan los van <a href=\"Korf%20Lab.html\">Korf Lab</a>."
 }

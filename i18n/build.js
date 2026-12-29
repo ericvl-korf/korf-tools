@@ -4,13 +4,14 @@
    1. Finds every message in the code (i18n.t / i18n.th / N_ calls and data-i18n markup).
    2. Writes i18n/messages.json (all source messages, which app uses them, where).
    3. Checks each locale in i18n/locales/*.json: missing and unused messages, mismatching {placeholders}.
-   4. Embeds runtime.js and the locale messages used by each app into its HTML file.
+   4. Embeds runtime.js and the locale messages used by each app into its beta HTML file (the live files are never changed here).
    5. Reports visible text that does not go through i18n (see untranslated.js; exceptions in untranslated-ok.txt).
    Exit code 1 when a locale has a missing message or a placeholder mismatch, or when untranslated text is found. */
 const fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..');
 let acorn;try{acorn=require('acorn');}catch(e){acorn=require('/tmp/cm/node_modules/acorn');}
-const APPS=[['log','Korf Log.html'],['lab','Korf Lab.html']];
+const APPS=[['log','Korf Log beta.html'],['lab','Korf Lab beta.html']];   // the beta files are the ones to edit and build; the live files are copies of them (docs/release-process.md)
+const LIVE=['Korf Log.html','Korf Lab.html'];   // only read, so that a translation the live app still needs is not reported as unused
 const runtime=fs.readFileSync(path.join(__dirname,'runtime.js'),'utf8');
 const SEP='\u0004';
 const untranslated=require('./untranslated.js');const bare=[];
@@ -52,11 +53,12 @@ function params(s){const out=[];const re=/(?<!\b(?:one|other|zero|two|few|many|=
 let bad=0,miss=0;const all={};const perApp={};
 for(const [app,file] of APPS){const p=path.join(root,file);if(!fs.existsSync(p))continue;const html=fs.readFileSync(p,'utf8');const f=scan(app,html);perApp[app]=f;
   for(const x of f){const k=x.ctx?x.ctx+SEP+x.msg:x.msg;const e=all[k]=all[k]||{msg:x.msg,ctx:x.ctx,apps:[],lines:{}};if(!e.apps.includes(app))e.apps.push(app);(e.lines[app]=e.lines[app]||[]).push(x.line);}}
+const live=new Set();{const keep=bare.length;for(const file of LIVE){const p=path.join(root,file);if(fs.existsSync(p))for(const x of scan(file,fs.readFileSync(p,'utf8')))live.add(x.ctx?x.ctx+SEP+x.msg:x.msg);}bare.length=keep;}
 fs.writeFileSync(path.join(__dirname,'messages.json'),JSON.stringify(Object.keys(all).sort().map(k=>({key:k,message:all[k].msg,context:all[k].ctx||undefined,apps:all[k].apps,lines:all[k].lines})),null,1)+'\n');
 for(const [loc,cat] of Object.entries(locales)){
   const missing=[],unused=[];
   for(const k of Object.keys(all)){if(!(k in cat)||cat[k]==='')missing.push(k);else if(params(k).join()!==params(cat[k]).join()){bad++;console.error(`[${loc}] placeholder mismatch: ${JSON.stringify(k)} -> ${JSON.stringify(cat[k])}`);}}
-  for(const k of Object.keys(cat))if(!(k in all))unused.push(k);
+  for(const k of Object.keys(cat))if(!(k in all)&&!live.has(k))unused.push(k);
   miss+=missing.length;
   console.log(`[${loc}] ${Object.keys(all).length-missing.length}/${Object.keys(all).length} translated, ${missing.length} missing, ${unused.length} unused`);
   fs.writeFileSync(path.join(__dirname,'locales',loc+'.missing.txt'),missing.join('\n')+'\n');

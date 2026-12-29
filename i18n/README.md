@@ -16,7 +16,7 @@ Both apps are single HTML files. Every piece of text the user can see goes throu
 
 **CAT tools:** `python3 i18n/xliff.py export nl` writes one XLIFF 1.2 file per app (`i18n/xliff/Korf-Log.en-nl.xlf`, `Korf-Lab.en-nl.xlf`); after editing them in a CAT tool, `python3 i18n/xliff.py import nl` merges them back into `nl.json`, then run `node i18n/build.js`. Messages shared by both apps appear in both files.
 
-Add a language by adding `i18n/locales/<lang>.json` (e.g. `fr.json`), then add its button to the `.langsw` switch in both HTML files. Nothing else changes.
+Add a language by adding `i18n/locales/<lang>.json` (e.g. `fr.json`), then add its button to the `.langsw` switch in both beta HTML files. Nothing else changes.
 
 Build (from the repository root, safe to run repeatedly):
 
@@ -24,7 +24,7 @@ Build (from the repository root, safe to run repeatedly):
 node i18n/build.js
 ```
 
-It prints how many messages each language has, lists placeholder mismatches, missing translations and visible text that was not wrapped in `i18n.t` / `i18n.th` or `data-i18n` (each of these gives exit code 1), and rewrites the embedded block in both HTML files.
+It prints how many messages each language has, lists placeholder mismatches, missing translations and visible text that was not wrapped in `i18n.t` / `i18n.th` or `data-i18n` (each of these gives exit code 1), and rewrites the embedded block in both beta files (`Korf Log beta.html`, `Korf Lab beta.html`). The live files are copies of the beta files and are never changed by the build: see [release process](../docs/release-process.md).
 
 ## Writing messages in code
 
