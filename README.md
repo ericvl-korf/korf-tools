@@ -14,7 +14,12 @@ The beta versions have new features that are still being tested, so something ma
 - **[Open the Korf Log beta](https://ericvl-korf.github.io/korf-tools/Korf%20Log%20beta.html)**
 - **[Open the Korf Lab beta](https://ericvl-korf.github.io/korf-tools/Korf%20Lab%20beta.html)**
 
-**Being tested:** nothing new at the moment; the beta versions work the same as the live apps. How changes go from beta to live: [release process](docs/release-process.md).
+**Being tested:**
+
+- **Korf Log:** a **Turnover in attack** is now logged as a **forced error** or an **unforced error**, with a button for each after the defence wins the ball (when Turnover in attack is ticked in the match setup; with General turnover there is still one button).
+- **Korf Lab:** turnovers in attack count in the forced and unforced errors. Logs that do not say which kind it was count as forced. In the Korf Lab Score, the division that wins the ball back only earns the point (shared by its 4 players) when it forced the error.
+
+How changes go from beta to live: [release process](docs/release-process.md).
 
 ## Latest features
 
