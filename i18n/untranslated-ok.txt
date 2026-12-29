@@ -4,3 +4,5 @@ English
 Nederlands
 # Name of the app
 · Korf Lab
+# Suffix of the name of the beta version
+beta

@@ -1,0 +1,19 @@
+{
+	"id": "/korf-tools/korf-log-beta",
+	"name": "Korf Log beta",
+	"short_name": "Korf Log beta",
+	"description": "Beta version, still being tested. Track every match.",
+	"lang": "en",
+	"start_url": "Korf%20Log%20beta.html",
+	"scope": "Korf%20Log%20beta.html",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#eef2f0",
+	"theme_color": "#eef2f0",
+	"categories": ["sports", "utilities"],
+	"icons": [
+		{ "src": "icons/korf-log-beta-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "icons/korf-log-beta-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "icons/korf-log-beta-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

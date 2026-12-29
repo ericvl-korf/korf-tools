@@ -14,6 +14,15 @@ const FILES = [
 	"icons/korf-log-192.png",
 	"icons/korf-lab-192.png"
 ];
+/* The beta versions: a copy is kept only for people who open them */
+const BETA = [
+	"Korf%20Log%20beta.html",
+	"Korf%20Lab%20beta.html",
+	"korf-log-beta.webmanifest",
+	"korf-lab-beta.webmanifest",
+	"icons/korf-log-beta-192.png",
+	"icons/korf-lab-beta-192.png"
+];
 
 self.addEventListener("install", (event) => {
 	event.waitUntil(
@@ -67,6 +76,6 @@ self.addEventListener("fetch", (event) => {
 		return;
 	}
 	if (url.origin !== self.location.origin) return;
-	const key = FILES.find((file) => new URL(file, self.registration.scope).pathname === url.pathname);
+	const key = FILES.concat(BETA).find((file) => new URL(file, self.registration.scope).pathname === url.pathname);
 	if (key) event.respondWith(page(event, key));
 });
