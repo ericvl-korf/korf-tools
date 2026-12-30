@@ -27,5 +27,6 @@ Each app has two files with the same code. The file name decides which one it is
 
 - After a promotion the two files are identical (`cmp` shows no difference) until the next beta change.
 - A promotion includes everything in that beta file. To leave a feature out, take it out of the beta first.
+- An urgent fix for the live app is made in the live file and in the beta file, so the next promotion does not undo it.
 - To undo a promotion, revert its commit: the previous live file comes back.
 - `sw.js`, the web manifests, `icons/`, `ball/` and `tutorials/` are shared or live straight away, so a change to them needs extra care.
