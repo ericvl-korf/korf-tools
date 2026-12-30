@@ -1923,15 +1923,17 @@ function dvOk(){return !!(HAS.dv&&view.team);}
 var DSEL=['kpi','poss','rebtime','passing','plen','ptime','patime','errtime','pacc','pheat','overp','blocks','dist','hist','types','stime','assists','attacks','passes','atypes','trend'];
 var TSEL=DSEL.concat(['score','map','gcmp']);   /* cards with their own Team dropdown */
 var TSELON=false;
-function mkSides(ms,dm){
+/* own: the shared team first, also with All opponents merged (which otherwise puts the opponents first) */
+function mkSides(ms,dm,own){
+  var opp=view.opp&&!own;
   if(view.team){
-    var me={label:view.team,color:tcol(view.team),has:function(t){return t===view.team;}},ot={label:oppName()||'Opponents',color:'var(--opp)',has:function(t){return t!==view.team;}};dm=dm||'both';
+    var me={label:view.team,color:tcol(view.team),has:function(t){return t===view.team;}},ot={label:oppName()||i18n.t('Opponents'),color:'var(--opp)',has:function(t){return t!==view.team;}};dm=dm||'both';
     /* with All opponents merged the divisions are the opponents' */
-    var pm=view.opp?ot:me,pn=view.opp?(oppName()||i18n.t('Opponents')):view.team;
+    var pm=opp?ot:me,pn=opp?(oppName()||i18n.t('Opponents')):view.team;
     if(dm==='cmp') return [{label:pn+' · '+i18n.t('Div 1'),color:'var(--s0)',has:pm.has,dv:1,dvSide:1},{label:pn+' · '+i18n.t('Div 2'),color:'var(--s1)',has:pm.has,dv:2,dvSide:1}];
     /* Div 1 is set against the other side's Div 2, and Div 2 against its Div 1 */
-    if(dm==='1'||dm==='2'){var q=view.opp?me:ot;pm.dv=Number(dm);pm.label=pn+' · '+(dm==='1'?i18n.t('Div 1'):i18n.t('Div 2'));q.dv=3-pm.dv;q.label=q.label+' · '+(q.dv===1?i18n.t('Div 1'):i18n.t('Div 2'));}
-    return view.opp?[ot,me]:[me,ot];
+    if(dm==='1'||dm==='2'){var q=opp?me:ot;pm.dv=Number(dm);pm.label=pn+' · '+(dm==='1'?i18n.t('Div 1'):i18n.t('Div 2'));q.dv=3-pm.dv;q.label=q.label+' · '+(q.dv===1?i18n.t('Div 1'):i18n.t('Div 2'));}
+    return opp?[ot,me]:[me,ot];
   }
   if(view.teams){
     var vt=view.teams;
@@ -1978,7 +1980,8 @@ function sstat(ms,side){
 function SOK(sd,q){return sd.has(q.team)&&(!sd.dv||q.dv===sd.dv);}
 /* ---------- team page ---------- */
 function teamPage(ms){
-  var sides=mkSides(ms,dvMode()),GS=sides,pr=primarySide(sides),ST=sides.map(function(s){return sstat(ms,s);}),PS=sstat(ms,pr),out='';
+  /* the summary tiles always put the shared team first, with the opponents under it; the charts below keep the order of the filter */
+  var sides=mkSides(ms,dvMode(),true),GS=mkSides(ms,dvMode()),pr=primarySide(sides),ST=sides.map(function(s){return sstat(ms,s);}),PS=sstat(ms,pr),out='';
   function SD(id){return mkSides(ms,dvModeOf(cdivOf(id)));}
   /* targets: inputs, saved in this browser */
   (function(){var set={};ms.forEach(function(m){set[m.home]=1;set[m.away]=1;});tgtAll=Object.keys(set).sort();})();
@@ -2054,7 +2057,7 @@ function teamPage(ms){
     return kpi(l,v,sub);
   }
   var kpiNotes=function(){return '<p class="note hd">'+i18n.th('Goals cannot be rebounded, so they are left out of the rebound percentages. Rebound % = rebounds collected ÷ all shots that did not score. Attacking rebound % = rebounds collected by the shooting team ÷ its own shots that did not score. Defensive rebound % = rebounds collected by the defending team ÷ opponent shots that did not score. {turnover_note}',{turnover_note:i18n.html((HAS.att?i18n.t('Turnovers = open-play attacks that ended with the ball lost: a defended shot, a defensive rebound, the ball out with the defence getting it{turnover_extra}.',{turnover_extra:HAS.turn?i18n.t(', or a logged turnover'):''}):i18n.t('Attack, pass and turnover figures are left out because these files do not record passes or turnovers.')))})+'</p>'+((HAS.perr||HAS.turn)?'<p class="note hd">'+i18n.th('Errors and fouls are counted from the logged turnovers, so they are not a breakdown of Turnovers above. Turnovers also include attacks lost through a defended shot, a defensive rebound or the ball going out, and leave out a logged error that came after a shot. Unforced and forced errors and attacking fouls are the team\'s own logged turnovers; Errors forced are the opponent\'s forced errors; Defensive fouls are the penalties and free passes awarded to the opponent.')+'</p>':'');};
-  out+='<section class="card wide" data-card="kpi"><div class="card-head"><div class="ch"><h2>'+esc(dvMode()==='cmp'?(view.opp?(oppName()||i18n.t('Opponents')):view.team):TC?sides[0].label+' / '+sides[1].label:pr.label)+' <button type="button" class="qm" data-tip="'+esc(i18n.t('Divisions')+'\n'+i18n.t('Divisions come from the logged players. For a team with no named players, Division 1 is assumed to be the division that attacks first.')+'\n'+kpiNotes().split('</p>').map(plainText).filter(Boolean).join('\n'))+'" aria-label="'+i18n.th('More information')+'">?</button></h2><span class="sub">'+i18n.t('{match_count, plural, one {# match} other {# matches}}',{match_count:ms.length})+(view.team&&dvMode()==='cmp'?' '+i18n.t('· Division 1 against Division 2'):TC?' '+i18n.t('· {first_team} against {second_team}',{first_team:esc(sides[0].label),second_team:esc(sides[1].label)}):(view.team&&!TC)?' '+i18n.t('· against {opponent_name}',{opponent_name:view.opp?esc(view.team):(oppName()?esc(oppName()):i18n.t('all opponents'))}):(' '+i18n.t('· all teams')))+'</span><span class="sub">'+setupLine(ms)+'</span></div>'+cardCtl('kpi')+'</div><div class="kpis">'+(function(){
+  out+='<section class="card wide" data-card="kpi"><div class="card-head"><div class="ch"><h2>'+esc(dvMode()==='cmp'?view.team:TC?sides[0].label+' / '+sides[1].label:pr.label)+' <button type="button" class="qm" data-tip="'+esc(i18n.t('Divisions')+'\n'+i18n.t('Divisions come from the logged players. For a team with no named players, Division 1 is assumed to be the division that attacks first.')+'\n'+kpiNotes().split('</p>').map(plainText).filter(Boolean).join('\n'))+'" aria-label="'+i18n.th('More information')+'">?</button></h2><span class="sub">'+i18n.t('{match_count, plural, one {# match} other {# matches}}',{match_count:ms.length})+(view.team&&dvMode()==='cmp'?' '+i18n.t('· Division 1 against Division 2'):TC?' '+i18n.t('· {first_team} against {second_team}',{first_team:esc(sides[0].label),second_team:esc(sides[1].label)}):(view.team&&!TC)?' '+i18n.t('· against {opponent_name}',{opponent_name:oppName()?esc(oppName()):i18n.t('all opponents')}):(' '+i18n.t('· all teams')))+'</span><span class="sub">'+setupLine(ms)+'</span></div>'+cardCtl('kpi')+'</div><div class="kpis">'+(function(){
     var G=[[kpi2(i18n.t('Goals'),PS.goals,ov(opp&&opp.goals),tgtMark('goals')),kpi2(i18n.t('Shots'),PS.shots,ov(opp&&opp.shots),tgtMark('shots')),kpi2(i18n.t('Shot %'),pf(PS.goals,PS.shots),ov(opp&&pf(opp.goals,opp.shots)),tgtMark('shotpct')),
        HAS.att?kpi2(i18n.t('Goals / attack'),pf(PS.attGoal,PS.att),ov(opp&&pf(opp.attGoal,opp.att))):'',
        kpi2(i18n.t('Penalty conversion'),pf(PS.pen[0],PS.pen[1]),ov(opp&&pf(opp.pen[0],opp.pen[1]))),kpi2(i18n.t('Free pass conversion'),pf(PS.fp[0],PS.fp[1]),ov(opp&&pf(opp.fp[0],opp.fp[1])))],
