@@ -17,7 +17,8 @@ The beta versions have new features that are still being tested, so something ma
 **Being tested:**
 
 - **Korf Log:** a **Turnover in attack** is now logged as a **forced error** or an **unforced error**, with a button for each after the defence wins the ball (when Turnover in attack is ticked in the match setup; with General turnover there is still one button).
-- **Korf Lab:** turnovers in attack count in the forced and unforced errors. Logs that do not say which kind it was count as forced. In the Korf Lab Score, the division that wins the ball back only earns the point (shared by its 4 players) when it forced the error.
+- **Korf Log in Dutch:** the event log now shows the kind of turnover in Dutch.
+- **Korf Lab:** turnovers in attack count in the forced and unforced errors. Logs that do not say which kind it was count as forced. In the Korf Lab Score, the division that loses the ball again gets −1 for a forced and −2 for an unforced error, and the division that wins it back earns +1 only when it forced the error (all shared by the 4 players).
 
 How changes go from beta to live: [release process](docs/release-process.md).
 
