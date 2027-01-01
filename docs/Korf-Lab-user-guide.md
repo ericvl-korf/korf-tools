@@ -71,7 +71,7 @@ The filter bar sits under the data sources.
   - Every factor says how sure the link is (clear or possible) and opens to show the numbers behind it. A link is not proof that one thing causes the other.
   - **More data required** lists factors that could matter but may still be luck, with the least number of extra matches it takes. They move up by themselves when the link holds.
 
-![Figure 5. Key contributors: what goes together with scoring, how sure each link is, and the factors that need more data.](images/lab-16.png)
+![Figure 5. Key contributors: what correlates with scoring, how sure each link is, and the factors that need more data.](images/lab-16.png)
 
 - **Score progression:** cumulative goals, with a dashed line at half time and a shaded **momentum** band wherever a team scored 3 or more goals in a row (from the other team's last goal to the last goal of the run). Press **Play** to run the lines through the match: every goal pops up and the score counts along. **Back** and **Next** go a minute at a time, the slider goes to any minute, and there is a speed. Several matches run to the same minute side by side. Until you press Play the whole match is shown.
 
