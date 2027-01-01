@@ -1747,5 +1747,6 @@
  "Animation": "Animatie",
  "Each moment shows": "Elk moment toont",
  "Moment in the match": "Moment in de wedstrijd",
- "The colours mean the same at every moment.": "De kleuren betekenen op elk moment hetzelfde."
+ "The colours mean the same at every moment.": "De kleuren betekenen op elk moment hetzelfde.",
+ "After match {match_number} of {match_count}": "Na wedstrijd {match_number} van {match_count}"
 }
