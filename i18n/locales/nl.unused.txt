@@ -1,6 +1,1 @@
-Errors and fouls are counted from the logged turnovers, so they are not a breakdown of Turnovers above. Turnovers also include attacks lost through a defended shot, a defensive rebound or the ball going out, and leave out a logged error that came after a shot. Unforced and forced errors and attacking fouls are the team's own logged turnovers; Errors forced are the opponent's forced errors; Defensive fouls are the penalties and free passes awarded to the opponent.
-Turnover in attack<small>Offered when the defence wins the ball</small>
-Turnover in attack: the team that won the ball loses it while transferring
-Turnover in attack: the other team regains the ball before the transfer
-Also in the error balance: attacking foul −1, shot clock turnover −1, turnover in attack −1 when the team that won the ball loses it again while transferring it, and +1 for the other team when it regains the ball before the transfer. Shared like errors.
-Change how much each data element counts towards the Korf Lab Score. Every slider runs from −10 to +10 in steps of 0.5 and starts at the standard Korf Lab Score. Your choices stay in this browser, are used in player files made from here, and are not part of any printed report.
+

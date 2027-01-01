@@ -1970,22 +1970,60 @@ function scoreAnim(cells,n,Tmax){
   });
   return A;
 }
-/* the Korf Lab Score leaderboard match by match: the average so far, with the players moving to their place */
-function klsRace(list,ms){
-  var o=klsOrder(ms),V={};
-  list.forEach(function(p){var n=0,t=0;V[pid(p)]=o.map(function(m){var b=p.bm[m.id];if(b&&b.sc){n++;t+=klsS(b);}return n?t/n:null;});});
-  var A=anDraw('kls',1,o.length,1300,function(k,move){
-    var ct=document.querySelector('[data-ank="'+A.k+'"]'),rows=ct?[].slice.call(ct.closest('.card').querySelectorAll('.cv svg g[data-pl]')):[],n=o.length,m=o[k-1];
-    var R=rows.map(function(g,i){var v=V[g.dataset.pl]||[];return {g:g,i:i,v:v[k-1]==null?null:v[k-1],e:v[n-1]||0};}),E=Math.max.apply(null,R.map(function(x){return x.e;}).concat([1])),M=Math.max.apply(null,R.map(function(x){return x.v||0;}).concat([1]));
-    R.slice().sort(function(a,b){return (b.v==null?-1:b.v)-(a.v==null?-1:a.v)||a.i-b.i;}).forEach(function(x,r){
-      var bar=x.g.querySelector('.mvx'),tx=x.g.querySelector('text:last-child tspan'),tr=move?Math.round(anStep(A)*.6)+'ms ease-in-out':'0s';
-      x.g.style.transition='transform '+tr+',opacity '+tr;bar.style.transition='transform '+tr;
-      x.g.style.transform=k>=n?'':'translateY('+(r-x.i)*30+'px)';x.g.style.opacity=x.v==null?.35:'';
-      bar.style.transform=k>=n?'':'scaleX('+(x.e>0?((x.v||0)/M)/(x.e/E):0).toFixed(4)+')';
-      if(tx) tx.textContent=x.v==null?'–':nf(x.v,0);
-    });
-    var cap=i18n.t('After match {match_number} of {match_count}',{match_number:k,match_count:n})+' · '+m.name+(m.week||m.date?' ('+mShort(m,'')+')':''),q=document.querySelector('[data-kracap="'+A.k+'"]');
+/* the players after each match, oldest first: worked out when a leaderboard first needs them and shared by all of them */
+function raceOf(ms){
+  var o=klsOrder(ms),C={};
+  return {o:o,at:function(k){
+    if(!C[k]){
+      var all=PLALL,hid=PLHID,t=view.team,x=C[k]={};
+      PLALL=true;view.team='';
+      try{buildPlayers(o.slice(0,k)).forEach(function(p){x[pid(p)]=p;});}finally{PLALL=all;PLHID=hid;view.team=t;}
+    }
+    return C[k];
+  }};
+}
+/* a leaderboard match by match: the same numbers as the chart (fn, o.segs, o.fmt) over the matches so far, with the players moving to their place */
+function boardRace(key,race,fn,o){
+  var n=race.o.length,raf=0,cur=null,A=anDraw(key,1,n,1300,function(k,move){
+    var ct=document.querySelector('[data-ank="'+A.k+'"]'),m=race.o[k-1],cap=i18n.t('After match {match_number} of {match_count}',{match_number:k,match_count:n})+' · '+m.name+(m.week||m.date?' ('+mShort(m,'')+')':''),q=document.querySelector('[data-kracap="'+A.k+'"]');
     if(q) q.textContent=cap;
+    if(!ct) return cap;
+    cancelAnimationFrame(raf);
+    if(k>=n&&!cur) return cap;   /* the chart as it was drawn */
+    if(!cur) cur=[].slice.call(ct.closest('.card').querySelectorAll('.cv svg g[data-pl]')).map(function(g,i){
+      var b=g.querySelector('.mvx'),t=g.querySelector('rect.track'),v=g.querySelector('text:last-child tspan');
+      return {g:g,i:i,b:b,v:v,bar:b.innerHTML,val:v.innerHTML,x:Number(t.getAttribute('x')),y:t.getAttribute('y'),w:Number(t.getAttribute('width')),h:t.getAttribute('height'),at:null};
+    });
+    function rest(){cur.forEach(function(c){c.g.removeAttribute('transform');c.g.removeAttribute('opacity');c.b.innerHTML=c.bar;c.v.innerHTML=c.val;});cur=null;}
+    if(k>=n&&!move){rest();return cap;}
+    var P=race.at(k),top=0;
+    cur.forEach(function(c){
+      var p=P[c.g.dataset.pl],v=p?fn(p):NaN,sg=p?o.segs(p):[];
+      c.p=p;c.s=sg;c.val1=isFinite(v)&&sg.every(function(z){return z.v==null||isFinite(z.v);})?v:null;
+      if(c.val1!=null) top=Math.max(top,v);
+    });
+    var max=o.top5?Math.min(100,top+5):(o.pct?100:top)||1;
+    cur.slice().sort(function(a,b){return (b.val1==null?-1:b.val1)-(a.val1==null?-1:a.val1)||a.i-b.i;}).forEach(function(c,z){
+      var x=c.x,N=c.s.length||(c.at?c.at.s.length:0);
+      c.to={y:(z-c.i)*30,s:[]};
+      for(var j=0;j<N;j++){var v=c.val1!=null&&c.s[j]&&c.s[j].v>0?c.s[j].v:0,w=v?Math.max(3,c.w*v/max):0;c.to.s.push({x:x,w:w});x+=w;}
+      if(!c.at) c.at={y:move?0:c.to.y,s:[]};
+      while(c.at.s.length<N) c.at.s.push({x:c.x,w:0});
+      c.b.innerHTML=c.to.s.map(function(z,j){return '<rect y="'+c.y+'" height="'+c.h+'" rx="3" fill="'+(c.s[j]?c.s[j].c:'none')+'" stroke="var(--surface)" stroke-width="2"'+(c.s[j]&&c.s[j].tip?tp(c.s[j].tip):'')+'/>';}).join('');
+      c.g.setAttribute('opacity',c.val1==null?.35:1);
+      c.v.innerHTML=c.val1==null?'–':(o.fmt?o.fmt({p:c.p,v:c.val1}):c.val1);
+    });
+    function draw(f){
+      cur.forEach(function(c){
+        var mix=function(a,b){return a+(b-a)*f;},R=c.b.children;
+        c.g.setAttribute('transform','translate(0 '+mix(c.at.y,c.to.y).toFixed(2)+')');
+        c.to.s.forEach(function(z,j){var w=mix(c.at.s[j].w,z.w);R[j].setAttribute('x',mix(c.at.s[j].x,z.x).toFixed(2));R[j].setAttribute('width',w.toFixed(2));R[j].setAttribute('visibility',w>.5?'visible':'hidden');});
+      });
+      if(f>=1){cur.forEach(function(c){c.at=c.to;});if(k>=n) rest();}
+    }
+    if(!move){draw(1);return cap;}
+    var t0=performance.now(),d=anStep(A)*.6;
+    (function run(){var f=Math.min(1,(performance.now()-t0)/d);if(!cur) return;draw(f*f*(3-2*f));if(f<1) raf=requestAnimationFrame(run);})();
     return cap;
   });
   return anCtl(A,i18n.th('Match'))+'<p class="kracap" data-kracap="'+A.k+'"></p>';
@@ -3073,7 +3111,7 @@ function teamPage(ms){
 
 
 /* ---------- players ---------- */
-function emptyP(name,team){var o={name:name,team:team,shots:0,goals:0,st:{},gl:{},oc:{goal:0,rebound_att:0,rebound_def:0,defended:0,out:0,noreb:0},d:0,dn:0,gd:0,gdn:0,tmr:0,att:0,def:0,minA:0,minD:0,shotsL:0,goalsL:0,hasMin:false,divs:{},gens:{},bm:{},pts:[]};TKEYS.forEach(function(k){o.st[k]=0;o.gl[k]=0;});return o;}
+function emptyP(name,team){var o={name:name,team:team,shots:0,goals:0,asn:0,st:{},gl:{},oc:{goal:0,rebound_att:0,rebound_def:0,defended:0,out:0,noreb:0},d:0,dn:0,gd:0,gdn:0,tmr:0,att:0,def:0,minA:0,minD:0,shotsL:0,goalsL:0,hasMin:false,divs:{},gens:{},bm:{},pts:[]};TKEYS.forEach(function(k){o.st[k]=0;o.gl[k]=0;});return o;}
 /* the Korf Lab Score of one player, match by match */
 function klsCard(sel,ms){
   if(!klsOn(sel)) return '';
@@ -3483,7 +3521,7 @@ function buildPlayers(ms){
     var mt=matchTime(m),ct=courtFn(m);ctOk=!!ct;
     m.shots.forEach(function(s){
       var r=s.r;
-      if(s.goal&&s.ast) scOf(get(s.ast,s.team),m).ast+=KLS.ast;
+      if(s.goal&&s.ast){var pa=get(s.ast,s.team);pa.asn++;scOf(pa,m).ast+=KLS.ast;}
       if(s.player){
         var p=get(s.player,s.team),pc=scOf(p,m);
         if(s.goal) pc.goal+=s.k==='penalty'?KLS.pen:s.k==='freepass'?KLS.fp:KLS.goal+(s.d!=null&&s.d>=KLS.farFrom?KLS.farPts:0);
@@ -3600,7 +3638,7 @@ function board(list,key,title,sub,fn,o){
     var p=x.p;
     return {label:p.name+(multi?' · '+p.team:''),pl:pid(p),val:'<tspan class="w6">'+(o.fmt?o.fmt(x):x.v)+'</tspan>',segs:o.segs(p)};
   }),{max:o.top5?Math.min(100,mx+5):(o.pct?100:mx),lw:132,cut:20,aria:title,hl:view.player});
-  return card(key,title,sub,(o.pre||'')+hb+(o.post||''),{legend:o.legend||'',table:tbl([i18n.t('Player'),i18n.t('Team'),title],list.map(function(p){return [esc(p.name),esc(p.team),o.fmt?o.fmt({p:p,v:fn(p)}):fn(p)];}).slice(0,o.all?500:50))});
+  return card(key,title,sub,(o.race?boardRace(key,o.race,fn,o):'')+hb+(o.post||''),{legend:o.legend||'',table:tbl([i18n.t('Player'),i18n.t('Team'),title],list.map(function(p){return [esc(p.name),esc(p.team),o.fmt?o.fmt({p:p,v:fn(p)}):fn(p)];}).slice(0,o.all?500:50))});
 }
 function playersPage(ms){
   var list=buildPlayers(ms),hid=PLHID;window.__plHid=ms.length>1?hid:0;
@@ -3683,23 +3721,24 @@ function playersPage(ms){
 
   /* leaderboards */
   var tl=leg(TKEYS.map(function(k,i){return {c:TCOL[i],l:TYPE_LABEL[k]};}));
-  out+=board(list,'b-goals',i18n.t('Goals'),i18n.t('All players, split by shot type'),function(p){return p.goals;},{all:true,legend:tl,segs:function(p){return TKEYS.map(function(k,i){return {v:p.gl[k],c:TCOL[i],tip:[p.name+' · '+TYPE_LABEL[k],i18n.t('{goal_count, plural, one {# goal} other {# goals}}',{goal_count:p.gl[k]})]};});}});
-  out+=board(list,'b-shots',i18n.t('Shots'),i18n.t('All players, split by shot type'),function(p){return p.shots;},{all:true,legend:tl,segs:function(p){return TKEYS.map(function(k,i){return {v:p.st[k],c:TCOL[i],tip:[p.name+' · '+TYPE_LABEL[k],i18n.t('{shot_count, plural, one {# shot} other {# shots}}',{shot_count:p.st[k]})]};});}});
-  out+=board(list.filter(function(p){return p.shots>0;}),'b-pct',i18n.t('Shot %'),i18n.t('All players with at least 1 shot'),function(p){return p.shots?Math.round(100*p.goals/p.shots):0;},{all:true,pct:true,top5:true,fmt:function(x){return x.v+'% <tspan class="m">'+x.p.goals+'/'+x.p.shots+'</tspan>';},segs:function(p){return [{v:p.goals/p.shots*100,c:'var(--accent)',tip:[p.name,i18n.t('{goal_count, plural, one {# goal} other {# goals}} from {shot_count, plural, one {# shot} other {# shots}}',{goal_count:p.goals,shot_count:p.shots})]}];}});
-  if(HAS.reb) out+=board(list,'b-reb',i18n.t('Rebounds'),i18n.t('Attacking and defensive rebounds collected'),function(p){return p.att+p.def;},{all:true,legend:leg([{c:'var(--o1)',l:i18n.t('Attacking')},{c:'var(--o3)',l:i18n.t('Defensive')}]),segs:function(p){return [{v:p.att,c:'var(--o1)',tip:[p.name,i18n.t('{attacking_rebound_count, plural, one {# attacking rebound} other {# attacking rebounds}}',{attacking_rebound_count:p.att})]},{v:p.def,c:'var(--o3)',tip:[p.name,i18n.t('{defensive_rebound_count, plural, one {# defensive rebound} other {# defensive rebounds}}',{defensive_rebound_count:p.def})]}];}});
+  var race=!PE&&ms.length>1?raceOf(ms):null;   /* with several matches every leaderboard can be played match by match; not in player files, where players are merged into groups */
+  out+=board(list,'b-goals',i18n.t('Goals'),i18n.t('All players, split by shot type'),function(p){return p.goals;},{all:true,race:race,legend:tl,segs:function(p){return TKEYS.map(function(k,i){return {v:p.gl[k],c:TCOL[i],tip:[p.name+' · '+TYPE_LABEL[k],i18n.t('{goal_count, plural, one {# goal} other {# goals}}',{goal_count:p.gl[k]})]};});}});
+  out+=board(list,'b-shots',i18n.t('Shots'),i18n.t('All players, split by shot type'),function(p){return p.shots;},{all:true,race:race,legend:tl,segs:function(p){return TKEYS.map(function(k,i){return {v:p.st[k],c:TCOL[i],tip:[p.name+' · '+TYPE_LABEL[k],i18n.t('{shot_count, plural, one {# shot} other {# shots}}',{shot_count:p.st[k]})]};});}});
+  out+=board(list.filter(function(p){return p.shots>0;}),'b-pct',i18n.t('Shot %'),i18n.t('All players with at least 1 shot'),function(p){return p.shots?Math.round(100*p.goals/p.shots):0;},{all:true,race:race,pct:true,top5:true,fmt:function(x){return x.v+'% <tspan class="m">'+x.p.goals+'/'+x.p.shots+'</tspan>';},segs:function(p){return [{v:p.goals/p.shots*100,c:'var(--accent)',tip:[p.name,i18n.t('{goal_count, plural, one {# goal} other {# goals}} from {shot_count, plural, one {# shot} other {# shots}}',{goal_count:p.goals,shot_count:p.shots})]}];}});
+  if(HAS.reb) out+=board(list,'b-reb',i18n.t('Rebounds'),i18n.t('Attacking and defensive rebounds collected'),function(p){return p.att+p.def;},{all:true,race:race,legend:leg([{c:'var(--o1)',l:i18n.t('Attacking')},{c:'var(--o3)',l:i18n.t('Defensive')}]),segs:function(p){return [{v:p.att,c:'var(--o1)',tip:[p.name,i18n.t('{attacking_rebound_count, plural, one {# attacking rebound} other {# attacking rebounds}}',{attacking_rebound_count:p.att})]},{v:p.def,c:'var(--o3)',tip:[p.name,i18n.t('{defensive_rebound_count, plural, one {# defensive rebound} other {# defensive rebounds}}',{defensive_rebound_count:p.def})]}];}});
 
   if(HAS.ast) out+=(function(){
-    var by={},T={};
-    ms.forEach(function(m){m.shots.forEach(function(q){if(!q.goal) return;var t=T[q.team]=T[q.team]||{g:0,a:0};t.g++;if(q.ast){t.a++;var k=q.team+'|'+String(q.ast).trim();by[k]=(by[k]||0)+1;}});});
-    var n=function(p){return by[pid(p)]||0;},teams=Object.keys(list.reduce(function(a,p){a[p.team]=1;return a;},{})).filter(function(t){return T[t]&&T[t].a;});
-    return board(list,'b-ast',i18n.t('Assists'),i18n.t('Who set up the goals; goals logged with no assist are not counted for any player'),n,{all:true,
+    var T={};
+    ms.forEach(function(m){m.shots.forEach(function(q){if(!q.goal) return;var t=T[q.team]=T[q.team]||{g:0,a:0};t.g++;if(q.ast) t.a++;});});
+    var n=function(p){return p.asn;},teams=Object.keys(list.reduce(function(a,p){a[p.team]=1;return a;},{})).filter(function(t){return T[t]&&T[t].a;});
+    return board(list,'b-ast',i18n.t('Assists'),i18n.t('Who set up the goals; goals logged with no assist are not counted for any player'),n,{all:true,race:race,
       segs:function(p){return [{v:n(p),c:'var(--accent)',tip:[p.name,i18n.t('{assist_count, plural, one {# assist} other {# assists}}',{assist_count:n(p)})]}];},
       post:teams.map(function(t){return '<p class="note"><b>'+esc(t)+':</b> '+i18n.t('{assisted_goal_count} of {goal_total_count, plural, one {# goal} other {# goals}} had an assist ({percentage_text})',{assisted_goal_count:T[t].a,goal_total_count:T[t].g,percentage_text:pf(T[t].a,T[t].g)})+'</p>';}).join('')});
   })();
-  out+=board(list,'b-kls',i18n.t('Korf Lab Score'),ms.length>1?i18n.t('Average score out of 100 per match, from goals, assists, rebounds, shooting return and error balance; tougher matches count more'):i18n.t('Score out of 100 from goals, assists, rebounds, shooting return and error balance'),function(p){return klsOn(p)?klsAvg(p):0;},{all:true,pre:!PE&&ms.length>1?klsRace(list,ms):'',pct:!!PE,fmt:function(x){return klsOn(x.p)?nf(x.v,0):'--';},segs:function(p){return [{v:klsOn(p)?klsAvg(p):0,c:'var(--accent)',tip:klsOn(p)?[p.name,i18n.t('{score_value} out of 100 per match',{score_value:nf(klsAvg(p),0)}),klsFactorsAvg(p)?klsFactorText(klsFactorsAvg(p).d,klsFactorsAvg(p).m):'']:[p.name,'--']}];}});
+  out+=board(list,'b-kls',i18n.t('Korf Lab Score'),ms.length>1?i18n.t('Average score out of 100 per match, from goals, assists, rebounds, shooting return and error balance; tougher matches count more'):i18n.t('Score out of 100 from goals, assists, rebounds, shooting return and error balance'),function(p){return klsOn(p)?klsAvg(p):0;},{all:true,race:race,pct:!!PE,fmt:function(x){return klsOn(x.p)?nf(x.v,0):'--';},segs:function(p){return [{v:klsOn(p)?klsAvg(p):0,c:'var(--accent)',tip:klsOn(p)?[p.name,i18n.t('{score_value} out of 100 per match',{score_value:nf(klsAvg(p),0)}),klsFactorsAvg(p)?klsFactorText(klsFactorsAvg(p).d,klsFactorsAvg(p).m):'']:[p.name,'--']}];}});
   /* per match averages: only with several matches, over the matches each player took part in */
   if(ms.length>1){
-    var nMm=function(p){return Math.max(1,Object.keys(p.bm).length);},nM=function(p){return p.gN>0?p.gN:nMm(p);},pmb=function(key,title,fn,col){out+=board(list,key,title,i18n.t('Players who played in more than half of the matches'),fn,{all:true,fmt:function(x){return nf(x.v,1);},segs:function(p){return [{v:fn(p),c:col,tip:[p.name,i18n.t('{per_match_value} per match over {match_count, plural, one {# match} other {# matches}}',{per_match_value:nf(fn(p),1),match_count:nMm(p)})+(p.gN>0?' · '+i18n.t('average per player in the group'):'')]}];}});};
+    var nMm=function(p){return Math.max(1,Object.keys(p.bm).length);},nM=function(p){return p.gN>0?p.gN:nMm(p);},pmb=function(key,title,fn,col){out+=board(list,key,title,i18n.t('Players who played in more than half of the matches'),fn,{all:true,race:race,fmt:function(x){return nf(x.v,1);},segs:function(p){return [{v:fn(p),c:col,tip:[p.name,i18n.t('{per_match_value} per match over {match_count, plural, one {# match} other {# matches}}',{per_match_value:nf(fn(p),1),match_count:nMm(p)})+(p.gN>0?' · '+i18n.t('average per player in the group'):'')]}];}});};
     pmb('b-gpg',i18n.t('Average goals per match'),function(p){return p.goals/nM(p);},'var(--o1)');
     pmb('b-spg',i18n.t('Average shots per match'),function(p){return p.shots/nM(p);},'var(--s0)');
     if(HAS.reb) pmb('b-rpg',i18n.t('Average rebounds per match'),function(p){return (p.att+p.def)/nM(p);},'var(--o3)');
@@ -3707,9 +3746,9 @@ function playersPage(ms){
 
   if(HAS.min){
     var pm=list.filter(function(p){return p.hasMin;});
-    out+=board(pm,'b-min',i18n.t('Minutes played'),i18n.t('All players: time in the attacking and defending zones'),function(p){return p.minA+p.minD;},{all:true,legend:leg([{c:'var(--s0)',l:i18n.t('In attack')},{c:'var(--o4)',l:i18n.t('In defence')}]),fmt:function(x){return fmtMin(x.v);},segs:function(p){return [{v:p.minA,c:'var(--s0)',tip:[i18n.t('{player_name} · in attack',{player_name:p.name}),fmtMin(p.minA)]},{v:p.minD,c:'var(--o4)',tip:[i18n.t('{player_name} · in defence',{player_name:p.name}),fmtMin(p.minD)]}];}});
-    out+=board(pm.filter(function(p){return p.minA>0;}),'b-spm',i18n.t('Shots per minute in attack'),i18n.t('All players with time in attack'),function(p){return p.shotsL/p.minA;},{all:true,fmt:function(x){return nf(x.v,2)+'/min';},segs:function(p){return [{v:p.shotsL/p.minA,c:'var(--s0)',tip:[p.name,i18n.t('{per_minute_rate} ({shot_count, plural, one {# shot} other {# shots}} in {attack_minutes_text})',{per_minute_rate:perMin(p.shotsL,p.minA),shot_count:p.shotsL,attack_minutes_text:fmtMin(p.minA)})]}];}});
-    out+=board(pm.filter(function(p){return p.minA>0;}),'b-gpm',i18n.t('Goals per minute in attack'),i18n.t('All players with time in attack'),function(p){return p.goalsL/p.minA;},{all:true,fmt:function(x){return nf(x.v,2)+'/min';},segs:function(p){return [{v:p.goalsL/p.minA,c:'var(--o1)',tip:[p.name,i18n.t('{per_minute_rate} ({goal_count, plural, one {# goal} other {# goals}} in {attack_minutes_text})',{per_minute_rate:perMin(p.goalsL,p.minA),goal_count:p.goalsL,attack_minutes_text:fmtMin(p.minA)})]}];}});
+    out+=board(pm,'b-min',i18n.t('Minutes played'),i18n.t('All players: time in the attacking and defending zones'),function(p){return p.minA+p.minD;},{all:true,race:race,legend:leg([{c:'var(--s0)',l:i18n.t('In attack')},{c:'var(--o4)',l:i18n.t('In defence')}]),fmt:function(x){return fmtMin(x.v);},segs:function(p){return [{v:p.minA,c:'var(--s0)',tip:[i18n.t('{player_name} · in attack',{player_name:p.name}),fmtMin(p.minA)]},{v:p.minD,c:'var(--o4)',tip:[i18n.t('{player_name} · in defence',{player_name:p.name}),fmtMin(p.minD)]}];}});
+    out+=board(pm.filter(function(p){return p.minA>0;}),'b-spm',i18n.t('Shots per minute in attack'),i18n.t('All players with time in attack'),function(p){return p.shotsL/p.minA;},{all:true,race:race,fmt:function(x){return nf(x.v,2)+'/min';},segs:function(p){return [{v:p.shotsL/p.minA,c:'var(--s0)',tip:[p.name,i18n.t('{per_minute_rate} ({shot_count, plural, one {# shot} other {# shots}} in {attack_minutes_text})',{per_minute_rate:perMin(p.shotsL,p.minA),shot_count:p.shotsL,attack_minutes_text:fmtMin(p.minA)})]}];}});
+    out+=board(pm.filter(function(p){return p.minA>0;}),'b-gpm',i18n.t('Goals per minute in attack'),i18n.t('All players with time in attack'),function(p){return p.goalsL/p.minA;},{all:true,race:race,fmt:function(x){return nf(x.v,2)+'/min';},segs:function(p){return [{v:p.goalsL/p.minA,c:'var(--o1)',tip:[p.name,i18n.t('{per_minute_rate} ({goal_count, plural, one {# goal} other {# goals}} in {attack_minutes_text})',{per_minute_rate:perMin(p.goalsL,p.minA),goal_count:p.goalsL,attack_minutes_text:fmtMin(p.minA)})]}];}});
   }
 
   /* scatter */
