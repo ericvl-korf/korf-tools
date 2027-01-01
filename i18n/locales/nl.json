@@ -1743,5 +1743,9 @@
  "Decrease by 5%": "5% verlagen",
  "Increase by 5%": "5% verhogen",
  "Gender adjustment": "Aanpassing geslacht",
- "Gender adjustment: rebound points and the rebound bonus are compared with the team mates of the own gender in that match, per minute played, because male players take far more rebounds. It adds up to 0 for the team. Players without a logged gender get no adjustment.": "Aanpassing geslacht: reboundpunten en de reboundbonus worden per gespeelde minuut vergeleken met de ploeggenoten van het eigen geslacht in die wedstrijd, omdat mannelijke spelers veel meer rebounds pakken. Voor het team is de som 0. Spelers zonder gelogd geslacht krijgen geen aanpassing."
+ "Gender adjustment: rebound points and the rebound bonus are compared with the team mates of the own gender in that match, per minute played, because male players take far more rebounds. It adds up to 0 for the team. Players without a logged gender get no adjustment.": "Aanpassing geslacht: reboundpunten en de reboundbonus worden per gespeelde minuut vergeleken met de ploeggenoten van het eigen geslacht in die wedstrijd, omdat mannelijke spelers veel meer rebounds pakken. Voor het team is de som 0. Spelers zonder gelogd geslacht krijgen geen aanpassing.",
+ "Animation": "Animatie",
+ "Each moment shows": "Elk moment toont",
+ "Moment in the match": "Moment in de wedstrijd",
+ "The colours mean the same at every moment.": "De kleuren betekenen op elk moment hetzelfde."
 }
