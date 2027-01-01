@@ -57,7 +57,9 @@ Press **Start match** on the last step. **Match setup** (top of the tracker) reo
 
 ![Figure 5. Shot popup, step 2: attack outcomes and four rebounders on the left, defence on the right, in team colours.](images/log-4.png)
 
-![Figure 6. Half time with extra time running: the clock reads 30:00 +00:03, events are logged as 30:00 +mm:ss, and End 1st half sets up the next half.](images/log-5.png)
+![Figure 6. After the defence wins the ball: Transfer to attack, or a turnover in attack as a forced or an unforced error.](images/log-7.png)
+
+![Figure 7. Half time with extra time running: the clock reads 30:00 +00:03, events are logged as 30:00 +mm:ss, and End 1st half sets up the next half.](images/log-5.png)
 
 Team colours fill each team's buttons. Where names are logged, player buttons get a coloured border instead.
 
