@@ -26,6 +26,7 @@ The beta versions have new features that are still being tested, so something ma
 - **Korf Lab:** the animated maps show the score at that moment when one match is selected.
 - **Korf Lab:** with several matches, the **Korf Lab Score** leaderboard can be played match by match, with the average score so far and the players moving up and down.
 - **Korf Lab:** charts draw themselves and the summary numbers count up the first time you see them, and the pages fade in. Not on paper, and not when your device asks for less motion.
+- **Korf Lab:** the **Assists** chart has moved from the Team page to the **Leaderboards** on the Players page, next to goals, shots and rebounds.
 
 How changes go from beta to live: [release process](docs/release-process.md).
 

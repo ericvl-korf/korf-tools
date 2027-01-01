@@ -10,6 +10,7 @@
 const fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..');
 let acorn;try{acorn=require('acorn');}catch(e){acorn=require('/tmp/cm/node_modules/acorn');}
+const {inst}=require('./inst.js');
 const APPS=[['log','Korf Log beta.html'],['lab','Korf Lab beta.html']];   // the beta files are the ones to edit and build; the live files are copies of them (docs/release-process.md)
 const LIVE=['Korf Log.html','Korf Lab.html'];   // only read, so that a translation the live app still needs is not reported as unused
 const runtime=fs.readFileSync(path.join(__dirname,'runtime.js'),'utf8');
@@ -71,6 +72,7 @@ for(const [app,file] of APPS){const p=path.join(root,file);if(!fs.existsSync(p))
   const cssVars=CSS_KEYS.map(([k,m])=>'['+JSON.stringify(k)+','+JSON.stringify(m)+']').join(',');
   const block='<!--i18n:start-->\n<script>window.__I18N='+JSON.stringify(cat).replace(/<\//g,'<\\/')+';window.__i18nCss=['+cssVars+'];</script>\n<script>/* i18n runtime */\n'+runtime+'</script>\n<!--i18n:end-->\n';
   const i=html.indexOf('<script');html=html.slice(0,i)+block+html.slice(i);
+  html=inst(html,file.replace(' beta.html',''),true);   // a beta installs as the beta
   fs.writeFileSync(p,html);console.log(app,'embedded',Object.keys(cat).map(l=>l+':'+Object.keys(cat[l]).length).join(' '),'messages in app:',used.size);}
 bare.forEach(([app,line,text])=>console.error(`untranslated text in ${app}, line ${line}: ${JSON.stringify(text.slice(0,100))}`));
 console.log(bare.length?bare.length+' untranslated text(s): use i18n.t / i18n.th or data-i18n, or add the text to i18n/untranslated-ok.txt':'no untranslated text found');
